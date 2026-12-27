@@ -874,16 +874,16 @@ def generate_v2_phase_svgs() -> dict:
 
 def get_v2_comparison_card_html() -> str:
     return '''
-      <div class="alert-box alert-emerald" style="margin:1.35rem 0 1.65rem; border:1.5px solid var(--color-sage); border-left-width:6px; background:var(--card);">
+      <div class="alert-box alert-emerald" style="margin:0.5rem 0 0; border:1px solid var(--border); background:var(--surface-muted); border-radius:var(--radius); padding:1.25rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
           <div>
-            <span class="mono" style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--color-sage);">
-              Before vs. After // Design Simplification &amp; Bug-Fix Scorecard
+            <span class="mono" style="font-size:0.75rem; font-weight:500; color:var(--color-sage);">
+              Before vs. after · Design simplification scorecard
             </span>
-            <h3 style="margin:0.2rem 0 0; font-size:1.1rem;">V1 Original (Before) vs. V2 Simplified &amp; Fixed (After)</h3>
+            <h3 style="margin:0.2rem 0 0; font-size:1.05rem;">V1 Original (before) vs. V2 Simplified &amp; Fixed (after)</h3>
           </div>
           <button type="button" class="gs-cta-btn outline no-print" onclick="setDesignEdition(currentEdition === 'v2' ? 'v1' : 'v2')" id="btn-compare-card-toggle">
-            ⇄ Switch to V1 Original (Before) to Compare
+            ⇄ Switch to V1 Original (before)
           </button>
         </div>
         <div style="overflow-x:auto;">

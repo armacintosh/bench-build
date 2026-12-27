@@ -8,8 +8,7 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     (function() {
       try {
@@ -32,53 +31,67 @@
   <style>
     :root {
       color-scheme: light dark;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --target-size: 24px;
+      --radius: 0.375rem;
+      --radius-lg: 0.5rem;
 
-      /* Grounded Scientific Canonical Palette */
+      /* Canonical @grounded-scientific/design-system v1.0.0 Palette */
       --color-primary: #1c2e36;
       --color-forest-solid: #1c2e36;
-      --color-forest-deep: #1A2E2E;
-      --color-sage: #597E6D;
-      --color-sage-light: #7A9581;
-      --color-arctic: #E1E9EA;
-      --color-arctic-tint: rgba(225, 233, 234, 0.38);
-      --bg: #f6f7f7;
+      --color-forest-deep: #1c2e36;
+      --color-sage: #4a6f5e;
+      --color-sage-light: #4a6f5e;
+      --sage-subtle: #eef3f0;
+      --color-arctic: #f4f6f5;
+      --color-arctic-tint: #f4f6f5;
+      --surface-muted: #f4f6f5;
+      --primary: #1c2e36;
+      --primary-fg: #ffffff;
+      --bg: #ffffff;
       --card: #ffffff;
       --ink: #1c2e36;
-      --muted: #5E706B;
-      --border: #E1E8E5;
-      --border-strong: #1c2e36;
+      --muted: #52635f;
+      --border: #e4e8e6;
+      --border-strong: #dce2df;
+      --ring: #4a6f5e;
 
       /* Functional Semantic Tokens */
-      --accent: #597E6D;
-      --accent-soft: #E1E9EA;
+      --accent: #4a6f5e;
+      --accent-soft: #eef3f0;
       --amber: #92400e;
-      --amber-soft: #fef3c7;
+      --amber-soft: #fef9c3;
       --emerald: #1c2e36;
-      --emerald-soft: rgba(89, 126, 109, 0.14);
-      --danger: #991b1b;
-      --danger-soft: #fee2e2;
+      --emerald-soft: #eef3f0;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
     }
 
     html.dark {
       color-scheme: dark;
-      --color-primary: #e2e8ec;
-      --color-arctic: #1e2a2f;
-      --color-arctic-tint: rgba(30, 42, 47, 0.55);
-      --bg: #161a1c;
-      --card: #1c2427;
-      --ink: #e2e8ec;
-      --muted: #9eb0ac;
-      --border: #2a373c;
-      --border-strong: #597E6D;
+      --color-primary: #e6ecee;
+      --color-forest-solid: #e6ecee;
+      --color-arctic: #141c1f;
+      --color-arctic-tint: #141c1f;
+      --surface-muted: #141c1f;
+      --primary: #e6ecee;
+      --primary-fg: #0b0f10;
+      --bg: #0b0f10;
+      --card: #101618;
+      --ink: #e6ecee;
+      --muted: #94a5a9;
+      --border: #222e32;
+      --border-strong: #263439;
+      --color-sage: #7fa996;
+      --sage-subtle: rgba(127, 169, 150, 0.14);
+      --ring: #7fa996;
       --amber: #fcd34d;
-      --amber-soft: rgba(180, 83, 9, 0.22);
-      --emerald: #a7f3d0;
-      --emerald-soft: rgba(89, 126, 109, 0.22);
-      --danger: #fca5a5;
-      --danger-soft: rgba(153, 27, 27, 0.25);
+      --amber-soft: rgba(180, 83, 9, 0.18);
+      --emerald: #7fa996;
+      --emerald-soft: rgba(127, 169, 150, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(185, 28, 28, 0.2);
     }
 
     * { box-sizing: border-box; }
@@ -115,26 +128,48 @@
       font-size: 0.84em;
       border-radius: 2px;
     }
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    .gs-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
       vertical-align: middle;
-      line-height: 1;
     }
+    .gs-icon-lg {
+      width: 18px;
+      height: 18px;
+    }
+    .theme-sun { display: none; }
+    .theme-moon { display: block; }
+    html.dark .theme-sun { display: block; }
+    html.dark .theme-moon { display: none; }
+    .menu-close { display: none; }
+    .menu-open { display: block; }
+    .gs-mobile-toggle[aria-expanded="true"] .menu-open { display: none; }
+    .gs-mobile-toggle[aria-expanded="true"] .menu-close { display: block; }
 
     /* ====================================================================== */
-    /* GROUNDED SCIENTIFIC STICKY WEBSITE HEADER                              */
+    /* GROUNDED SCIENTIFIC v1.0.0 SLIM STICKY HEADER (56px)                   */
     /* ====================================================================== */
     .gs-header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: var(--card);
+      height: 3.5rem;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 1.1rem 1.5rem;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      padding: 0 1.5rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     .gs-header-inner {
-      max-width: 1320px;
+      max-width: 1240px;
+      height: 100%;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -144,233 +179,203 @@
     .gs-brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
       text-decoration: none;
       color: var(--ink);
       flex-shrink: 0;
+      border-radius: var(--radius);
     }
     .gs-brand img {
-      height: 38px;
+      height: 24px;
       width: auto;
       object-fit: contain;
     }
     .gs-brand-text {
       display: flex;
-      flex-direction: column;
-      line-height: 1.1;
+      align-items: baseline;
+      gap: 0.45rem;
+      line-height: 1;
     }
     .gs-brand-title {
-      font-size: 1.12rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.04em;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--ink);
+      white-space: nowrap;
     }
     .gs-brand-sub {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--color-sage);
-      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .gs-nav-wrap {
       display: flex;
       align-items: center;
       gap: 1.5rem;
+      height: 100%;
     }
     .gs-nav {
       display: flex;
       align-items: center;
-      gap: 1.35rem;
+      gap: 1.5rem;
+      height: 100%;
     }
     .gs-nav-link {
+      position: relative;
       background: none;
       border: none;
-      border-bottom: 2px solid transparent;
-      padding: 0.35rem 0;
+      padding: 0.25rem 0;
+      height: 100%;
       font-family: var(--font-sans);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+      font-size: 0.875rem;
+      font-weight: 400;
       color: var(--muted);
       text-decoration: none;
       cursor: pointer;
-      transition: color 0.2s, border-color 0.2s;
+      transition: color 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
       white-space: nowrap;
     }
     .gs-nav-link:hover {
-      color: var(--color-sage);
+      color: var(--ink);
     }
     .gs-nav-link.active {
       color: var(--ink);
-      border-bottom-color: var(--ink);
+      font-weight: 500;
     }
-
-    /* Dropdown Menu (Grounded Scientific Services-style) */
-    .gs-dropdown {
-      position: relative;
-      padding: 0.25rem 0;
-    }
-    .gs-dropdown-menu {
+    .gs-nav-link.active::after {
+      content: "";
       position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translateX(-50%) translateY(8px);
-      width: 280px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: 0 16px 32px rgba(28, 46, 54, 0.14);
-      padding: 0.5rem 0;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.22s ease;
-      z-index: 70;
-    }
-    .gs-dropdown:hover .gs-dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
-    }
-    .gs-dropdown-item {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      padding: 0.6rem 1rem;
-      font-family: var(--font-sans);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--muted);
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .gs-dropdown-item:hover {
-      background: rgba(89, 126, 109, 0.1);
-      color: var(--color-sage);
+      inset: auto 0 0 0;
+      height: 2px;
+      background: var(--color-sage);
     }
 
     .gs-header-actions {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.5rem;
       border-left: 1px solid var(--border);
-      padding-left: 1.25rem;
+      padding-left: 1rem;
     }
     .gs-icon-btn {
       background: none;
       border: none;
+      border-radius: var(--radius);
       color: var(--muted);
-      padding: 0.4rem;
+      width: 32px;
+      height: 32px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      transition: color 0.2s;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
     .gs-icon-btn:hover {
       color: var(--ink);
+      background: var(--surface-muted);
     }
     .gs-cta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      background: var(--color-forest-solid);
-      color: #ffffff;
-      border: 2px solid var(--color-forest-solid);
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: 1px solid transparent;
       font-family: var(--font-sans);
-      font-size: 0.73rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      height: 42px;
-      padding: 0 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      height: 38px;
+      padding: 0 1rem;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
-      border-radius: 0;
+      border-radius: var(--radius);
     }
-    html.dark .gs-cta-btn {
-      background: var(--color-sage);
-      border-color: var(--color-sage);
-      color: #ffffff;
+    .gs-cta-btn.gs-cta-sm {
+      height: 34px;
+      padding: 0 0.85rem;
+      font-size: 0.75rem;
     }
     .gs-cta-btn:hover {
-      background: var(--color-sage);
-      border-color: var(--color-sage);
-      color: #ffffff;
-    }
-    html.dark .gs-cta-btn:hover {
-      background: #ffffff;
-      border-color: #ffffff;
-      color: #1c2e36;
+      opacity: 0.9;
     }
     .gs-cta-btn.outline {
-      background: transparent;
+      background: var(--card);
       color: var(--ink);
-      border: 2px solid var(--ink);
+      border: 1px solid var(--border);
     }
     .gs-cta-btn.outline:hover {
-      background: var(--ink);
-      color: var(--card);
+      opacity: 1;
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
     }
 
     .gs-mobile-toggle {
       display: none;
       background: none;
       border: 1px solid var(--border);
+      border-radius: var(--radius);
       color: var(--ink);
-      padding: 0.4rem 0.55rem;
+      width: 36px;
+      height: 36px;
       cursor: pointer;
     }
     @media (max-width: 1040px) {
       .gs-nav-wrap {
         display: none;
+        height: auto;
       }
       .gs-nav-wrap.mobile-open {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         position: fixed;
-        top: 71px;
+        top: 3.5rem;
         left: 0;
         right: 0;
-        bottom: 0;
-        background: var(--card);
-        padding: 1.75rem;
+        background: var(--bg);
+        padding: 1.25rem 1.5rem 1.5rem;
         z-index: 80;
         overflow-y: auto;
-        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(11, 15, 16, 0.12);
       }
       .gs-nav-wrap.mobile-open .gs-nav {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 1.1rem;
+        align-items: stretch;
+        gap: 0.25rem;
         width: 100%;
+        height: auto;
       }
       .gs-nav-wrap.mobile-open .gs-nav-link {
-        font-size: 1.05rem;
+        padding: 0.65rem 0.75rem;
+        border-radius: var(--radius);
+        font-size: 0.9rem;
+        height: auto;
+      }
+      .gs-nav-wrap.mobile-open .gs-nav-link.active {
+        background: var(--sage-subtle);
+        color: var(--color-sage);
+      }
+      .gs-nav-wrap.mobile-open .gs-nav-link.active::after {
+        display: none;
       }
       .gs-nav-wrap.mobile-open .gs-header-actions {
         border-left: none;
         border-top: 1px solid var(--border);
         padding-left: 0;
-        padding-top: 1.25rem;
+        padding-top: 1rem;
+        margin-top: 0.5rem;
         width: 100%;
-        flex-wrap: wrap;
+        justify-content: space-between;
       }
       .gs-mobile-toggle {
         display: inline-flex;
@@ -380,42 +385,53 @@
     }
 
     /* ====================================================================== */
-    /* GROUNDED SCIENTIFIC HERO & SUB-PAGE BANNERS                            */
+    /* GROUNDED SCIENTIFIC v1.0.0 HERO                                        */
     /* ====================================================================== */
     .gs-hero {
-      background: var(--color-arctic-tint);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
-      padding: 4rem 1.5rem 3.5rem;
+      padding: 3rem 1.5rem 2.25rem;
       text-align: center;
     }
     .gs-hero-inner {
-      max-width: 960px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.35rem;
+      gap: 1.15rem;
     }
-    .gs-hero-bar {
-      height: 4px;
-      width: 80px;
+    .gs-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.28rem 0.8rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .gs-hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
       background: var(--color-sage);
+      flex-shrink: 0;
     }
     .gs-overline {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.25em;
+      font-weight: 500;
       color: var(--color-sage);
       margin: 0;
     }
     .gs-hero h1 {
       margin: 0;
-      font-size: clamp(2.1rem, 4.6vw, 3.85rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 1.06;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.1;
       letter-spacing: -0.03em;
       color: var(--ink);
     }
@@ -424,35 +440,34 @@
     }
     .gs-hero-subtitle {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1rem;
       color: var(--muted);
-      max-width: 760px;
-      line-height: 1.65;
+      max-width: 660px;
+      line-height: 1.6;
     }
     .gs-hero-badges {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.5rem;
-      margin-top: 0.25rem;
+      gap: 0.4rem;
+      margin-top: 0.15rem;
     }
     .gs-badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.32rem 0.75rem;
-      background: var(--card);
-      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      background: var(--surface-muted);
+      color: var(--muted);
       border: 1px solid var(--border);
     }
     .gs-hero-ctas {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
+      gap: 0.65rem;
       justify-content: center;
-      margin-top: 0.5rem;
+      margin-top: 0.35rem;
     }
 
     /* ====================================================================== */
@@ -498,10 +513,11 @@
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.35rem;
-      border: 1.5px solid var(--border-strong);
+      gap: 2px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       background: var(--bg);
-      padding: 0.25rem;
+      padding: 3px;
       margin: 0;
     }
     .gs-edition-fieldset legend {
@@ -530,33 +546,22 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.42rem 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      padding: 0.32rem 0.75rem;
+      border-radius: calc(var(--radius) - 2px);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
       color: var(--muted);
       transition: background-color 0.15s, color 0.15s;
-      min-block-size: 32px;
+      min-block-size: 30px;
     }
     .gs-edition-option input[type="radio"]:checked + .gs-edition-label {
-      background: var(--color-forest-solid);
-      color: #ffffff;
-    }
-    html.dark .gs-edition-option input[type="radio"]:checked + .gs-edition-label {
-      background: var(--color-sage);
-      color: #ffffff;
-    }
-    .gs-edition-option input[type="radio"]:checked + .gs-edition-label::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      border-block-end: 3px solid #7A9581;
+      background: var(--primary);
+      color: var(--primary-fg);
     }
     .gs-edition-option input[type="radio"]:focus-visible + .gs-edition-label,
     :where(a:any-link, button, input[type="range"]):focus-visible {
-      outline: 2px solid var(--border-strong);
+      outline: 2px solid var(--ring);
       outline-offset: 2px;
     }
 
@@ -570,17 +575,16 @@
     .gs-wake-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
-      padding: 0 0.55rem;
-      min-block-size: 36px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg);
+      gap: 0.3rem;
+      padding: 0 0.6rem;
+      min-block-size: 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
       color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
       cursor: pointer;
     }
     .gs-wake-btn[aria-pressed="true"] {
@@ -597,10 +601,10 @@
       z-index: 75;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      background: var(--card);
-      border-top: 2px solid var(--border-strong);
+      background: var(--bg);
+      border-top: 1px solid var(--border);
       padding: 0.25rem max(0.25rem, env(safe-area-inset-right, 0px)) max(0.35rem, env(safe-area-inset-bottom, 0px)) max(0.25rem, env(safe-area-inset-left, 0px));
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 -2px 10px rgba(11, 15, 16, 0.06);
     }
     @media (min-width: 960px) {
       .gs-bottom-nav { display: none !important; }
@@ -611,30 +615,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.15rem;
+      gap: 0.2rem;
       min-block-size: 48px;
-      padding: 0.2rem 0.15rem;
+      padding: 0.25rem 0.15rem;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 500;
       cursor: pointer;
     }
     .gs-bnav-btn.active {
       color: var(--ink);
     }
-    html.dark .gs-bnav-btn.active {
-      color: #a7f3d0;
-    }
     .gs-bnav-btn.active::before {
       content: "";
       position: absolute;
-      inset: 0 18% auto 18%;
-      border-block-start: 3px solid var(--color-sage);
+      inset: 0 22% auto 22%;
+      border-block-start: 2px solid var(--color-sage);
     }
     .nav-badge {
       position: absolute;
@@ -656,45 +655,48 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.5rem 1rem;
       width: 100%;
-      padding: 0.65rem 0.85rem;
-      background: var(--card);
-      border: 1.5px solid var(--border-strong);
-      border-left: 5px solid var(--color-sage);
+      padding: 0.6rem 0.9rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink);
     }
     .gs-progress-metrics {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem 1rem;
+      gap: 0.5rem 1.25rem;
       align-items: center;
     }
     .gs-progress-resume {
-      min-block-size: 36px;
-      padding: 0.3rem 0.7rem;
-      background: var(--color-forest-solid);
-      color: #fff;
+      min-block-size: 32px;
+      padding: 0.3rem 0.75rem;
+      background: var(--primary);
+      color: var(--primary-fg);
       border: none;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: opacity 0.15s ease;
     }
-    html.dark .gs-progress-resume {
-      background: var(--color-sage);
+    .gs-progress-resume:hover {
+      opacity: 0.9;
     }
 
     /* Mobile-First Collapsible Disclosures (no headings inside summary!) */
     details.gs-disclosure,
     details.cad-more-details {
-      border: 1.5px solid var(--border);
-      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
       margin-top: 1rem;
+      overflow: hidden;
     }
     details.gs-disclosure > summary,
     details.cad-more-details > summary {
@@ -704,20 +706,22 @@
       list-style: none;
       padding: 0.75rem 1rem;
       min-block-size: 44px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
       color: var(--ink);
       cursor: pointer;
+    }
+    details.gs-disclosure > summary:hover {
+      background: var(--surface-muted);
     }
     details.gs-disclosure > summary::-webkit-details-marker,
     details.cad-more-details > summary::-webkit-details-marker { display: none; }
     details.gs-disclosure > summary::before,
     details.cad-more-details > summary::before {
       content: "▸";
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
       transition: transform 0.15s ease;
     }
     details.gs-disclosure[open] > summary::before,
@@ -726,22 +730,24 @@
     }
     details.gs-disclosure > .gs-disclosure-body,
     details.cad-more-details > .cad-more-body {
-      padding: 0.75rem 1rem 1rem;
+      padding: 0.85rem 1rem 1rem;
       border-top: 1px solid var(--border);
     }
     details.cad-more-details {
       margin: 0;
-      background: #141f24;
+      border-radius: 0;
+      background: #101618;
       border: none;
-      border-top: 1px solid rgba(225, 233, 234, 0.14);
-      color: #E1E9EA;
+      border-top: 1px solid #222e32;
+      color: #e6ecee;
     }
     details.cad-more-details > summary {
-      color: #E1E9EA;
-      padding: 0.55rem 0.9rem;
+      color: #e6ecee;
+      font-size: 0.8125rem;
+      padding: 0.6rem 0.9rem;
     }
     details.cad-more-details > .cad-more-body {
-      border-top-color: rgba(225, 233, 234, 0.14);
+      border-top-color: #222e32;
       padding: 0.65rem 0.85rem 0.85rem;
     }
 
@@ -753,9 +759,10 @@
       justify-content: space-between;
       gap: 0.6rem;
       margin: 0.85rem 0 1rem;
-      padding: 0.65rem;
-      background: var(--bg);
-      border: 1.5px solid var(--border-strong);
+      padding: 0.5rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
     }
     .shop-phase-pills {
       display: flex;
@@ -769,24 +776,21 @@
     .shop-pill {
       flex: none;
       min-inline-size: 44px;
-      min-block-size: 40px;
+      min-block-size: 36px;
       padding: 0.25rem 0.6rem;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 800;
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
     }
     .shop-pill.active {
-      background: var(--color-forest-solid);
-      border-color: var(--color-forest-solid);
-      color: #ffffff;
-    }
-    html.dark .shop-pill.active {
-      background: var(--color-sage);
-      border-color: var(--color-sage);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
     }
     .shop-pill.done {
       border-color: var(--color-sage);
@@ -795,23 +799,24 @@
     }
     .shop-pill.active.done {
       background: var(--color-sage);
+      border-color: var(--color-sage);
       color: #ffffff;
     }
     .btn-focus-mode {
-      min-block-size: 40px;
+      min-block-size: 36px;
       padding: 0.35rem 0.8rem;
-      border: 1.5px solid var(--color-sage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       background: var(--card);
       color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
     }
     .btn-focus-mode[aria-pressed="true"] {
       background: var(--color-sage);
+      border-color: var(--color-sage);
       color: #ffffff;
     }
     body.focus-mode .gs-roadmap-timeline .phase-card:not(.is-active-phase) {
@@ -820,7 +825,7 @@
     .shop-steps-list {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
       margin: 0.9rem 0;
     }
     .shop-step-item {
@@ -829,16 +834,16 @@
       gap: 0.7rem;
       padding: 0.7rem 0.85rem;
       min-block-size: 44px;
-      background: var(--bg);
+      background: var(--surface-muted);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--color-sage);
-      font-size: 0.9rem;
-      line-height: 1.45;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      line-height: 1.5;
       cursor: pointer;
     }
     .shop-step-item input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
       margin-top: 2px;
       accent-color: var(--color-sage);
@@ -857,29 +862,31 @@
       gap: 0.75rem;
       margin-top: 1rem;
       padding-top: 0.9rem;
-      border-top: 1.5px solid var(--border);
+      border-top: 1px solid var(--border);
     }
     .phase-done-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      min-block-size: 44px;
-      padding: 0.4rem 0.85rem;
-      border: 1.5px solid var(--color-sage);
-      background: var(--bg);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 800;
+      gap: 0.5rem;
+      min-block-size: 38px;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
       cursor: pointer;
     }
     .phase-done-toggle input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--color-sage);
     }
     .phase-done-toggle.is-done {
-      background: var(--color-sage);
-      color: #ffffff;
+      background: var(--sage-subtle);
+      border-color: var(--color-sage);
+      color: var(--color-sage);
     }
     .phase-nav-btns {
       display: flex;
@@ -1172,193 +1179,178 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      background: var(--card);
+      background: var(--surface-muted);
       border: 1px solid var(--border);
-      border-left: 6px solid var(--color-forest-solid);
-      padding: 0.85rem 1.25rem;
-      margin-bottom: 1.75rem;
-    }
-    html.dark .gs-view-bar {
-      border-left-color: var(--color-sage);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
     }
     .gs-view-tabs {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
     }
     .gs-tab-btn {
-      background: var(--bg);
+      background: transparent;
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.48rem 0.95rem;
+      border: none;
+      border-radius: calc(var(--radius) - 2px);
+      padding: 0.4rem 0.75rem;
       font-family: var(--font-sans);
-      font-size: 0.73rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
     }
     .gs-tab-btn:hover {
-      border-color: var(--color-sage);
       color: var(--ink);
+      background: var(--surface-muted);
     }
     .gs-tab-btn.active {
-      background: var(--color-forest-solid);
-      color: #ffffff;
-      border-color: var(--color-forest-solid);
-    }
-    html.dark .gs-tab-btn.active {
-      background: var(--color-sage);
-      border-color: var(--color-sage);
-      color: #ffffff;
+      background: var(--primary);
+      color: var(--primary-fg);
     }
 
     /* ====================================================================== */
-    /* GROUNDED SCIENTIFIC CARDS, BRUTALIST SHADOWS & TABLES                  */
+    /* GROUNDED SCIENTIFIC v1.0.0 HAIRLINE CARDS, TABLES & PRIMITIVES         */
     /* ====================================================================== */
     section.card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 0;
-      padding: 2.5rem;
-      margin: 0 0 2.25rem 0;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 0 0 1.5rem 0;
       position: relative;
     }
     @media (max-width: 640px) {
-      section.card { padding: 1.35rem; }
+      section.card { padding: 1.25rem; }
     }
     .section-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       border-bottom: 1px solid var(--border);
-      border-left: 6px solid var(--color-forest-solid);
-      padding: 0.15rem 0 1rem 1.15rem;
-      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
-    html.dark .section-header {
-      border-left-color: var(--color-sage);
-    }
     .section-num {
-      background: var(--color-arctic);
-      color: var(--ink);
+      background: var(--surface-muted);
+      color: var(--muted);
       border: 1px solid var(--border);
+      border-radius: 4px;
       font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.74rem;
-      padding: 0.3rem 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-weight: 500;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
     }
     h2 {
       margin: 0;
-      font-size: 1.65rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.2;
     }
     h3 {
-      margin: 2rem 0 0.85rem;
-      font-size: 1.15rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
+      margin: 1.75rem 0 0.75rem;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--ink);
     }
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-      margin: 1.5rem 0 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.5rem;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 1.35rem;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1rem;
     }
 
-    /* Grounded Scientific Brutalist-Scientific Feature Box */
+    /* Clean Hairline Feature Box */
     .feature-box {
       background: var(--card);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 0;
-      padding: 1.65rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      transition: border-color 0.15s ease;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.55rem;
     }
     .feature-box:hover {
-      box-shadow: 8px 8px 0px 0px #597E6D;
-      transform: translate(-2px, -2px);
+      border-color: color-mix(in srgb, var(--color-sage) 60%, var(--border));
     }
     .feature-icon-box {
-      width: 48px;
-      height: 48px;
-      background: var(--color-forest-solid);
-      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius);
+      background: var(--sage-subtle);
+      color: var(--color-sage);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.35rem;
-    }
-    html.dark .feature-icon-box {
-      background: var(--color-sage);
+      margin-bottom: 0.2rem;
     }
     .feature-step-tag {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      font-weight: 500;
       color: var(--color-sage);
     }
     .feature-box h4 {
       margin: 0;
-      font-size: 1.12rem;
-      font-weight: 900;
-      text-transform: uppercase;
+      font-size: 1rem;
+      font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--ink);
     }
     .feature-box p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.89rem;
-      margin: 0.85rem 0 1.5rem;
+      font-size: 0.875rem;
+      margin: 0.75rem 0 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
       text-align: left;
       vertical-align: top;
     }
-    th {
-      background: var(--color-forest-solid);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    tbody tr:last-child td {
+      border-bottom: none;
     }
-    tr:nth-child(even) td { background: var(--bg); }
+    th {
+      background: var(--surface-muted);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.75rem;
+    }
+    tbody tr:hover td { background: color-mix(in srgb, var(--surface-muted) 45%, transparent); }
     tr.checked-row td {
       background: var(--emerald-soft) !important;
       color: var(--color-sage);
@@ -1366,94 +1358,86 @@
     }
     .part-tag {
       display: inline-block;
-      background: var(--color-forest-solid);
-      color: #fff;
-      font-weight: 700;
+      background: var(--sage-subtle);
+      color: var(--color-sage);
+      font-weight: 600;
       font-family: var(--font-mono);
-      padding: 0.18rem 0.55rem;
-      border-radius: 0;
-      font-size: 0.8rem;
-    }
-    html.dark .part-tag {
-      background: var(--color-sage);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
     }
 
     /* ====================================================================== */
-    /* 3D CAD STUDIO & VIDEO WALKTHROUGH (GROUNDED SCIENTIFIC DARK SLATE)     */
+    /* 3D CAD STUDIO & VIDEO WALKTHROUGH                                      */
     /* ====================================================================== */
     .cad-wrapper {
-      background: #141f24;
-      border-radius: 0;
+      background: #0b0f10;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 2px solid #1c2e36;
-      margin-top: 1.5rem;
-    }
-    html.dark .cad-wrapper {
-      border-color: #597E6D;
+      border: 1px solid var(--border);
+      margin-top: 1.25rem;
     }
     .cad-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.6rem;
       align-items: center;
       justify-content: space-between;
-      padding: 0.85rem 1.15rem;
-      background: #1c2e36;
-      border-bottom: 1px solid rgba(225, 233, 234, 0.14);
-      color: #f6f7f7;
+      padding: 0.7rem 1rem;
+      background: #101618;
+      border-bottom: 1px solid #222e32;
+      color: #e6ecee;
     }
     .cad-btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
       align-items: center;
     }
     .cad-btn {
-      background: #597E6D;
+      background: #4a6f5e;
       color: #ffffff;
-      border: 1px solid #7A9581;
-      padding: 0.48rem 0.88rem;
-      border-radius: 0;
+      border: 1px solid #5c8572;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius);
       font-family: var(--font-sans);
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .cad-btn:hover { background: #7A9581; color: #161a1c; }
+    .cad-btn:hover { background: #5c8572; }
     .cad-btn.secondary {
-      background: #243842;
-      border-color: #38525e;
-      color: #E1E9EA;
+      background: #141c1f;
+      border-color: #263439;
+      color: #e6ecee;
     }
     .cad-btn.secondary:hover {
-      background: #597E6D;
-      border-color: #7A9581;
+      background: #1e2a2e;
+      border-color: #4a6f5e;
       color: #ffffff;
     }
     .cad-btn.active-mode {
-      background: #E1E9EA;
-      border-color: #ffffff;
-      color: #1c2e36;
+      background: #e6ecee;
+      border-color: #e6ecee;
+      color: #0b0f10;
     }
     .slider-wrap {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      background: #141f24;
-      padding: 0.38rem 0.8rem;
-      border-radius: 0;
-      border: 1px solid #38525e;
+      gap: 0.5rem;
+      background: #0b0f10;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid #263439;
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 700;
-      color: #E1E9EA;
+      font-weight: 500;
+      color: #e6ecee;
     }
     .slider-wrap input[type=range] {
       width: 130px;
-      accent-color: #597E6D;
+      accent-color: #7fa996;
       cursor: pointer;
     }
     #cad-canvas-container {
@@ -1464,76 +1448,75 @@
     }
     #cad-canvas-container:active { cursor: grabbing; }
     .cad-btn.render-toggle {
-      background: #597E6D;
-      border-color: #E1E9EA;
-      color: #ffffff;
-      box-shadow: 3px 3px 0px 0px #E1E9EA;
+      background: #141c1f;
+      border-color: #7fa996;
+      color: #e6ecee;
     }
     .cad-btn.render-toggle:hover {
-      background: #E1E9EA;
-      color: #1c2e36;
+      background: #4a6f5e;
+      border-color: #7fa996;
+      color: #ffffff;
     }
     #cad-tooltip {
       position: absolute;
       pointer-events: none;
       display: none;
       z-index: 30;
-      background: rgba(22, 26, 28, 0.96);
-      color: #f6f7f7;
-      border: 1px solid #597E6D;
-      border-left: 4px solid #597E6D;
-      border-radius: 0;
-      padding: 0.65rem 0.85rem;
+      background: rgba(11, 15, 16, 0.96);
+      color: #e6ecee;
+      border: 1px solid #263439;
+      border-left: 3px solid #7fa996;
+      border-radius: var(--radius);
+      padding: 0.6rem 0.85rem;
       font-size: 0.8rem;
       line-height: 1.45;
       max-width: 320px;
-      box-shadow: 6px 6px 0px rgba(28, 46, 54, 0.65);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     #cad-tooltip .tt-head {
-      font-weight: 900;
+      font-weight: 600;
       font-size: 0.84rem;
-      text-transform: uppercase;
-      color: #E1E9EA;
-      margin-bottom: 0.25rem;
+      color: #e6ecee;
+      margin-bottom: 0.2rem;
       display: flex;
       align-items: center;
       gap: 0.4rem;
     }
     #cad-tooltip .tt-badge {
-      background: #597E6D;
-      color: #fff;
+      background: rgba(127, 169, 150, 0.2);
+      color: #7fa996;
       font-family: var(--font-mono);
       font-size: 0.7rem;
       padding: 0.08rem 0.4rem;
-      border-radius: 0;
+      border-radius: 4px;
     }
     #cad-tooltip .tt-row {
-      color: #cbd5e1;
-      font-size: 0.76rem;
+      color: #94a5a9;
+      font-size: 0.75rem;
     }
     #cad-tooltip .tt-dims {
       font-family: var(--font-mono);
-      color: #7A9581;
-      font-weight: 700;
-      font-size: 0.76rem;
+      color: #7fa996;
+      font-weight: 500;
+      font-size: 0.75rem;
       margin-top: 0.2rem;
     }
     .cad-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem;
-      padding: 0.7rem 1.15rem;
-      background: #141f24;
-      border-top: 1px solid rgba(225, 233, 234, 0.14);
-      color: #E1E9EA;
+      gap: 0.85rem;
+      padding: 0.65rem 1rem;
+      background: #101618;
+      border-top: 1px solid #222e32;
+      color: #94a5a9;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
     }
     .legend-dot {
       display: inline-block;
-      width: 11px;
-      height: 11px;
-      border-radius: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
       margin-right: 5px;
       vertical-align: middle;
     }
@@ -1544,200 +1527,188 @@
       height: auto;
       display: block;
       border: 1px solid var(--border);
-      border-radius: 0;
-      margin: 0.9rem 0 1.5rem;
+      border-radius: var(--radius);
+      margin: 0.75rem 0 1.25rem;
       background: #f8fafc;
     }
     .alert-box {
-      padding: 1.1rem 1.35rem;
-      border-radius: 0;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
       margin: 1rem 0;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
     }
     .alert-danger {
       background: var(--danger-soft);
-      border-left: 4px solid var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 30%, transparent);
       color: var(--ink);
     }
     .alert-amber {
       background: var(--amber-soft);
-      border-left: 4px solid var(--amber);
+      border-color: color-mix(in srgb, var(--amber) 30%, transparent);
       color: var(--ink);
     }
     .alert-emerald {
       background: var(--emerald-soft);
-      border-left: 4px solid var(--color-sage);
+      border-color: color-mix(in srgb, var(--color-sage) 30%, transparent);
       color: var(--ink);
     }
 
     /* Interactive Checklists */
     .checklist-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.65rem;
     }
     .check-item {
       display: flex;
       align-items: flex-start;
       gap: 0.65rem;
-      padding: 0.75rem 0.95rem;
+      padding: 0.75rem 0.9rem;
       border: 1px solid var(--border);
-      border-left: 3px solid var(--color-sage);
-      border-radius: 0;
-      background: var(--bg);
+      border-radius: var(--radius);
+      background: var(--surface-muted);
       cursor: pointer;
-      font-size: 0.88rem;
-      transition: border-color 0.15s, background 0.15s;
+      font-size: 0.875rem;
+      transition: border-color 0.15s ease;
     }
     .check-item:hover {
-      border-color: var(--color-sage);
+      border-color: color-mix(in srgb, var(--color-sage) 60%, var(--border));
     }
     .check-item input[type=checkbox] {
-      margin-top: 0.22rem;
-      width: 17px;
-      height: 17px;
+      margin-top: 0.2rem;
+      width: 16px;
+      height: 16px;
       accent-color: var(--color-sage);
       cursor: pointer;
     }
 
     /* ====================================================================== */
-    /* GROUNDED SCIENTIFIC 7-PHASE ROADMAP TIMELINE (ServiceRoadmap.tsx UX)   */
+    /* 7-PHASE ROADMAP TIMELINE                                               */
     /* ====================================================================== */
     .gs-roadmap-timeline {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 2rem;
-      margin-top: 1.5rem;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
     }
     .gs-roadmap-timeline::before {
       content: '';
       position: absolute;
-      left: 20px;
+      left: 14px;
       top: 24px;
       bottom: 24px;
-      width: 2px;
+      width: 1px;
       background: var(--border);
     }
     .phase-card {
       position: relative;
-      margin-left: 56px;
+      margin-left: 42px;
       border: 1px solid var(--border);
-      border-radius: 0;
-      padding: 1.75rem;
+      border-radius: var(--radius);
+      padding: 1.5rem;
       background: var(--card);
-      box-shadow: 0 2px 10px rgba(28, 46, 54, 0.05);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.15s ease;
     }
     .phase-card:hover {
-      border-color: var(--color-sage);
-      box-shadow: 6px 6px 0px 0px rgba(89, 126, 109, 0.35);
+      border-color: color-mix(in srgb, var(--color-sage) 55%, var(--border));
     }
     .phase-card::before {
       content: '';
       position: absolute;
-      left: -46px;
-      top: 28px;
-      width: 20px;
-      height: 20px;
+      left: -34px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: var(--card);
-      border: 4px solid var(--ink);
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      background: var(--bg);
+      border: 2px solid var(--color-sage);
       z-index: 2;
-    }
-    .phase-card:hover::before {
-      border-color: var(--color-sage);
-      transform: scale(1.12);
     }
     @media (max-width: 640px) {
       .gs-roadmap-timeline::before { display: none; }
-      .phase-card { margin-left: 0; padding: 1.25rem; }
+      .phase-card { margin-left: 0; padding: 1.15rem; }
       .phase-card::before { display: none; }
     }
     .phase-title {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       margin-top: 0;
       margin-bottom: 1rem;
       padding-bottom: 0.85rem;
       border-bottom: 1px solid var(--border);
-      font-size: 1.22rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--ink);
     }
     .phase-pill {
-      background: var(--color-arctic);
-      color: var(--ink);
+      background: var(--surface-muted);
+      color: var(--muted);
       border: 1px solid var(--border);
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 0;
-      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
       font-family: var(--font-mono);
-      letter-spacing: 0.08em;
     }
     .phase-3d-jump {
       margin-left: auto;
-      background: var(--color-forest-solid);
-      color: #ffffff;
-      border: 1px solid var(--color-forest-solid);
-      padding: 0.32rem 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.35rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .phase-3d-jump:hover {
-      background: var(--color-sage);
+      background: var(--surface-muted);
       border-color: var(--color-sage);
     }
     .phase-meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 0.9rem;
-      margin: 1rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin: 0.9rem 0;
     }
     .meta-panel {
-      padding: 0.85rem 1rem;
-      border-radius: 0;
-      font-size: 0.86rem;
-      background: var(--bg);
-      border-left: 4px solid var(--color-sage);
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      background: var(--surface-muted);
     }
-    .meta-why { background: rgba(89, 126, 109, 0.1); border-left: 4px solid var(--color-sage); }
-    .meta-fasteners { background: var(--color-arctic-tint); border-left: 4px solid var(--color-forest-solid); }
-    .meta-protip { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+    .meta-why { background: var(--sage-subtle); border-color: color-mix(in srgb, var(--color-sage) 25%, var(--border)); }
+    .meta-fasteners { background: var(--surface-muted); }
+    .meta-protip { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 25%, var(--border)); }
 
     details.audit-details {
-      border: 2px solid var(--border-strong);
-      border-radius: 0;
-      background: var(--bg);
-      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-muted);
+      padding: 1rem 1.25rem;
     }
     details.audit-details summary {
-      font-weight: 900;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
+      font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
       color: var(--ink);
     }
 
     /* ====================================================================== */
-    /* GROUNDED SCIENTIFIC FOOTER (Footer.tsx replica)                        */
+    /* GROUNDED SCIENTIFIC v1.0.0 FOOTER                                      */
     /* ====================================================================== */
     .gs-footer {
-      background: var(--card);
+      background: var(--surface-muted);
       border-top: 1px solid var(--border);
-      padding: 3.5rem 1.5rem 2.5rem;
+      padding: 3rem 1.5rem 2.25rem;
       color: var(--ink);
       margin-top: auto;
     }
@@ -1748,21 +1719,19 @@
     .gs-footer-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 3rem;
-      margin-bottom: 2.5rem;
+      gap: 2.5rem;
+      margin-bottom: 2rem;
     }
     .gs-footer-col-main {
-      flex: 2 1 340px;
+      flex: 2 1 320px;
     }
     .gs-footer-col {
       flex: 1 1 180px;
     }
     .gs-footer-col h4 {
       font-size: 0.75rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin: 0 0 1.1rem 0;
+      font-weight: 500;
+      margin: 0 0 0.85rem 0;
       color: var(--ink);
     }
     .gs-footer-col ul {
@@ -1771,36 +1740,33 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.5rem;
     }
     .gs-footer-col a, .gs-footer-col button {
       background: none;
       border: none;
       padding: 0;
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.8125rem;
       color: var(--muted);
       text-decoration: none;
       cursor: pointer;
       text-align: left;
-      transition: color 0.15s;
+      transition: color 0.15s ease;
     }
     .gs-footer-col a:hover, .gs-footer-col button:hover {
-      color: var(--color-sage);
+      color: var(--ink);
     }
     .gs-footer-bottom {
-      padding-top: 1.75rem;
+      padding-top: 1.5rem;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+      gap: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
@@ -1828,77 +1794,50 @@
 <body data-page="studio" data-edition="v2">
   <script>window.__INITIAL_GS_PAGE = "studio";</script>
 
-  <!-- GROUNDED SCIENTIFIC STICKY WEBSITE HEADER -->
+  <!-- GROUNDED SCIENTIFIC v1.0.0 SLIM STICKY HEADER -->
   <header class="gs-header">
     <div class="gs-header-inner">
       <a href="index.html" class="gs-brand" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('studio');}">
-        <img src="assets/images/gs-logo.png" alt="Grounded Scientific Logo" />
+        <img src="assets/images/gs-logo.png" alt="" />
         <div class="gs-brand-text">
           <span class="gs-brand-title">Grounded Scientific</span>
-          <span class="gs-brand-sub">// Open Hardware Spec 01</span>
+          <span class="gs-brand-sub">/ Bench Build</span>
         </div>
       </a>
 
       <div class="gs-header-mobile-controls no-print">
         <button type="button" class="gs-wake-btn" id="btn-wake-lock" aria-pressed="false" onclick="toggleShopWakeLock()" aria-label="Keep screen awake while building">
-          <span aria-hidden="true">🔆</span> <span id="wake-lock-label">Awake</span>
+          <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="wake-lock-label">Awake</span>
         </button>
         <button type="button" class="gs-icon-btn" onclick="toggleGsTheme()" aria-label="Toggle dark mode" style="min-block-size:36px; min-inline-size:36px;">
-          <span class="material-symbols-outlined" id="gs-theme-icon-mob" style="font-size:19px;">dark_mode</span>
+          <svg class="gs-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="gs-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
       </div>
 
-      <button class="gs-mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" style="min-block-size:36px; min-inline-size:36px;">
-        <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+      <button type="button" class="gs-mobile-toggle" id="gs-mobile-toggle-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="gs-nav-wrap">
+        <svg class="gs-icon gs-icon-lg menu-open" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg class="gs-icon gs-icon-lg menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
 
       <div class="gs-nav-wrap" id="gs-nav-wrap">
-        <nav class="gs-nav" aria-label="Primary Website Navigation">
-          <a href="index.html" class="gs-nav-link active" data-nav="studio" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('studio');}">
-            01 // Studio &amp; 3D CAD
-          </a>
-          <a href="materials.html" class="gs-nav-link" data-nav="materials" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('materials');}">
-            02 // Materials &amp; Cuts
-          </a>
-          <a href="blueprints.html" class="gs-nav-link" data-nav="blueprints" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('blueprints');}">
-            03 // Blueprints &amp; Audit
-          </a>
-          <div class="gs-dropdown">
-            <a href="roadmap.html" class="gs-nav-link" data-nav="roadmap" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('roadmap');}">
-              04 // Build Roadmap
-              <span class="material-symbols-outlined" style="font-size:16px;">expand_more</span>
-            </a>
-            <div class="gs-dropdown-menu">
-              <button class="gs-dropdown-item" onclick="jumpToPhaseRoadmap(1)">Phase 01 // Five 4×4 Legs &amp; Rollers</button>
-              <button class="gs-dropdown-item" onclick="jumpToPhaseRoadmap(2)">Phase 02 // Laminated Front Beam</button>
-              <button class="gs-dropdown-item" onclick="jumpToPhaseRoadmap(3)">Phase 03 // Coplanar Joists &amp; Slots</button>
-              <button class="gs-dropdown-item" onclick="jumpToPhaseRoadmap(4)">Phase 04 // 3/4&quot; Birch Torsion Deck</button>
-              <button class="gs-dropdown-item" onclick="jumpToPhaseRoadmap(5)">Phase 05 // Mitered 1×6 Trim Apron</button>
-              <button class="gs-dropdown-item" onclick="jumpToPhaseRoadmap(6)">Phase 06 // 10° Slanted Backrests</button>
-              <button class="gs-dropdown-item" onclick="jumpToPhaseRoadmap(7)">Phase 07 // Finish, Wax &amp; Cushions</button>
-            </div>
-          </div>
-          <a href="modular_couch_build_guide.html" class="gs-nav-link" data-nav="all" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('all');}">
-            Full Manual
-          </a>
+        <nav class="gs-nav" aria-label="Primary navigation">
+          <a href="index.html" class="gs-nav-link active" aria-current="page" data-nav="studio" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('studio');}">Studio &amp; 3D</a>
+          <a href="materials.html" class="gs-nav-link" data-nav="materials" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('materials');}">Materials &amp; cuts</a>
+          <a href="blueprints.html" class="gs-nav-link" data-nav="blueprints" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('blueprints');}">Blueprints</a>
+          <a href="roadmap.html" class="gs-nav-link" data-nav="roadmap" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('roadmap');}">Build roadmap</a>
+          <a href="modular_couch_build_guide.html" class="gs-nav-link" data-nav="all" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('all');}">Full manual</a>
         </nav>
 
         <div class="gs-header-actions">
-          <a href="https://groundedscientific.com/" target="_blank" rel="noopener" class="gs-icon-btn" title="Grounded Scientific Website">
-            <span class="material-symbols-outlined" style="font-size:19px;">science</span>
-          </a>
-          <a href="https://github.com/armacintosh/bench-build" target="_blank" rel="noopener" class="gs-icon-btn" title="GitHub Repository">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width:17px;height:17px;fill:currentColor;"><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8"/></svg>
-          </a>
-          <a href="https://youtu.be/gW_k-L_8o7U" target="_blank" rel="noopener" class="gs-icon-btn" title="Watch on YouTube">
-            <span class="material-symbols-outlined" style="font-size:20px;">smart_display</span>
-          </a>
-          <button class="gs-icon-btn" onclick="toggleGsTheme()" aria-label="Toggle dark mode" title="Toggle Light / Dark Theme">
-            <span class="material-symbols-outlined" id="gs-theme-icon" style="font-size:19px;">dark_mode</span>
+          <button type="button" class="gs-icon-btn" onclick="toggleGsTheme()" aria-label="Toggle dark mode" title="Toggle light / dark theme">
+            <svg class="gs-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="gs-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
-          <button class="gs-cta-btn" onclick="window.print()">
-            <span class="material-symbols-outlined" style="font-size:16px;">print</span>
-            Print Guide
+          <button type="button" class="gs-cta-btn gs-cta-sm" onclick="window.print()">
+            <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            Print guide
           </button>
         </div>
       </div>
@@ -1908,34 +1847,36 @@
   <!-- GROUNDED SCIENTIFIC HERO SECTION -->
   <section class="gs-hero">
     <div class="gs-hero-inner">
-      <div class="gs-hero-bar"></div>
-      <p class="gs-overline">PhD-Level Structural Rigour // Zero-Context DIY Execution</p>
+      <div class="gs-hero-pill">
+        <span class="gs-hero-dot" aria-hidden="true"></span>
+        Open hardware build guide · PhD-level structural rigor
+      </div>
       <h1>
-        80&quot; × 29&quot; Modular Couch.<br />
-        <span class="text-sage">Built to Trust &amp; Convert.</span>
+        80&quot; × 29&quot; modular playroom couch.<br />
+        <span class="text-sage">Built to trust and convert.</span>
       </h1>
       <p class="gs-hero-subtitle">
         An overbuilt playroom and basement rec-room platform engineered with a coplanar stressed-skin torsion box, hidden wheelbarrow mobility, and two 10° drop-in backrests. Converts in 10 seconds between a lounging sofa, a 1,000+ lb jump-proof bench, and a flat table.
       </p>
       <div class="gs-hero-badges">
-        <span class="gs-badge">Canonical Z-Stack</span>
-        <span class="gs-badge">&gt;1,000 lb Dynamic Rated</span>
-        <span class="gs-badge">71.50&quot; × 15.50&quot; Basket Bay</span>
-        <span class="gs-badge">1.00&quot; Recessed Cushion Tray</span>
-        <span class="gs-badge">3/8&quot; Hidden Rear Rollers</span>
+        <span class="gs-badge">Canonical Z-stack</span>
+        <span class="gs-badge">&gt;1,000 lb rated</span>
+        <span class="gs-badge">71.50&quot; × 15.50&quot; basket bay</span>
+        <span class="gs-badge">1.00&quot; recessed cushion tray</span>
+        <span class="gs-badge">3/8&quot; hidden rear rollers</span>
       </div>
       <div class="gs-hero-ctas no-print">
-        <button class="gs-cta-btn" onclick="switchSitePage('studio'); document.getElementById('cad-canvas-container').scrollIntoView({behavior:'smooth'});">
-          <span class="material-symbols-outlined" style="font-size:18px;">view_in_ar</span>
-          Launch 3D CAD Studio
+        <button type="button" class="gs-cta-btn" onclick="switchSitePage('studio'); document.getElementById('cad-canvas-container').scrollIntoView({behavior:'smooth'});">
+          <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          Open 3D CAD studio
         </button>
-        <button class="gs-cta-btn outline" onclick="switchSitePage('studio'); document.getElementById('video-walkthrough').scrollIntoView({behavior:'smooth'});">
-          <span class="material-symbols-outlined" style="font-size:18px;">play_circle</span>
-          Watch 1080p Video Guide
+        <button type="button" class="gs-cta-btn outline" onclick="switchSitePage('studio'); document.getElementById('video-walkthrough').scrollIntoView({behavior:'smooth'});">
+          <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Watch video guide
         </button>
-        <button class="gs-cta-btn outline" onclick="switchSitePage('roadmap')">
-          <span class="material-symbols-outlined" style="font-size:18px;">timeline</span>
-          7-Phase Build Roadmap
+        <button type="button" class="gs-cta-btn outline" onclick="switchSitePage('roadmap')">
+          <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+          7-phase roadmap
         </button>
       </div>
       <div class="gs-progress-strip no-print" id="shop-progress-strip" role="status" aria-live="polite">
@@ -1954,41 +1895,31 @@
     <!-- MULTI-PAGE WEBSITE VIEW CONTROLLER BAR -->
     <div class="gs-view-bar no-print">
       <div>
-        <span class="mono" style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color:var(--color-sage); display:block;">
-          Interactive Portal View
+        <span style="font-size:0.75rem; font-weight:500; color:var(--color-sage); display:block;">
+          Interactive portal view
         </span>
-        <strong id="active-view-label" style="font-size:0.95rem; text-transform:uppercase; letter-spacing:-0.01em;">
-          01 // Interactive 3D CAD Studio, Video Walkthrough &amp; Z-Stack Spec
+        <strong id="active-view-label" style="font-size:0.9rem; font-weight:600; color:var(--ink);">
+          3D CAD studio, video walkthrough &amp; Z-stack spec
         </strong>
       </div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
         <fieldset class="gs-edition-fieldset no-print">
           <legend>Design Edition Before or After Comparison</legend>
           <label class="gs-edition-option" for="ed-v2">
             <input type="radio" id="ed-v2" name="gs-edition" value="v2" checked onchange="setDesignEdition('v2')" />
-            <span class="gs-edition-label">✨ After: V2 Simplified</span>
+            <span class="gs-edition-label">After: V2 Simplified</span>
           </label>
           <label class="gs-edition-option" for="ed-v1">
             <input type="radio" id="ed-v1" name="gs-edition" value="v1" onchange="setDesignEdition('v1')" />
-            <span class="gs-edition-label">📦 Before: V1 Original</span>
+            <span class="gs-edition-label">Before: V1 Original</span>
           </label>
         </fieldset>
         <div class="gs-view-tabs">
-        <button class="gs-tab-btn active" data-tab="studio" onclick="switchSitePage('studio')">
-          <span class="material-symbols-outlined" style="font-size:16px;">view_in_ar</span> 01. 3D Studio &amp; Video
-        </button>
-        <button class="gs-tab-btn" data-tab="materials" onclick="switchSitePage('materials')">
-          <span class="material-symbols-outlined" style="font-size:16px;">carpenter</span> 02. Materials &amp; Cut Maps
-        </button>
-        <button class="gs-tab-btn" data-tab="blueprints" onclick="switchSitePage('blueprints')">
-          <span class="material-symbols-outlined" style="font-size:16px;">architecture</span> 03. Blueprints &amp; Audit
-        </button>
-        <button class="gs-tab-btn" data-tab="roadmap" onclick="switchSitePage('roadmap')">
-          <span class="material-symbols-outlined" style="font-size:16px;">checklist</span> 04. 7-Phase Roadmap
-        </button>
-        <button class="gs-tab-btn" data-tab="all" onclick="switchSitePage('all')">
-          <span class="material-symbols-outlined" style="font-size:16px;">menu_book</span> All Sections
-        </button>
+          <button type="button" class="gs-tab-btn active" data-tab="studio" onclick="switchSitePage('studio')">Studio</button>
+          <button type="button" class="gs-tab-btn" data-tab="materials" onclick="switchSitePage('materials')">Materials</button>
+          <button type="button" class="gs-tab-btn" data-tab="blueprints" onclick="switchSitePage('blueprints')">Blueprints</button>
+          <button type="button" class="gs-tab-btn" data-tab="roadmap" onclick="switchSitePage('roadmap')">Roadmap</button>
+          <button type="button" class="gs-tab-btn" data-tab="all" onclick="switchSitePage('all')">All sections</button>
         </div>
       </div>
     </div>
@@ -2008,7 +1939,7 @@
       <!-- EMBEDDED INTERACTIVE 3D THREE.JS CAD EXPLORER (ABOVE THE FOLD ON MOBILE!) -->
       <div class="cad-wrapper" style="margin-top:0.25rem;">
         <!-- TOP BAR: HORIZONTALLY SCROLLABLE PHASE STEPPER -->
-        <div class="cad-toolbar" style="background:#090d16; padding:0.55rem 0.75rem; gap:0.5rem;">
+        <div class="cad-toolbar" style="background:#0b0f10; padding:0.55rem 0.75rem; gap:0.5rem;">
           <div class="phase-stepper-scroll" id="phase-stepper-btns" role="group" aria-label="3D build phases">
             <button type="button" class="cad-btn active-mode" data-phase="0" onclick="setBuildPhase(0)">All</button>
             <button type="button" class="cad-btn secondary" data-phase="1" onclick="setBuildPhase(1)">P1: 2×4 Legs</button>
@@ -2093,16 +2024,16 @@
         <summary>Before vs. After Simplification Scorecard (V1 vs. V2)</summary>
         <div class="gs-disclosure-body">
           
-      <div class="alert-box alert-emerald" style="margin:1.35rem 0 1.65rem; border:1.5px solid var(--color-sage); border-left-width:6px; background:var(--card);">
+      <div class="alert-box alert-emerald" style="margin:0.5rem 0 0; border:1px solid var(--border); background:var(--surface-muted); border-radius:var(--radius); padding:1.25rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
           <div>
-            <span class="mono" style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--color-sage);">
-              Before vs. After // Design Simplification &amp; Bug-Fix Scorecard
+            <span class="mono" style="font-size:0.75rem; font-weight:500; color:var(--color-sage);">
+              Before vs. after · Design simplification scorecard
             </span>
-            <h3 style="margin:0.2rem 0 0; font-size:1.1rem;">V1 Original (Before) vs. V2 Simplified &amp; Fixed (After)</h3>
+            <h3 style="margin:0.2rem 0 0; font-size:1.05rem;">V1 Original (before) vs. V2 Simplified &amp; Fixed (after)</h3>
           </div>
           <button type="button" class="gs-cta-btn outline no-print" onclick="setDesignEdition(currentEdition === 'v2' ? 'v1' : 'v2')" id="btn-compare-card-toggle">
-            ⇄ Switch to V1 Original (Before) to Compare
+            ⇄ Switch to V1 Original (before)
           </button>
         </div>
         <div style="overflow-x:auto;">
@@ -2325,21 +2256,21 @@
           </p>
           <div class="grid-3">
             <div class="feature-box">
-              <div class="feature-icon-box"><span class="material-symbols-outlined">layers</span></div>
-              <span class="feature-step-tag">Architecture // 01</span>
-              <h4>Sunken 1.00&quot; Cushion Tray</h4>
+              <div class="feature-icon-box"><svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
+              <span class="feature-step-tag">01 · Platform</span>
+              <h4>Sunken 1.00&quot; cushion tray</h4>
               <p>A <code>3/4&quot;</code> Birch Plywood deck sits directly atop the coplanar <code>2x4</code> torsion frame, while an un-ripped <code>1x6</code> outer apron rises <code>+1.00&quot;</code> above it to hold the 4&quot; foam seat cushion in place without Velcro.</p>
             </div>
             <div class="feature-box">
-              <div class="feature-icon-box"><span class="material-symbols-outlined">motion_photos_on</span></div>
-              <span class="feature-step-tag">Architecture // 02</span>
-              <h4>&ldquo;Wheelbarrow&rdquo; Hidden Mobility</h4>
+              <div class="feature-icon-box"><svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/></svg></div>
+              <span class="feature-step-tag">02 · Mobility</span>
+              <h4>&ldquo;Wheelbarrow&rdquo; hidden mobility</h4>
               <p>The <strong>2 front legs</strong> sit on high-friction <code>3/8&quot;</code> solid rubber grip pads. The <strong>3 rear legs</strong> house fixed-axle rollers protruding exactly <code>3/8&quot;</code> (plus a 20° clearance bevel in V2). Lift the front apron to roll across the room.</p>
             </div>
             <div class="feature-box">
-              <div class="feature-icon-box"><span class="material-symbols-outlined">view_week</span></div>
-              <span class="feature-step-tag">Architecture // 03</span>
-              <h4>Drop-In 10° Slanted Backrests</h4>
+              <div class="feature-icon-box"><svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></div>
+              <span class="feature-step-tag">03 · Modularity</span>
+              <h4>Drop-in 10° slanted backrests</h4>
               <p>Two independent <code>40&quot;</code>-wide backrest modules drop vertically into four rear mortise slots and lift out cleanly for flat table mode (V2 includes 4 flush scrap <code>2×4</code> slot plugs).</p>
             </div>
           </div>
@@ -2347,14 +2278,14 @@
       </details>
 
       <!-- EMBEDDED 1080p NARRATED INSTRUCTIONAL VIDEO WALKTHROUGH -->
-      <div id="video-walkthrough" class="cad-wrapper no-print" style="margin-top:1.5rem; background:#090d16; border:2px solid #1e293b;">
-        <div class="cad-toolbar" style="background:#0f172a; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <div id="video-walkthrough" class="cad-wrapper no-print" style="margin-top:1.5rem; background:#0b0f10; border:1px solid var(--border);">
+        <div class="cad-toolbar" style="background:#101618; justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span id="video-edition-badge" style="background:linear-gradient(135deg,#10b981,#059669); color:#052e16; font-weight:900; font-size:0.75rem; padding:4px 10px; border-radius:6px; letter-spacing:0.05em;">
-              🌱 BEGINNER DIY 3D WALKTHROUGH
+            <span id="video-edition-badge" style="background:rgba(127,169,150,0.16); color:#7fa996; border:1px solid rgba(127,169,150,0.35); font-weight:500; font-size:0.75rem; padding:3px 10px; border-radius:9999px;">
+              Beginner 3D walkthrough
             </span>
-            <strong id="video-player-title" style="color:#f8fafc; font-size:0.96rem;">
-              Simplified 3D CAD Build Video (Tool • Wood • Action — Zero Technical Jargon)
+            <strong id="video-player-title" style="color:#e6ecee; font-size:0.9rem; font-weight:500;">
+              Simplified 3D CAD build video (tool, wood, action)
             </strong>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -4919,27 +4850,28 @@
     </div>
 
     <!-- ================================================================== -->
-    <!-- SECTION 8: GROUNDED SCIENTIFIC WORKSHOP CTA BANNER                 -->
+    <!-- SECTION 8: WORKSHOP CTA BANNER                                     -->
     <!-- ================================================================== -->
-    <section class="card no-print" id="sec-8" data-view="studio materials blueprints roadmap all" style="border:2px solid var(--border-strong); padding:3rem 2rem; text-align:center; position:relative; margin-top:2.5rem;">
-      <div style="position:absolute; top:-14px; right:-14px; width:44px; height:44px; background:var(--color-sage);"></div>
-      <p class="gs-overline" style="margin-bottom:0.5rem;">Workshop Ready // Print or Export</p>
-      <h2 style="font-size:2rem; margin-bottom:0.75rem;">Ready to Build in the Shop?</h2>
-      <p style="max-width:640px; margin:0 auto 1.75rem; color:var(--muted);">
-        Print the complete workshop packet with dedicated <code>@media print</code> formatting for <code>8.5&quot; × 11&quot;</code> sheets, or switch to the continuous single-page manual view.
-      </p>
-      <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;">
-        <button class="gs-cta-btn" onclick="window.print()">
-          <span class="material-symbols-outlined" style="font-size:17px;">print</span>
-          Print Complete Workshop Packet (Cmd/Ctrl+P)
+    <section class="card no-print" id="sec-8" data-view="studio materials blueprints roadmap all" style="background:var(--surface-muted); border:1px solid var(--border); padding:2rem; margin-top:2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
+      <div style="max-width:560px;">
+        <p class="gs-overline" style="margin-bottom:0.35rem;">Workshop ready</p>
+        <h2 style="font-size:1.5rem; margin-bottom:0.4rem;">Ready to build in the shop?</h2>
+        <p style="margin:0; color:var(--muted); font-size:0.9rem;">
+          Print the complete workshop packet formatted for <code>8.5&quot; × 11&quot;</code> sheets, or view the continuous single-page manual.
+        </p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+        <button type="button" class="gs-cta-btn" onclick="window.print()">
+          <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          Print workshop packet
         </button>
-        <button class="gs-cta-btn outline" onclick="switchSitePage('all')">
-          <span class="material-symbols-outlined" style="font-size:17px;">menu_book</span>
-          View All Sections on One Page
+        <button type="button" class="gs-cta-btn outline" onclick="switchSitePage('all')">
+          <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          All sections
         </button>
-        <button class="gs-cta-btn outline" onclick="resetAllCheckboxes()">
-          <span class="material-symbols-outlined" style="font-size:17px;">restart_alt</span>
-          Reset Saved Checkboxes
+        <button type="button" class="gs-cta-btn outline" onclick="resetAllCheckboxes()">
+          <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset checkboxes
         </button>
       </div>
     </section>
@@ -4951,76 +4883,79 @@
     <div class="gs-footer-inner">
       <div class="gs-footer-grid">
         <div class="gs-footer-col-main">
-          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
-            <img src="assets/images/gs-logo.png" alt="Grounded Scientific Logo" style="height:36px; width:auto;" />
-            <strong style="font-size:1.05rem; font-weight:900; text-transform:uppercase; letter-spacing:-0.03em;">Grounded Scientific</strong>
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.85rem;">
+            <img src="assets/images/gs-logo.png" alt="" style="height:24px; width:auto;" />
+            <strong style="font-size:0.875rem; font-weight:600; letter-spacing:-0.015em;">Grounded Scientific</strong>
           </div>
-          <p style="color:var(--muted); font-size:0.88rem; max-width:380px; margin:0 0 1.25rem;">
+          <p style="color:var(--muted); font-size:0.8125rem; max-width:360px; margin:0 0 1rem; line-height:1.6;">
             Grounded Scientific brings PhD-level structural and analytical rigour to practical systems. This open-source hardware portal documents the 80&quot; × 29&quot; Modular Playroom Couch, Bench &amp; Table.
           </p>
-          <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
-            <a href="https://groundedscientific.com/" target="_blank" rel="noopener" class="gs-cta-btn">
-              Visit GroundedScientific.com
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <a href="https://groundedscientific.com/" target="_blank" rel="noopener" class="gs-cta-btn outline gs-cta-sm">
+              groundedscientific.com
             </a>
-            <a href="https://github.com/armacintosh/bench-build" target="_blank" rel="noopener" class="gs-cta-btn outline">
-              GitHub Repository
+            <a href="https://github.com/armacintosh/bench-build" target="_blank" rel="noopener" class="gs-cta-btn outline gs-cta-sm">
+              GitHub
+            </a>
+            <a href="https://youtu.be/tZgbSqcj_mg" target="_blank" rel="noopener" class="gs-cta-btn outline gs-cta-sm">
+              YouTube
             </a>
           </div>
         </div>
 
         <div class="gs-footer-col">
-          <h4>Portal Modules</h4>
+          <h4>Portal modules</h4>
           <ul>
-            <li><button onclick="switchSitePage('studio')">01 // 3D CAD Studio &amp; Video</button></li>
-            <li><button onclick="switchSitePage('materials')">02 // Tool &amp; Shopping Checklists</button></li>
-            <li><button onclick="switchSitePage('materials')">03 // Programmatic SVG Cut Maps</button></li>
-            <li><button onclick="switchSitePage('blueprints')">04 // Orthographic Blueprints</button></li>
-            <li><button onclick="switchSitePage('roadmap')">05 // 7-Phase Assembly Roadmap</button></li>
-            <li><button onclick="switchSitePage('all')">06 // Full Continuous Manual</button></li>
+            <li><button type="button" onclick="switchSitePage('studio')">3D CAD studio &amp; video</button></li>
+            <li><button type="button" onclick="switchSitePage('materials')">Tool &amp; shopping checklists</button></li>
+            <li><button type="button" onclick="switchSitePage('materials')">Programmatic SVG cut maps</button></li>
+            <li><button type="button" onclick="switchSitePage('blueprints')">Orthographic blueprints</button></li>
+            <li><button type="button" onclick="switchSitePage('roadmap')">7-phase assembly roadmap</button></li>
+            <li><button type="button" onclick="switchSitePage('all')">Full continuous manual</button></li>
           </ul>
         </div>
 
         <div class="gs-footer-col">
-          <h4>Video &amp; Assets</h4>
+          <h4>Video &amp; assets</h4>
           <ul>
-            <li><a href="https://youtu.be/tZgbSqcj_mg" target="_blank" rel="noopener">Beginner 3D DIY Video (YouTube)</a></li>
-            <li><a href="https://youtu.be/bgo88c1nscw" target="_blank" rel="noopener">Detailed Blueprint Video (YouTube)</a></li>
-            <li><a href="videos/modular_couch_beginner_video.mp4" download>Download Beginner MP4</a></li>
-            <li><a href="videos/modular_couch_instructional_video.mp4" download>Download Detailed MP4</a></li>
-            <li><a href="docs/bench_spec.md" target="_blank">Canonical Geometry Spec (.md)</a></li>
+            <li><a href="https://youtu.be/tZgbSqcj_mg" target="_blank" rel="noopener">Beginner 3D DIY video (YouTube)</a></li>
+            <li><a href="https://youtu.be/bgo88c1nscw" target="_blank" rel="noopener">Detailed blueprint video (YouTube)</a></li>
+            <li><a href="videos/modular_couch_beginner_video.mp4" download>Download beginner MP4</a></li>
+            <li><a href="videos/modular_couch_instructional_video.mp4" download>Download detailed MP4</a></li>
+            <li><a href="docs/bench_spec.md" target="_blank">Canonical geometry spec (.md)</a></li>
           </ul>
         </div>
       </div>
 
       <div class="gs-footer-bottom">
-        <span>&copy; 2026 Grounded Scientific // Alexander MacIntosh. All Rights Reserved.</span>
-        <span>Design System: Grounded Scientific (#1C2E36 • #597E6D • #E1E9EA • Inter &amp; JetBrains Mono)</span>
+        <span>&copy; 2026 Grounded Scientific · Alexander MacIntosh. All rights reserved.</span>
+        <span>@grounded-scientific/design-system v1.0.0</span>
       </div>
     </div>
   </footer>
 
   <!-- MOBILE BOTTOM THUMB NAVIGATION BAR (< 960px) -->
-  <nav class="gs-bottom-nav no-print" aria-label="Mobile Shop Navigation">
+  <nav class="gs-bottom-nav no-print" aria-label="Mobile shop navigation">
     <button type="button" class="gs-bnav-btn active" data-bnav="studio" onclick="switchSitePage('studio')">
-      <span class="material-symbols-outlined" style="font-size:21px;">view_in_ar</span>
+      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
       <span>Studio</span>
     </button>
     <button type="button" class="gs-bnav-btn" data-bnav="materials" onclick="switchSitePage('materials')">
-      <span class="material-symbols-outlined" style="font-size:21px;">carpenter</span>
+      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
       <span>Cuts</span>
       <span class="nav-badge" id="badge-cuts"></span>
     </button>
     <button type="button" class="gs-bnav-btn" data-bnav="roadmap" onclick="switchSitePage('roadmap')">
-      <span class="material-symbols-outlined" style="font-size:21px;">checklist</span>
+      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
       <span>Steps</span>
       <span class="nav-badge" id="badge-steps"></span>
     </button>
     <button type="button" class="gs-bnav-btn" data-bnav="blueprints" onclick="switchSitePage('blueprints')">
-      <span class="material-symbols-outlined" style="font-size:21px;">architecture</span>
+      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
       <span>Plans</span>
     </button>
     <button type="button" class="gs-bnav-btn" data-bnav="all" onclick="switchSitePage('all')">
-      <span class="material-symbols-outlined" style="font-size:21px;">menu_book</span>
+      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span>Manual</span>
     </button>
   </nav>
@@ -5045,11 +4980,11 @@
   <script>
     // 0. Grounded Scientific Multi-Page Website Router & Dark Mode Toggle
     const GS_VIEW_TITLES = {
-      studio: '01 // Interactive 3D CAD Studio, Video Walkthrough & Z-Stack Spec',
-      materials: '02 // Tool Checklist, Master Shopping List & SVG Cut Maps',
-      blueprints: '03 // Orthographic Architectural Blueprints & Structural Audit',
-      roadmap: '04 // 7-Phase Step-by-Step DIY Assembly Roadmap',
-      all: 'Full Manual // All 8 Engineering & Assembly Sections'
+      studio: '3D CAD studio, video walkthrough & Z-stack spec',
+      materials: 'Tool checklist, shopping list & SVG cut maps',
+      blueprints: 'Orthographic architectural blueprints & structural audit',
+      roadmap: '7-phase step-by-step assembly roadmap',
+      all: 'Full manual: all 8 engineering & assembly sections'
     };
 
     function switchSitePage(page, skipScroll = false) {
@@ -5058,7 +4993,10 @@
       document.body.setAttribute('data-page', target);
 
       document.querySelectorAll('.gs-nav-link[data-nav]').forEach(el => {
-        el.classList.toggle('active', el.getAttribute('data-nav') === target);
+        const active = el.getAttribute('data-nav') === target;
+        el.classList.toggle('active', active);
+        if (active) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
       });
       document.querySelectorAll('.gs-tab-btn[data-tab]').forEach(el => {
         el.classList.toggle('active', el.getAttribute('data-tab') === target);
@@ -5072,10 +5010,10 @@
 
       // Close mobile menu if open
       const navWrap = document.getElementById('gs-nav-wrap');
-      const menuIcon = document.getElementById('mobile-menu-icon');
+      const toggleBtn = document.getElementById('gs-mobile-toggle-btn');
       if (navWrap && navWrap.classList.contains('mobile-open')) {
         navWrap.classList.remove('mobile-open');
-        if (menuIcon) menuIcon.textContent = 'menu';
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
       }
 
       // Resize 3D canvas when switching back to studio or all
@@ -5118,28 +5056,28 @@
 
     function toggleMobileNav() {
       const navWrap = document.getElementById('gs-nav-wrap');
-      const menuIcon = document.getElementById('mobile-menu-icon');
+      const toggleBtn = document.getElementById('gs-mobile-toggle-btn');
       if (!navWrap) return;
       const open = navWrap.classList.toggle('mobile-open');
-      if (menuIcon) menuIcon.textContent = open ? 'close' : 'menu';
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
     }
 
     function syncThemeIcon() {
-      const isDark = document.documentElement.classList.contains('dark');
-      const icon = document.getElementById('gs-theme-icon');
-      const iconMob = document.getElementById('gs-theme-icon-mob');
-      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
-      if (iconMob) iconMob.textContent = isDark ? 'light_mode' : 'dark_mode';
+      // Theme icons swap purely via CSS based on html.dark
     }
 
     function toggleGsTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const m = document.querySelector('meta[name="color-scheme"]');
       if (m) m.setAttribute('content', isDark ? 'dark' : 'light');
       try {
-        localStorage.setItem('gs_theme', isDark ? 'dark' : 'light');
+        if (isDark === systemDark) {
+          localStorage.removeItem('gs_theme');
+        } else {
+          localStorage.setItem('gs_theme', isDark ? 'dark' : 'light');
+        }
       } catch (e) {}
-      syncThemeIcon();
     }
 
     function initEditionPreference() {
@@ -6783,18 +6721,18 @@
       }
       const ytEl = document.getElementById('btn-youtube-link');
       if (isBeginnerVideoEdition) {
-        if (badgeEl) badgeEl.textContent = '🌱 BEGINNER DIY 3D WALKTHROUGH';
-        titleEl.textContent = 'Simplified 3D CAD Build Video (Tool • Wood • Action — Zero Technical Jargon)';
-        btnEl.textContent = '📐 Switch to: Detailed Engineering Blueprint Video';
+        if (badgeEl) badgeEl.textContent = 'Beginner 3D walkthrough';
+        titleEl.textContent = 'Simplified 3D CAD build video (tool, wood, action)';
+        btnEl.textContent = 'Switch to detailed blueprint video';
         dlEl.href = file;
-        dlEl.textContent = '⬇ Download MP4';
+        dlEl.textContent = 'Download MP4';
         if (ytEl) ytEl.href = 'https://youtu.be/tZgbSqcj_mg';
       } else {
-        if (badgeEl) badgeEl.textContent = '📐 DETAILED CAD & BLUEPRINT WALKTHROUGH';
-        titleEl.textContent = 'Complete 7-Phase Workshop Video Walkthrough (3D CAD + Blueprints + Fastener HUD)';
-        btnEl.textContent = '🌱 Switch to: Simplified Beginner 3D Video';
+        if (badgeEl) badgeEl.textContent = 'Detailed CAD & blueprint walkthrough';
+        titleEl.textContent = 'Complete 7-phase workshop video (3D CAD + blueprints)';
+        btnEl.textContent = 'Switch to beginner 3D video';
         dlEl.href = file;
-        dlEl.textContent = '⬇ Download MP4';
+        dlEl.textContent = 'Download MP4';
         if (ytEl) ytEl.href = 'https://youtu.be/bgo88c1nscw';
       }
     }
