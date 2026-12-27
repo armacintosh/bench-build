@@ -25,8 +25,11 @@
   <text x="296.9" y="451.28" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0369a1">UNOBSTRUCTED BASKET BAY</text>
   <text x="296.9" y="475.22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0284c7">71.50&quot; W × 13.00&quot; H (12.75&quot; to Apron)</text>
 
-  <!-- Front Rubber Pad + 2-Ply 2x4 Leg (Part A2 front, Part A1 back) -->
+  <!-- Front Rubber Pad + 2-Ply 2x4 Leg (Part A2 front, Part A1 back) + Part P 1/4" Sleeve -->
   <rect x="161.45" y="537.275" width="37.8" height="4.725" fill="#1e293b"/>
+  <rect x="158.3" y="381.35" width="3.15" height="155.92499999999998" fill="#c084fc" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="155.78" y="460.1" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#7e22ce">Part P 1/4&quot;</text>
+  <text x="155.78" y="475.22" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#7e22ce">(1/2&quot; Reveal)</text>
   <rect x="161.45" y="378.20000000000005" width="18.9" height="159.075" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8"/>
   <rect x="180.35" y="334.1" width="18.9" height="203.17499999999998" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>
   <text x="170.9" y="460.1" text-anchor="middle" transform="rotate(-90 170.9 460.1)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A2 (12-5/8&quot;)</text>

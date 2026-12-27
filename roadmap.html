@@ -2082,6 +2082,7 @@
           <span><i class="legend-dot" style="background:#fbbf24;"></i>2×4 Frame (4 Joists) &amp; Raised Slots</span>
           <span><i class="legend-dot" style="background:#f97316;"></i>3/4&quot; Birch Deck (24.5&quot;)</span>
           <span><i class="legend-dot" style="background:#a78bfa;"></i>Un-Ripped 1×6 Aprons (90° Ends)</span>
+          <span><i class="legend-dot" style="background:#c084fc;"></i>1/4&quot; Leg Sleeves [P]</span>
           <span><i class="legend-dot" style="background:#fb923c;"></i>Single-2×4 Backrests (10°)</span>
           <span><i class="legend-dot" style="background:#22c55e;"></i>Table-Mode Plugs [N]</span>
           <span style="margin-left:auto;color:#fde68a;">🔍 Tap any 3D part to inspect!</span>
@@ -2118,8 +2119,8 @@
               <tr>
                 <td><strong>Lumber Profiles to Buy</strong></td>
                 <td class="mono">6 (4×4, 2×4, 2×6, 1×6, 1×2, Ply)</td>
-                <td class="mono"><strong>3</strong> (8× 2×4, 3× 1×6, 1× 3/4&quot; Ply)</td>
-                <td><strong>−3 wood SKUs</strong></td>
+                <td class="mono"><strong>3</strong> structural + <strong>1/4&quot;</strong> leg sleeve wrap</td>
+                <td><strong>−2 SKUs</strong> &amp; clean stain-grade legs</td>
               </tr>
               <tr>
                 <td><strong>Fastener Boxes</strong></td>
@@ -2130,7 +2131,7 @@
               <tr>
                 <td><strong>Cut Wood Pieces</strong></td>
                 <td class="mono">42 pieces (8 shaped 2×6 halves + 6 caps)</td>
-                <td class="mono"><strong>36 active</strong> (+ 4 bonus slot plugs)</td>
+                <td class="mono"><strong>36 structural</strong> (+ 6 [P] sleeves, 4 [N] plugs)</td>
                 <td><strong>0 glue-laminated uprights</strong></td>
               </tr>
               <tr>
@@ -2207,8 +2208,8 @@
           <tr>
             <td><strong>Five 2-Ply Laminated 2×4 Legs</strong></td>
             <td class="mono">Z = 0.375&quot; to 16.500&quot;</td>
-            <td class="mono">A1: 16-1/8&quot; | A2: 12-5/8&quot;</td>
-            <td>Glued &amp; screwed face-to-face for instant factory-square 1.50&quot;×3.50&quot; shoulder ledges—zero chiseling!</td>
+            <td class="mono">A1: 16-1/8&quot; | A2: 12-5/8&quot;<br>Part P: 6× 12-3/8&quot;</td>
+            <td>Glued &amp; screwed face-to-face for instant factory-square ledges; wrapped w/ <strong>1/4&quot;×3.5&quot; stain-grade Craftsman sleeves [P]</strong> (1/2&quot; reveal hides 2×4 seams).</td>
           </tr>
           <tr>
             <td><strong>Unobstructed Front Basket Bay</strong></td>
@@ -2427,7 +2428,7 @@
         <span class="section-num">Module 02B // V2 BOM</span>
       </div>
 
-      <h3>3A. Lumber &amp; Sheet Goods (3 Profiles Total — Down From 6!)</h3>
+      <h3>3A. Lumber &amp; Sheet Goods (3 Structural SKUs + 1/4&quot; Trim Wrap!)</h3>
       <table>
         <thead>
           <tr>
@@ -2463,6 +2464,14 @@
             <td class="mono"><strong>1 Sheet</strong></td>
             <td>Full-coverage Deck [G] (78.50&quot;×24.50&quot;) + 2 Backrest Panels [L] (39.25&quot;×15.00&quot;)</td>
             <td>Have the store make one rip at <strong>24-1/2&quot;</strong> if hauling in an SUV.</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" data-store="v2-buy-4"></td>
+            <td><strong>1/4&quot; × 4&quot; × 4 ft Hardwood Craft Boards</strong> (Oak / Poplar / Maple)</td>
+            <td class="mono">0.25&quot; × 3.50&quot; × 48&quot;</td>
+            <td class="mono"><strong>2 Boards</strong><br><small>(or 1× 8 ft)</small></td>
+            <td><strong>6× Leg L-Wrap Sleeves [Part P]</strong> @ 12-3/8&quot; (FL front/side, FR front/side, BL/BR sides)</td>
+            <td>Match species to your 1×6 aprons! Straight 90° cuts — hides the 2-ply 2×4 seam w/ a crisp 1/2&quot; shadow reveal.</td>
           </tr>
         </tbody>
       </table>
@@ -2658,6 +2667,14 @@
             <td class="mono cut-dim-cell"><strong>1.560&quot;</strong> (1-9/16&quot;)</td>
             <td>Bonus cuts from 7.6&quot; tail of 2×4 #8. Drop flush @ Z=17.25&quot; when backrests are off!</td>
           </tr>
+          <tr>
+            <td><input type="checkbox" data-store="v2-cut-P"></td>
+            <td><span class="part-tag">P</span></td>
+            <td><strong>Hardwood Leg L-Wrap Sleeves</strong></td>
+            <td>1/4&quot;×4&quot; Craft</td><td class="mono"><strong>6</strong></td><td class="mono">0.25&quot;×3.50&quot;</td>
+            <td class="mono cut-dim-cell"><strong>12.375&quot;</strong> (12-3/8&quot;)</td>
+            <td>FL/FR front &amp; outer side + BL/BR outer side (Z=0.375..12.75&quot;). Match 20° bevel on 2 rear sleeves!</td>
+          </tr>
         </tbody>
       </table>
 
@@ -2812,15 +2829,15 @@
   <text x="815" y="280" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#334155">Rest on screw stops at Z=13.75&quot;</text>
 </svg>
       <h3>SVG 3: V2 Complete Lumber Map (8× 2×4 + 3× 1×6 — Zero 4×4/2×6/1×2)</h3>
-      <svg role="img" aria-label="V2 dimensional lumber cut map showing eight 2x4 boards and three 1x6 boards with zero 4x4, 2x6, or 1x2 lumber" viewBox="0 0 980 560" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
-  <rect width="980" height="560" fill="#f8fafc" rx="8"/>
+      <svg role="img" aria-label="V2 dimensional lumber cut map showing eight 2x4 boards, three 1x6 boards, and two 1/4x4x4ft hardwood craft boards for Part P leg sleeves" viewBox="0 0 980 650" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="650" fill="#f8fafc" rx="8"/>
   <text x="16" y="26" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">
-    V2 DIMENSIONAL LUMBER MAP — ONLY 2×4s &amp; 1×6s (All 96&quot; Boards, Every Cut Fits w/ 2.75&quot;+ Margin!)
+    V2 DIMENSIONAL LUMBER MAP — 2×4s, 1×6s &amp; 1/4&quot; Craft Sleeves [Part P] (Zero 4×4, 2×6, or 1×2!)
   </text>
   <text x="960" y="26" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#15803d" font-weight="700">
     Gray = Spare Offcut | Zero 4x4, 2x6, or 1x2!
   </text>
-  <text x="16" y="67" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #1 (8 ft)</text><text x="16" y="81" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="52" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="52" width="596.6" height="34" fill="#fde68a" stroke="#1e293b" stroke-width="1.2"/><text x="473.3" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">B1: Front Outer Rail (78.50")</text><rect x="772.5" y="52" width="53.2" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="799.1" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f172a">F: End (7")</text><rect x="826.7" y="52" width="53.2" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="853.3" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f172a">F: End (7")</text><text x="16" y="112" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #2 (8 ft)</text><text x="16" y="126" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="97" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="97" width="596.6" height="34" fill="#fde68a" stroke="#1e293b" stroke-width="1.2"/><text x="473.3" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">B2: Main Back Rail (78.50")</text><rect x="772.5" y="97" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="820.5" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2: Ledge #1 (12.63")</text><text x="16" y="157" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #3 (8 ft)</text><text x="16" y="171" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="142" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="142" width="596.6" height="34" fill="#fde68a" stroke="#1e293b" stroke-width="1.2"/><text x="473.3" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">B3: Rear Backer Rail (78.50")</text><rect x="772.5" y="142" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="820.5" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2: Ledge #2 (12.63")</text><text x="16" y="202" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #4 (8 ft)</text><text x="16" y="216" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="187" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="187" width="543.4" height="34" fill="#fdba74" stroke="#1e293b" stroke-width="1.2"/><text x="446.7" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">C: Inner Front Beam (71.50")</text><rect x="719.4" y="187" width="140.6" height="34" fill="#86efac" stroke="#1e293b" stroke-width="1.2"/><text x="789.6" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">D: Side L (18.50")</text><text x="16" y="247" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #5 (8 ft)</text><text x="16" y="261" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="232" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="232" width="152.0" height="34" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/><text x="251.0" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">E: Joist 1 (20")</text><rect x="327.9" y="232" width="152.0" height="34" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/><text x="403.9" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">E: Joist 2 (20")</text><rect x="480.9" y="232" width="152.0" height="34" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/><text x="556.9" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">E: Joist 3 (20")</text><rect x="633.8" y="232" width="152.0" height="34" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/><text x="709.8" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">E: Joist 4 (20")</text><rect x="786.8" y="232" width="95.0" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="834.3" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">F: Ctr (12.5")</text><text x="16" y="292" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #6 (8 ft)</text><text x="16" y="306" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="277" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="277" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="236.3" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1: Leg 1 (16.1")</text><rect x="298.5" y="277" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="359.8" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1: Leg 2 (16.1")</text><rect x="422.0" y="277" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="483.3" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1: Leg 3 (16.1")</text><rect x="545.5" y="277" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="606.8" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1: Leg 4 (16.1")</text><rect x="669.0" y="277" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="717.0" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2 #3 (12.6")</text><rect x="765.9" y="277" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="813.9" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2 #4 (12.6")</text><text x="16" y="337" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #7 (8 ft)</text><text x="16" y="351" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="322" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="322" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="236.3" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1 #5 (16.1")</text><rect x="298.5" y="322" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="346.5" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2 #5 (12.6")</text><rect x="395.4" y="322" width="140.6" height="34" fill="#86efac" stroke="#1e293b" stroke-width="1.2"/><text x="465.7" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">D: Side R (18.5")</text><rect x="537.0" y="322" width="172.9" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="623.4" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">F: Mid (22.75")</text><rect x="710.8" y="322" width="172.9" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="797.2" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">F: Mid (22.75")</text><text x="16" y="382" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #8 (8 ft)</text><text x="16" y="396" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="367" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="367" width="167.2" height="34" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/><text x="258.6" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">K: Upright 1 (22")</text><rect x="343.1" y="367" width="167.2" height="34" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/><text x="426.8" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">K: Upright 2 (22")</text><rect x="511.3" y="367" width="167.2" height="34" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/><text x="594.9" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">K: Upright 3 (22")</text><rect x="679.5" y="367" width="167.2" height="34" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/><text x="763.1" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">K: Upright 4 (22")</text><rect x="847.6" y="367" width="50.3" height="34" fill="#86efac" stroke="#1e293b" stroke-width="1.2"/><text x="872.8" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f172a">4×[N]</text><text x="16" y="427" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1x6 #1 (8 ft)</text><text x="16" y="441" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Stain 0.75"×5.5"</text><rect x="175" y="412" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="412" width="608.0" height="34" fill="#ddd6fe" stroke="#1e293b" stroke-width="1.2"/><text x="479.0" y="433" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Part H1: Front Apron (80.00" Straight 90° Butt Ends)</text><text x="16" y="472" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1x6 #2 (8 ft)</text><text x="16" y="486" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Stain 0.75"×5.5"</text><rect x="175" y="457" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="457" width="596.6" height="34" fill="#ddd6fe" stroke="#1e293b" stroke-width="1.2"/><text x="473.3" y="478" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Part H2: Rear Apron (78.50" Tucked Flush at Z=17.25")</text><text x="16" y="517" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1x6 #3 (8 ft)</text><text x="16" y="531" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Stain 0.75"×5.5"</text><rect x="175" y="502" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="502" width="214.7" height="34" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.2"/><text x="282.4" y="523" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Part I: Left Side Apron (28.25")</text><rect x="390.6" y="502" width="214.7" height="34" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.2"/><text x="498.0" y="523" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Part I: Right Side Apron (28.25")</text>
+  <text x="16" y="67" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #1 (8 ft)</text><text x="16" y="81" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="52" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="52" width="596.6" height="34" fill="#fde68a" stroke="#1e293b" stroke-width="1.2"/><text x="473.3" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">B1: Front Outer Rail (78.50")</text><rect x="772.5" y="52" width="53.2" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="799.1" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f172a">F: End (7")</text><rect x="826.7" y="52" width="53.2" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="853.3" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f172a">F: End (7")</text><text x="16" y="112" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #2 (8 ft)</text><text x="16" y="126" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="97" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="97" width="596.6" height="34" fill="#fde68a" stroke="#1e293b" stroke-width="1.2"/><text x="473.3" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">B2: Main Back Rail (78.50")</text><rect x="772.5" y="97" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="820.5" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2: Ledge #1 (12.63")</text><text x="16" y="157" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #3 (8 ft)</text><text x="16" y="171" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="142" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="142" width="596.6" height="34" fill="#fde68a" stroke="#1e293b" stroke-width="1.2"/><text x="473.3" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">B3: Rear Backer Rail (78.50")</text><rect x="772.5" y="142" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="820.5" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2: Ledge #2 (12.63")</text><text x="16" y="202" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #4 (8 ft)</text><text x="16" y="216" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="187" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="187" width="543.4" height="34" fill="#fdba74" stroke="#1e293b" stroke-width="1.2"/><text x="446.7" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">C: Inner Front Beam (71.50")</text><rect x="719.4" y="187" width="140.6" height="34" fill="#86efac" stroke="#1e293b" stroke-width="1.2"/><text x="789.6" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">D: Side L (18.50")</text><text x="16" y="247" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #5 (8 ft)</text><text x="16" y="261" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="232" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="232" width="152.0" height="34" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/><text x="251.0" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">E: Joist 1 (20")</text><rect x="327.9" y="232" width="152.0" height="34" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/><text x="403.9" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">E: Joist 2 (20")</text><rect x="480.9" y="232" width="152.0" height="34" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/><text x="556.9" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">E: Joist 3 (20")</text><rect x="633.8" y="232" width="152.0" height="34" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.2"/><text x="709.8" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">E: Joist 4 (20")</text><rect x="786.8" y="232" width="95.0" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="834.3" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">F: Ctr (12.5")</text><text x="16" y="292" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #6 (8 ft)</text><text x="16" y="306" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="277" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="277" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="236.3" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1: Leg 1 (16.1")</text><rect x="298.5" y="277" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="359.8" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1: Leg 2 (16.1")</text><rect x="422.0" y="277" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="483.3" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1: Leg 3 (16.1")</text><rect x="545.5" y="277" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="606.8" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1: Leg 4 (16.1")</text><rect x="669.0" y="277" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="717.0" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2 #3 (12.6")</text><rect x="765.9" y="277" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="813.9" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2 #4 (12.6")</text><text x="16" y="337" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #7 (8 ft)</text><text x="16" y="351" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="322" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="322" width="122.5" height="34" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2"/><text x="236.3" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">A1 #5 (16.1")</text><rect x="298.5" y="322" width="95.9" height="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.2"/><text x="346.5" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">A2 #5 (12.6")</text><rect x="395.4" y="322" width="140.6" height="34" fill="#86efac" stroke="#1e293b" stroke-width="1.2"/><text x="465.7" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">D: Side R (18.5")</text><rect x="537.0" y="322" width="172.9" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="623.4" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">F: Mid (22.75")</text><rect x="710.8" y="322" width="172.9" height="34" fill="#fca5a5" stroke="#1e293b" stroke-width="1.2"/><text x="797.2" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">F: Mid (22.75")</text><text x="16" y="382" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2x4 #8 (8 ft)</text><text x="16" y="396" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Actual 1.5"×3.5"</text><rect x="175" y="367" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="367" width="167.2" height="34" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/><text x="258.6" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">K: Upright 1 (22")</text><rect x="343.1" y="367" width="167.2" height="34" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/><text x="426.8" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">K: Upright 2 (22")</text><rect x="511.3" y="367" width="167.2" height="34" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/><text x="594.9" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">K: Upright 3 (22")</text><rect x="679.5" y="367" width="167.2" height="34" fill="#fed7aa" stroke="#1e293b" stroke-width="1.2"/><text x="763.1" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">K: Upright 4 (22")</text><rect x="847.6" y="367" width="50.3" height="34" fill="#86efac" stroke="#1e293b" stroke-width="1.2"/><text x="872.8" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f172a">4×[N]</text><text x="16" y="427" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1x6 #1 (8 ft)</text><text x="16" y="441" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Stain 0.75"×5.5"</text><rect x="175" y="412" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="412" width="608.0" height="34" fill="#ddd6fe" stroke="#1e293b" stroke-width="1.2"/><text x="479.0" y="433" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Part H1: Front Apron (80.00" Straight 90° Butt Ends)</text><text x="16" y="472" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1x6 #2 (8 ft)</text><text x="16" y="486" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Stain 0.75"×5.5"</text><rect x="175" y="457" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="457" width="596.6" height="34" fill="#ddd6fe" stroke="#1e293b" stroke-width="1.2"/><text x="473.3" y="478" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Part H2: Rear Apron (78.50" Tucked Flush at Z=17.25")</text><text x="16" y="517" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1x6 #3 (8 ft)</text><text x="16" y="531" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Stain 0.75"×5.5"</text><rect x="175" y="502" width="729.6" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><rect x="175.0" y="502" width="214.7" height="34" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.2"/><text x="282.4" y="523" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Part I: Left Side Apron (28.25")</text><rect x="390.6" y="502" width="214.7" height="34" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.2"/><text x="498.0" y="523" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Part I: Right Side Apron (28.25")</text><text x="16" y="562" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1/4"×4" #1 (4 ft)</text><text x="16" y="576" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Craft 0.25"×3.5"</text><rect x="175" y="547" width="364.8" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><text x="549.8" y="568" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">48&quot; board (37.38&quot; used — or fit all 6 on 1× 8 ft!)</text><rect x="175.0" y="547" width="94.0" height="34" fill="#f0abfc" stroke="#1e293b" stroke-width="1.2"/><text x="222.0" y="568" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">P: FL Front (12.38")</text><rect x="270.0" y="547" width="94.0" height="34" fill="#f0abfc" stroke="#1e293b" stroke-width="1.2"/><text x="317.0" y="568" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">P: FL Side (12.38")</text><rect x="365.0" y="547" width="94.0" height="34" fill="#f0abfc" stroke="#1e293b" stroke-width="1.2"/><text x="412.0" y="568" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">P: FR Front (12.38")</text><text x="16" y="607" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1/4"×4" #2 (4 ft)</text><text x="16" y="621" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Craft 0.25"×3.5"</text><rect x="175" y="592" width="364.8" height="34" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/><text x="549.8" y="613" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">48&quot; board (37.38&quot; used — or fit all 6 on 1× 8 ft!)</text><rect x="175.0" y="592" width="94.0" height="34" fill="#f0abfc" stroke="#1e293b" stroke-width="1.2"/><text x="222.0" y="613" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">P: FR Side (12.38")</text><rect x="270.0" y="592" width="94.0" height="34" fill="#f0abfc" stroke="#1e293b" stroke-width="1.2"/><text x="317.0" y="613" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">P: BL Side (12.38")</text><rect x="365.0" y="592" width="94.0" height="34" fill="#f0abfc" stroke="#1e293b" stroke-width="1.2"/><text x="412.0" y="613" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#0f172a">P: BR Side (12.38")</text>
 </svg>
     </section>
     </div>
@@ -3423,8 +3440,11 @@
   <text x="296.9" y="451.28" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0369a1">UNOBSTRUCTED BASKET BAY</text>
   <text x="296.9" y="475.22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0284c7">71.50&quot; W × 13.00&quot; H (12.75&quot; to Apron)</text>
 
-  <!-- Front Rubber Pad + 2-Ply 2x4 Leg (Part A2 front, Part A1 back) -->
+  <!-- Front Rubber Pad + 2-Ply 2x4 Leg (Part A2 front, Part A1 back) + Part P 1/4" Sleeve -->
   <rect x="161.45" y="537.275" width="37.8" height="4.725" fill="#1e293b"/>
+  <rect x="158.3" y="381.35" width="3.15" height="155.92499999999998" fill="#c084fc" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="155.78" y="460.1" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#7e22ce">Part P 1/4&quot;</text>
+  <text x="155.78" y="475.22" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#7e22ce">(1/2&quot; Reveal)</text>
   <rect x="161.45" y="378.20000000000005" width="18.9" height="159.075" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8"/>
   <rect x="180.35" y="334.1" width="18.9" height="203.17499999999998" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>
   <text x="170.9" y="460.1" text-anchor="middle" transform="rotate(-90 170.9 460.1)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A2 (12-5/8&quot;)</text>
@@ -3562,8 +3582,12 @@
 
   <rect x="45.9" y="433.05" width="18.2" height="1.9500000000000002" fill="#0f172a"/>
   <rect x="45.9" y="349.2" width="18.2" height="83.85000000000001" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="45.9" y="368.7" width="18.2" height="64.35000000000001" fill="#c084fc" fill-opacity="0.72" stroke="#7e22ce" stroke-width="1.4"/>
+  <rect x="44.6" y="368.7" width="1.3" height="64.35000000000001" fill="#a855f7" stroke="#581c87" stroke-width="1"/>
   <rect x="435.90000000000003" y="433.05" width="18.2" height="1.9500000000000002" fill="#0f172a"/>
   <rect x="435.90000000000003" y="349.2" width="18.2" height="83.85000000000001" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="435.90000000000003" y="368.7" width="18.2" height="64.35000000000001" fill="#c084fc" fill-opacity="0.72" stroke="#7e22ce" stroke-width="1.4"/>
+  <rect x="454.1" y="368.7" width="1.3" height="64.35000000000001" fill="#a855f7" stroke="#581c87" stroke-width="1"/>
 
   <rect x="42.0" y="340.1" width="416.0" height="28.6" fill="#c4b5fd" fill-opacity="0.9" stroke="#4c1d95" stroke-width="2"/>
   <line x1="45.9" y1="345.3" x2="454.1" y2="345.3" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>
@@ -3583,11 +3607,13 @@
 
   <circle cx="521.0" cy="432.66" r="4.5" fill="#dc2626"/>
   <rect x="511.9" y="349.2" width="18.2" height="83.85000000000001" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="510.6" y="368.7" width="1.3" height="64.35000000000001" fill="#a855f7" stroke="#581c87" stroke-width="1"/>
   <circle cx="716.0" cy="432.66" r="4.5" fill="#dc2626"/>
   <rect x="706.9" y="349.2" width="18.2" height="83.85000000000001" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
   <text x="716.0" y="396.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#1e3a8a">Leg_BC (2-Ply 2×4)</text>
   <circle cx="911.0" cy="432.66" r="4.5" fill="#dc2626"/>
   <rect x="901.9000000000001" y="349.2" width="18.2" height="83.85000000000001" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="920.1" y="368.7" width="1.3" height="64.35000000000001" fill="#a855f7" stroke="#581c87" stroke-width="1"/>
 
   <!-- Side aprons visible edges at ends + H2 tucked between -->
   <rect x="508.0" y="340.1" width="3.9000000000000004" height="28.6" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.5"/>
@@ -3620,6 +3646,8 @@
   <text x="32" y="82" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#1e3a8a">DETAIL A: 2-Ply 2×4 Leg Ledge</text>
   <text x="32" y="99" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">Zero Chiseling! Factory-Square Shoulder</text>
   <rect x="85" y="205" width="50" height="100" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="75" y="205" width="10" height="100" fill="#c084fc" stroke="#7e22ce" stroke-width="1.6"/>
+  <rect x="62" y="115" width="23" height="90" fill="#c4b5fd" stroke="#4c1d95" stroke-width="1.6"/>
   <rect x="135" y="115" width="50" height="190" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
   <rect x="85" y="115" width="50" height="90" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
   <line x1="185" y1="145" x2="98" y2="145" stroke="#dc2626" stroke-width="3"/>
@@ -3627,9 +3655,11 @@
   <line x1="185" y1="245" x2="105" y2="245" stroke="#15803d" stroke-width="2.5" stroke-dasharray="3,2"/>
   <text x="198" y="152" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626">#10 × 2-1/2&quot;</text>
   <text x="198" y="166" font-family="JetBrains Mono, monospace" font-size="9" fill="#475569">Rail + Leg Glue</text>
+  <text x="198" y="246" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#7e22ce">Part P Sleeve</text>
+  <text x="198" y="260" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#475569">1/2&quot; Reveal</text>
   <text x="110" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A2</text>
   <text x="160" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A1</text>
-  <text x="32" y="328" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#15803d">Just 2 straight 90° cuts — 6,038 lb front cap!</text>
+  <text x="32" y="328" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#15803d">1/4&quot; sleeve hides 2×4 seam w/ crisp 1/2&quot; shadow line!</text>
 
   <!-- CARD B -->
   <rect x="332" y="58" width="296" height="286" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" rx="6"/>
@@ -3848,6 +3878,7 @@
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s1"> <span>Make straight 90° cuts on 1×6: <strong>H1 = 80&quot;</strong>, <strong>H2 = 78-1/2&quot;</strong>, <strong>2× I = 28-1/4&quot; [28.25&quot;]</strong>.</span></label>
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s2"> <span>Fasten Rear <strong>H2</strong> flush with Z=17.25&quot; (between sides) using <strong>#8 × 1-3/4&quot;</strong> trim screws.</span></label>
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s3"> <span>Clamp Side Aprons <strong>I</strong> &amp; Front <strong>H1</strong> using 1&quot; spacer blocks on the deck (+1.00&quot; lip @ Z=18.25&quot;); screw straight into legs &amp; rails.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s4"> <span>Glue &amp; clamp/pin <strong>6× 12-3/8&quot; [Part P]</strong> 1/4&quot;×3.5&quot; hardwood leg sleeves under the 1×6 apron (matching 20° rear bevel) — <strong>1/2&quot; Craftsman shadow reveal</strong> hides 100% of 2×4 seams!</span></label>
           </div>
           <svg role="img" aria-label="V2 Phase 5 diagram: straight 90 degree butt-overlap 1x6 aprons fastened with outer trim screws" viewBox="0 0 640 205" class="phase-svg" xmlns="http://www.w3.org/2000/svg">
   <rect width="640" height="205" fill="#f8fafc" rx="8" stroke="#cbd5e1"/>
@@ -3858,10 +3889,11 @@
   <line x1="65" y1="136" x2="132" y2="136" stroke="#15803d" stroke-width="3.2"/>
   <text x="58" y="70" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#dc2626">+1.00&quot; Lip</text>
   <text x="305" y="78" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">Un-Ripped 5.50&quot; Boards — 3 Simple Steps:</text>
-  <text x="305" y="102" font-family="Inter, sans-serif" font-size="10.8" fill="#334155">1. Tuck Rear H2 (78.50&quot;) flush w/ Z=17.25&quot; between sides.</text>
-  <text x="305" y="124" font-family="Inter, sans-serif" font-size="10.8" fill="#334155">2. Mount Side Aprons I (28.25&quot;) w/ +1.00&quot; tray lip (Z=18.25&quot;).</text>
-  <text x="305" y="146" font-family="Inter, sans-serif" font-size="10.8" fill="#334155">3. Overlap Front H1 (80.00&quot;) &amp; fasten w/ #8 × 1-3/4&quot; trim screws.</text>
-  <text x="305" y="170" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#15803d">Fastens straight into front legs — corners never pop open!</text>
+  <text x="305" y="100" font-family="Inter, sans-serif" font-size="10.5" fill="#334155">1. Tuck Rear H2 (78.50&quot;) flush w/ Z=17.25&quot; between sides.</text>
+  <text x="305" y="120" font-family="Inter, sans-serif" font-size="10.5" fill="#334155">2. Mount Side Aprons I (28.25&quot;) w/ +1.00&quot; tray lip (Z=18.25&quot;).</text>
+  <text x="305" y="140" font-family="Inter, sans-serif" font-size="10.5" fill="#334155">3. Overlap Front H1 (80.00&quot;) &amp; fasten w/ #8 × 1-3/4&quot; trim screws.</text>
+  <text x="305" y="160" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7e22ce">4. Wrap 4 corner legs w/ 6× 12-3/8&quot; [P] 1/4&quot; hardwood sleeves!</text>
+  <text x="305" y="182" font-family="JetBrains Mono, monospace" font-size="9.3" font-weight="700" fill="#15803d">1/2&quot; Craftsman shadow reveal hides 100% of 2×4 seams.</text>
 </svg>
           <div class="phase-footer-bar no-print">
             <label class="phase-done-toggle"><input type="checkbox" data-store="v2-phase-done-5" onchange="onPhaseDoneToggle(5, this.checked)"> <span>✓ Phase 05 Complete</span></label>
@@ -5130,6 +5162,7 @@
             + '<span><i class="legend-dot" style="background:#fbbf24;"></i>2×4 Frame (4 Joists) &amp; Raised Slots</span>'
             + '<span><i class="legend-dot" style="background:#f97316;"></i>3/4&quot; Birch Deck (24.5&quot;)</span>'
             + '<span><i class="legend-dot" style="background:#a78bfa;"></i>Un-Ripped 1×6 Aprons (90° Ends)</span>'
+            + '<span><i class="legend-dot" style="background:#c084fc;"></i>1/4&quot; Leg Sleeves [P]</span>'
             + '<span><i class="legend-dot" style="background:#fb923c;"></i>Single-2×4 Backrests (10°)</span>'
             + '<span><i class="legend-dot" style="background:#22c55e;"></i>Table-Mode Plugs [N]</span>'
             + '<span style="margin-left:auto;color:#fde68a;">🔍 Hover any 3D part to inspect!</span>';
@@ -5894,9 +5927,9 @@
         cam: [55, 54, -72]
       },
       5: {
-        title: 'V2 Phase 5 of 7: Straight 90° Butt-Overlap 1×6 Aprons (Zero Miters!)',
-        desc: 'Un-ripped Rear H2 (78.5") sits flush @ Z=17.25". Sides [I] & Front [H1] rise +1.00" (Z=18.25") & lock straight into the corner legs.',
-        fasteners: '🔩 #8 × 1-3/4" Trim-Head Screws (Fill/Plug Heads)',
+        title: 'V2 Phase 5 of 7: 1×6 Aprons & 1/4" Hardwood Leg Sleeves [Part P]',
+        desc: 'Un-ripped H2 sits flush @ Z=17.25". Sides [I] & Front [H1] rise +1.00" (Z=18.25"). Wrap the 4 corner legs w/ 6× 12-3/8" [Part P] 1/4" hardwood sleeves for a clean 1/2" shadow reveal!',
+        fasteners: '🔩 #8 × 1-3/4" Trim-Head Screws • Glue + Pin/Clamp for Part P Sleeves',
         cam: [68, 40, -80]
       },
       6: {
@@ -5971,13 +6004,46 @@
         addParametricBox(3.5, 1.5, 12.625, lx, 0.75, 0.375, 0x93c5fd, legDown, null, 1.0, {
           tag: 'PART A2', name: `Outer Shoulder Ply — ${lbl}`,
           stock: '2×4 Stud (1.50"×3.50")', dims: '1.50" × 3.50" × 12.625" (12-5/8")',
-          note: 'Creates instant factory-square 1.5"×3.5" ledge at Z = 13.00" (Zero chiseling!)', finish: 'stain_oak'
+          note: 'Creates instant factory-square 1.5"×3.5" ledge at Z = 13.00" (Zero chiseling!)', finish: 'doug_fir'
         });
         addParametricBox(3.5, 1.5, 16.125, lx, 2.25, 0.375, 0x60a5fa, legDown, null, 1.0, {
           tag: 'PART A1', name: `Full-Height Inner Ply — ${lbl}`,
           stock: '2×4 Stud (1.50"×3.50")', dims: '1.50" × 3.50" × 16.125" (16-1/8")',
-          note: 'Z = 0.375..16.50" — Face-glued & screwed to A2 with #10 × 2-1/2" screws', finish: 'stain_oak'
+          note: 'Z = 0.375..16.50" — Face-glued & screwed to A2 with #10 × 2-1/2" screws', finish: 'doug_fir'
         });
+      });
+
+      // 1B. Six 1/4" × 3.50" Hardwood L-Wrap Leg Sleeves [Part P] (Phase 5 — hides 2-ply 2x4 seams!)
+      addParametricBox(3.50, 0.25, 12.375, 0.75, 0.50, 0.375, 0xc084fc, new THREE.Vector3(0, 0, -6), null, 1.0, {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_FL Front',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Glue + pin/clamp under H1 — 1/2" Craftsman shadow reveal hides 2×4 seam!', finish: 'stain_oak'
+      });
+      addParametricBox(0.25, 3.50, 12.375, 0.50, 0.50, 0.375, 0xc084fc, new THREE.Vector3(-6, 0, 0), null, 1.0, {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_FL Outer Side',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Wraps front sleeve edge cleanly — zero rip cut, 1/2" reveal under Side Apron [I]', finish: 'stain_oak'
+      });
+      addParametricBox(3.50, 0.25, 12.375, 75.75, 0.50, 0.375, 0xc084fc, new THREE.Vector3(0, 0, -6), null, 1.0, {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_FR Front',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Glue + pin/clamp under H1 — 1/2" Craftsman shadow reveal hides 2×4 seam!', finish: 'stain_oak'
+      });
+      addParametricBox(0.25, 3.50, 12.375, 79.25, 0.50, 0.375, 0xc084fc, new THREE.Vector3(6, 0, 0), null, 1.0, {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_FR Outer Side',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Wraps front sleeve edge cleanly — zero rip cut, 1/2" reveal under Side Apron [I]', finish: 'stain_oak'
+      });
+      const sleeveRearPts = [[21.75, 0.375], [24.50, 0.375], [25.25, 0.675], [25.25, 12.75], [21.75, 12.75]];
+      addExtrudedYZShape(sleeveRearPts, 0.50, 0.25, 0xc084fc, new THREE.Vector3(-6, 0, 0), null, 'stain_oak', {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_BL Outer Side (20° Bevel)',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Matches 20° bottom-back bevel — hides rear 2-ply 2×4 seam w/ 1/2" reveal!', finish: 'stain_oak'
+      });
+      addExtrudedYZShape(sleeveRearPts, 79.25, 0.25, 0xc084fc, new THREE.Vector3(6, 0, 0), null, 'stain_oak', {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_BR Outer Side (20° Bevel)',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Matches 20° bottom-back bevel — hides rear 2-ply 2×4 seam w/ 1/2" reveal!', finish: 'stain_oak'
       });
 
       // 2. Three Rear 2-Ply 2x4 Legs + 20° Bevel + Bolt-On Inner Rollers
@@ -5995,15 +6061,15 @@
         addParametricBox(3.5, 1.5, 16.125, lx, 22.25, 0.375, 0x60a5fa, legDown, null, 1.0, {
           tag: 'PART A1', name: `Full-Height Inner Ply — ${lbl}`,
           stock: '2×4 Stud (1.50"×3.50")', dims: '1.50" × 3.50" × 16.125" (16-1/8")',
-          note: 'Y = 22.25..23.75", Z = 0.375..16.50"', finish: 'stain_oak'
+          note: 'Y = 22.25..23.75", Z = 0.375..16.50"', finish: 'doug_fir'
         });
         // Extruded Part A2 with 20° bottom-back floor-clearance bevel
         addExtrudedYZShape(
           [[23.75, 0.375], [24.50, 0.375], [25.25, 0.675], [25.25, 13.00], [23.75, 13.00]],
-          lx, 3.50, 0x93c5fd, legDown, null, 'stain_oak', {
+          lx, 3.50, 0x93c5fd, legDown, null, 'doug_fir', {
             tag: 'PART A2', name: `Rear Shoulder Ply w/ 20° Bevel — ${lbl}`,
             stock: '2×4 Stud (1.50"×3.50")', dims: '1.50" × 3.50" × 12.625" (20° Back Bevel)',
-            note: 'Instant ledge @ Z=13.00" + 20° chamfer prevents floor scrape during high wheelbarrow lifts!', finish: 'stain_oak'
+            note: 'Instant ledge @ Z=13.00" + 20° chamfer prevents floor scrape during high wheelbarrow lifts!', finish: 'doug_fir'
           }
         );
       });
@@ -6503,7 +6569,7 @@
       if (t === 'PART B') return n.includes('Backer') ? 3 : 2;
       if (t === 'PART D' || t === 'PART E' || t === 'PART F') return 3;
       if (t === 'PART G' || t === 'PART M' || t === 'PART J') return 4;
-      if (t === 'PART H' || t === 'PART I') return 5;
+      if (t === 'PART H' || t === 'PART I' || t === 'PART P') return 5;
       if (t === 'PART K' || t === 'PART L') return 6;
       return 7;
     }

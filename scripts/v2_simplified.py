@@ -230,8 +230,8 @@ def generate_svg_v2_2x4_upright_detail() -> str:
 
 
 def generate_svg_v2_dimensional_lumber_map() -> str:
-    """V2 SVG 3: Complete 3-SKU Lumber Map (8x 2x4 + 3x 1x6 — ZERO 4x4, 2x6, or 1x2!)."""
-    W, H = 980, 560
+    """V2 SVG 3: Complete Lumber Map (8x 2x4 + 3x 1x6 + 2x 1/4x4x4ft Craft Boards)."""
+    W, H = 980, 650
     pad_l = 175
     scale = 7.6
 
@@ -292,6 +292,16 @@ def generate_svg_v2_dimensional_lumber_map() -> str:
             ("Part I: Left Side Apron (28.25\")", 28.25, "#c4b5fd"),
             ("Part I: Right Side Apron (28.25\")", 28.25, "#c4b5fd"),
         ]),
+        ("1/4\"×4\" #1 (4 ft)", "Craft 0.25\"×3.5\"", [
+            ("P: FL Front (12.38\")", 12.375, "#f0abfc"),
+            ("P: FL Side (12.38\")", 12.375, "#f0abfc"),
+            ("P: FR Front (12.38\")", 12.375, "#f0abfc"),
+        ]),
+        ("1/4\"×4\" #2 (4 ft)", "Craft 0.25\"×3.5\"", [
+            ("P: FR Side (12.38\")", 12.375, "#f0abfc"),
+            ("P: BL Side (12.38\")", 12.375, "#f0abfc"),
+            ("P: BR Side (12.38\")", 12.375, "#f0abfc"),
+        ]),
     ]
 
     rows = []
@@ -300,9 +310,12 @@ def generate_svg_v2_dimensional_lumber_map() -> str:
     gap = 11
     for idx, (b_name, b_sub, cuts) in enumerate(boards):
         y = y_start + idx * (row_h + gap)
+        board_len = 48.0 if "4 ft" in b_name else 96.0
         rows.append(f'<text x="16" y="{y + 15}" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">{b_name}</text>')
         rows.append(f'<text x="16" y="{y + 29}" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">{b_sub}</text>')
-        rows.append(f'<rect x="{pad_l}" y="{y}" width="{96*scale:.1f}" height="{row_h}" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/>')
+        rows.append(f'<rect x="{pad_l}" y="{y}" width="{board_len*scale:.1f}" height="{row_h}" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" rx="3"/>')
+        if board_len == 48.0:
+            rows.append(f'<text x="{pad_l + board_len*scale + 10:.1f}" y="{y + 21}" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">48&quot; board (37.38&quot; used — or fit all 6 on 1× 8 ft!)</text>')
         cur_x = 0.0
         for label, length, color in cuts:
             cx = pad_l + cur_x * scale
@@ -312,10 +325,10 @@ def generate_svg_v2_dimensional_lumber_map() -> str:
             rows.append(f'<text x="{cx + cw/2:.1f}" y="{y + 21}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{font_sz}" font-weight="700" fill="#0f172a">{label}</text>')
             cur_x += length + 0.125
 
-    return f'''<svg role="img" aria-label="V2 dimensional lumber cut map showing eight 2x4 boards and three 1x6 boards with zero 4x4, 2x6, or 1x2 lumber" viewBox="0 0 {W} {H}" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+    return f'''<svg role="img" aria-label="V2 dimensional lumber cut map showing eight 2x4 boards, three 1x6 boards, and two 1/4x4x4ft hardwood craft boards for Part P leg sleeves" viewBox="0 0 {W} {H}" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
   <rect width="{W}" height="{H}" fill="#f8fafc" rx="8"/>
   <text x="16" y="26" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">
-    V2 DIMENSIONAL LUMBER MAP — ONLY 2×4s &amp; 1×6s (All 96&quot; Boards, Every Cut Fits w/ 2.75&quot;+ Margin!)
+    V2 DIMENSIONAL LUMBER MAP — 2×4s, 1×6s &amp; 1/4&quot; Craft Sleeves [Part P] (Zero 4×4, 2×6, or 1×2!)
   </text>
   <text x="{W - 20}" y="26" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#15803d" font-weight="700">
     Gray = Spare Offcut | Zero 4x4, 2x6, or 1x2!
@@ -388,8 +401,11 @@ def generate_svg_v2_blueprint_side_section() -> str:
   <text x="{py(11.5)}" y="{pz(7.2)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0369a1">UNOBSTRUCTED BASKET BAY</text>
   <text x="{py(11.5)}" y="{pz(5.3)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0284c7">71.50&quot; W × 13.00&quot; H (12.75&quot; to Apron)</text>
 
-  <!-- Front Rubber Pad + 2-Ply 2x4 Leg (Part A2 front, Part A1 back) -->
+  <!-- Front Rubber Pad + 2-Ply 2x4 Leg (Part A2 front, Part A1 back) + Part P 1/4" Sleeve -->
   <rect x="{py(0.75)}" y="{pz(0.375)}" width="{3.00*s}" height="{0.375*s}" fill="#1e293b"/>
+  <rect x="{py(0.50)}" y="{pz(12.75)}" width="{0.25*s}" height="{12.375*s}" fill="#c084fc" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="{py(0.30)}" y="{pz(6.5)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#7e22ce">Part P 1/4&quot;</text>
+  <text x="{py(0.30)}" y="{pz(5.3)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#7e22ce">(1/2&quot; Reveal)</text>
   <rect x="{py(0.75)}" y="{pz(13.00)}" width="{1.50*s}" height="{12.625*s}" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8"/>
   <rect x="{py(2.25)}" y="{pz(16.50)}" width="{1.50*s}" height="{16.125*s}" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>
   <text x="{py(1.50)}" y="{pz(6.5)}" text-anchor="middle" transform="rotate(-90 {py(1.50)} {pz(6.5)})" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A2 (12-5/8&quot;)</text>
@@ -583,8 +599,12 @@ def generate_svg_v2_blueprint_elevations() -> str:
 
   <rect x="{fx(0.75)}" y="{pz(0.375)}" width="{3.5*s}" height="{0.375*s}" fill="#0f172a"/>
   <rect x="{fx(0.75)}" y="{pz(16.50)}" width="{3.5*s}" height="{16.125*s}" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="{fx(0.75)}" y="{pz(12.75)}" width="{3.5*s}" height="{12.375*s}" fill="#c084fc" fill-opacity="0.72" stroke="#7e22ce" stroke-width="1.4"/>
+  <rect x="{fx(0.50)}" y="{pz(12.75)}" width="{0.25*s}" height="{12.375*s}" fill="#a855f7" stroke="#581c87" stroke-width="1"/>
   <rect x="{fx(75.75)}" y="{pz(0.375)}" width="{3.5*s}" height="{0.375*s}" fill="#0f172a"/>
   <rect x="{fx(75.75)}" y="{pz(16.50)}" width="{3.5*s}" height="{16.125*s}" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="{fx(75.75)}" y="{pz(12.75)}" width="{3.5*s}" height="{12.375*s}" fill="#c084fc" fill-opacity="0.72" stroke="#7e22ce" stroke-width="1.4"/>
+  <rect x="{fx(79.25)}" y="{pz(12.75)}" width="{0.25*s}" height="{12.375*s}" fill="#a855f7" stroke="#581c87" stroke-width="1"/>
 
   <rect x="{fx(0)}" y="{pz(18.25)}" width="{80*s}" height="{5.50*s}" fill="#c4b5fd" fill-opacity="0.9" stroke="#4c1d95" stroke-width="2"/>
   <line x1="{fx(0.75)}" y1="{pz(17.25)}" x2="{fx(79.25)}" y2="{pz(17.25)}" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>
@@ -604,11 +624,13 @@ def generate_svg_v2_blueprint_elevations() -> str:
 
   <circle cx="{rx(2.5)}" cy="{pz(0.45)}" r="4.5" fill="#dc2626"/>
   <rect x="{rx(0.75)}" y="{pz(16.50)}" width="{3.5*s}" height="{16.125*s}" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="{rx(0.50)}" y="{pz(12.75)}" width="{0.25*s}" height="{12.375*s}" fill="#a855f7" stroke="#581c87" stroke-width="1"/>
   <circle cx="{rx(40.0)}" cy="{pz(0.45)}" r="4.5" fill="#dc2626"/>
   <rect x="{rx(38.25)}" y="{pz(16.50)}" width="{3.5*s}" height="{16.125*s}" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
   <text x="{rx(40.0)}" y="{pz(7.5)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#1e3a8a">Leg_BC (2-Ply 2×4)</text>
   <circle cx="{rx(77.5)}" cy="{pz(0.45)}" r="4.5" fill="#dc2626"/>
   <rect x="{rx(75.75)}" y="{pz(16.50)}" width="{3.5*s}" height="{16.125*s}" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="{rx(79.25)}" y="{pz(12.75)}" width="{0.25*s}" height="{12.375*s}" fill="#a855f7" stroke="#581c87" stroke-width="1"/>
 
   <!-- Side aprons visible edges at ends + H2 tucked between -->
   <rect x="{rx(0)}" y="{pz(18.25)}" width="{0.75*s}" height="{5.50*s}" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.5"/>
@@ -644,6 +666,8 @@ def generate_svg_v2_blueprint_joinery_details() -> str:
   <text x="32" y="82" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#1e3a8a">DETAIL A: 2-Ply 2×4 Leg Ledge</text>
   <text x="32" y="99" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">Zero Chiseling! Factory-Square Shoulder</text>
   <rect x="85" y="205" width="50" height="100" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="75" y="205" width="10" height="100" fill="#c084fc" stroke="#7e22ce" stroke-width="1.6"/>
+  <rect x="62" y="115" width="23" height="90" fill="#c4b5fd" stroke="#4c1d95" stroke-width="1.6"/>
   <rect x="135" y="115" width="50" height="190" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
   <rect x="85" y="115" width="50" height="90" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
   <line x1="185" y1="145" x2="98" y2="145" stroke="#dc2626" stroke-width="3"/>
@@ -651,9 +675,11 @@ def generate_svg_v2_blueprint_joinery_details() -> str:
   <line x1="185" y1="245" x2="105" y2="245" stroke="#15803d" stroke-width="2.5" stroke-dasharray="3,2"/>
   <text x="198" y="152" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626">#10 × 2-1/2&quot;</text>
   <text x="198" y="166" font-family="JetBrains Mono, monospace" font-size="9" fill="#475569">Rail + Leg Glue</text>
+  <text x="198" y="246" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#7e22ce">Part P Sleeve</text>
+  <text x="198" y="260" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#475569">1/2&quot; Reveal</text>
   <text x="110" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A2</text>
   <text x="160" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A1</text>
-  <text x="32" y="328" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#15803d">Just 2 straight 90° cuts — 6,038 lb front cap!</text>
+  <text x="32" y="328" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#15803d">1/4&quot; sleeve hides 2×4 seam w/ crisp 1/2&quot; shadow line!</text>
 
   <!-- CARD B -->
   <rect x="332" y="58" width="296" height="286" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" rx="6"/>
@@ -764,10 +790,11 @@ def generate_v2_phase_svgs() -> dict:
   <line x1="65" y1="136" x2="132" y2="136" stroke="#15803d" stroke-width="3.2"/>
   <text x="58" y="70" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#dc2626">+1.00&quot; Lip</text>
   <text x="305" y="78" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">Un-Ripped 5.50&quot; Boards — 3 Simple Steps:</text>
-  <text x="305" y="102" font-family="Inter, sans-serif" font-size="10.8" fill="#334155">1. Tuck Rear H2 (78.50&quot;) flush w/ Z=17.25&quot; between sides.</text>
-  <text x="305" y="124" font-family="Inter, sans-serif" font-size="10.8" fill="#334155">2. Mount Side Aprons I (28.25&quot;) w/ +1.00&quot; tray lip (Z=18.25&quot;).</text>
-  <text x="305" y="146" font-family="Inter, sans-serif" font-size="10.8" fill="#334155">3. Overlap Front H1 (80.00&quot;) &amp; fasten w/ #8 × 1-3/4&quot; trim screws.</text>
-  <text x="305" y="170" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#15803d">Fastens straight into front legs — corners never pop open!</text>
+  <text x="305" y="100" font-family="Inter, sans-serif" font-size="10.5" fill="#334155">1. Tuck Rear H2 (78.50&quot;) flush w/ Z=17.25&quot; between sides.</text>
+  <text x="305" y="120" font-family="Inter, sans-serif" font-size="10.5" fill="#334155">2. Mount Side Aprons I (28.25&quot;) w/ +1.00&quot; tray lip (Z=18.25&quot;).</text>
+  <text x="305" y="140" font-family="Inter, sans-serif" font-size="10.5" fill="#334155">3. Overlap Front H1 (80.00&quot;) &amp; fasten w/ #8 × 1-3/4&quot; trim screws.</text>
+  <text x="305" y="160" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7e22ce">4. Wrap 4 corner legs w/ 6× 12-3/8&quot; [P] 1/4&quot; hardwood sleeves!</text>
+  <text x="305" y="182" font-family="JetBrains Mono, monospace" font-size="9.3" font-weight="700" fill="#15803d">1/2&quot; Craftsman shadow reveal hides 100% of 2×4 seams.</text>
 </svg>''',
         6: '''<svg role="img" aria-label="V2 Phase 6 diagram: four single-ply 2x4 uprights with 10 degree factory tilt and two birch backrest panels" viewBox="0 0 640 205" class="phase-svg" xmlns="http://www.w3.org/2000/svg">
   <rect width="640" height="205" fill="#f8fafc" rx="8" stroke="#cbd5e1"/>
@@ -838,8 +865,8 @@ def get_v2_comparison_card_html() -> str:
               <tr>
                 <td><strong>Lumber Profiles to Buy</strong></td>
                 <td class="mono">6 (4×4, 2×4, 2×6, 1×6, 1×2, Ply)</td>
-                <td class="mono"><strong>3</strong> (8× 2×4, 3× 1×6, 1× 3/4&quot; Ply)</td>
-                <td><strong>−3 wood SKUs</strong></td>
+                <td class="mono"><strong>3</strong> structural + <strong>1/4&quot;</strong> leg sleeve wrap</td>
+                <td><strong>−2 SKUs</strong> &amp; clean stain-grade legs</td>
               </tr>
               <tr>
                 <td><strong>Fastener Boxes</strong></td>
@@ -850,7 +877,7 @@ def get_v2_comparison_card_html() -> str:
               <tr>
                 <td><strong>Cut Wood Pieces</strong></td>
                 <td class="mono">42 pieces (8 shaped 2×6 halves + 6 caps)</td>
-                <td class="mono"><strong>36 active</strong> (+ 4 bonus slot plugs)</td>
+                <td class="mono"><strong>36 structural</strong> (+ 6 [P] sleeves, 4 [N] plugs)</td>
                 <td><strong>0 glue-laminated uprights</strong></td>
               </tr>
               <tr>
@@ -923,8 +950,8 @@ def get_v2_spec_table_html() -> str:
           <tr>
             <td><strong>Five 2-Ply Laminated 2×4 Legs</strong></td>
             <td class="mono">Z = 0.375&quot; to 16.500&quot;</td>
-            <td class="mono">A1: 16-1/8&quot; | A2: 12-5/8&quot;</td>
-            <td>Glued &amp; screwed face-to-face for instant factory-square 1.50&quot;×3.50&quot; shoulder ledges—zero chiseling!</td>
+            <td class="mono">A1: 16-1/8&quot; | A2: 12-5/8&quot;<br>Part P: 6× 12-3/8&quot;</td>
+            <td>Glued &amp; screwed face-to-face for instant factory-square ledges; wrapped w/ <strong>1/4&quot;×3.5&quot; stain-grade Craftsman sleeves [P]</strong> (1/2&quot; reveal hides 2×4 seams).</td>
           </tr>
           <tr>
             <td><strong>Unobstructed Front Basket Bay</strong></td>
@@ -1002,7 +1029,7 @@ def get_v2_materials_html() -> str:
         <span class="section-num">Module 02B // V2 BOM</span>
       </div>
 
-      <h3>3A. Lumber &amp; Sheet Goods (3 Profiles Total — Down From 6!)</h3>
+      <h3>3A. Lumber &amp; Sheet Goods (3 Structural SKUs + 1/4&quot; Trim Wrap!)</h3>
       <table>
         <thead>
           <tr>
@@ -1038,6 +1065,14 @@ def get_v2_materials_html() -> str:
             <td class="mono"><strong>1 Sheet</strong></td>
             <td>Full-coverage Deck [G] (78.50&quot;×24.50&quot;) + 2 Backrest Panels [L] (39.25&quot;×15.00&quot;)</td>
             <td>Have the store make one rip at <strong>24-1/2&quot;</strong> if hauling in an SUV.</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" data-store="v2-buy-4"></td>
+            <td><strong>1/4&quot; × 4&quot; × 4 ft Hardwood Craft Boards</strong> (Oak / Poplar / Maple)</td>
+            <td class="mono">0.25&quot; × 3.50&quot; × 48&quot;</td>
+            <td class="mono"><strong>2 Boards</strong><br><small>(or 1× 8 ft)</small></td>
+            <td><strong>6× Leg L-Wrap Sleeves [Part P]</strong> @ 12-3/8&quot; (FL front/side, FR front/side, BL/BR sides)</td>
+            <td>Match species to your 1×6 aprons! Straight 90° cuts — hides the 2-ply 2×4 seam w/ a crisp 1/2&quot; shadow reveal.</td>
           </tr>
         </tbody>
       </table>
@@ -1233,6 +1268,14 @@ def get_v2_materials_html() -> str:
             <td class="mono cut-dim-cell"><strong>1.560&quot;</strong> (1-9/16&quot;)</td>
             <td>Bonus cuts from 7.6&quot; tail of 2×4 #8. Drop flush @ Z=17.25&quot; when backrests are off!</td>
           </tr>
+          <tr>
+            <td><input type="checkbox" data-store="v2-cut-P"></td>
+            <td><span class="part-tag">P</span></td>
+            <td><strong>Hardwood Leg L-Wrap Sleeves</strong></td>
+            <td>1/4&quot;×4&quot; Craft</td><td class="mono"><strong>6</strong></td><td class="mono">0.25&quot;×3.50&quot;</td>
+            <td class="mono cut-dim-cell"><strong>12.375&quot;</strong> (12-3/8&quot;)</td>
+            <td>FL/FR front &amp; outer side + BL/BR outer side (Z=0.375..12.75&quot;). Match 20° bevel on 2 rear sleeves!</td>
+          </tr>
         </tbody>
       </table>
 
@@ -1403,6 +1446,7 @@ def get_v2_roadmap_html() -> str:
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s1"> <span>Make straight 90° cuts on 1×6: <strong>H1 = 80&quot;</strong>, <strong>H2 = 78-1/2&quot;</strong>, <strong>2× I = 28-1/4&quot; [28.25&quot;]</strong>.</span></label>
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s2"> <span>Fasten Rear <strong>H2</strong> flush with Z=17.25&quot; (between sides) using <strong>#8 × 1-3/4&quot;</strong> trim screws.</span></label>
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s3"> <span>Clamp Side Aprons <strong>I</strong> &amp; Front <strong>H1</strong> using 1&quot; spacer blocks on the deck (+1.00&quot; lip @ Z=18.25&quot;); screw straight into legs &amp; rails.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s4"> <span>Glue &amp; clamp/pin <strong>6× 12-3/8&quot; [Part P]</strong> 1/4&quot;×3.5&quot; hardwood leg sleeves under the 1×6 apron (matching 20° rear bevel) — <strong>1/2&quot; Craftsman shadow reveal</strong> hides 100% of 2×4 seams!</span></label>
           </div>
           {ps[5]}
           <div class="phase-footer-bar no-print">
@@ -1553,9 +1597,9 @@ def get_v2_js_builder_snippet() -> str:
         cam: [55, 54, -72]
       },
       5: {
-        title: 'V2 Phase 5 of 7: Straight 90° Butt-Overlap 1×6 Aprons (Zero Miters!)',
-        desc: 'Un-ripped Rear H2 (78.5") sits flush @ Z=17.25". Sides [I] & Front [H1] rise +1.00" (Z=18.25") & lock straight into the corner legs.',
-        fasteners: '🔩 #8 × 1-3/4" Trim-Head Screws (Fill/Plug Heads)',
+        title: 'V2 Phase 5 of 7: 1×6 Aprons & 1/4" Hardwood Leg Sleeves [Part P]',
+        desc: 'Un-ripped H2 sits flush @ Z=17.25". Sides [I] & Front [H1] rise +1.00" (Z=18.25"). Wrap the 4 corner legs w/ 6× 12-3/8" [Part P] 1/4" hardwood sleeves for a clean 1/2" shadow reveal!',
+        fasteners: '🔩 #8 × 1-3/4" Trim-Head Screws • Glue + Pin/Clamp for Part P Sleeves',
         cam: [68, 40, -80]
       },
       6: {
@@ -1630,13 +1674,46 @@ def get_v2_js_builder_snippet() -> str:
         addParametricBox(3.5, 1.5, 12.625, lx, 0.75, 0.375, 0x93c5fd, legDown, null, 1.0, {
           tag: 'PART A2', name: `Outer Shoulder Ply — ${lbl}`,
           stock: '2×4 Stud (1.50"×3.50")', dims: '1.50" × 3.50" × 12.625" (12-5/8")',
-          note: 'Creates instant factory-square 1.5"×3.5" ledge at Z = 13.00" (Zero chiseling!)', finish: 'stain_oak'
+          note: 'Creates instant factory-square 1.5"×3.5" ledge at Z = 13.00" (Zero chiseling!)', finish: 'doug_fir'
         });
         addParametricBox(3.5, 1.5, 16.125, lx, 2.25, 0.375, 0x60a5fa, legDown, null, 1.0, {
           tag: 'PART A1', name: `Full-Height Inner Ply — ${lbl}`,
           stock: '2×4 Stud (1.50"×3.50")', dims: '1.50" × 3.50" × 16.125" (16-1/8")',
-          note: 'Z = 0.375..16.50" — Face-glued & screwed to A2 with #10 × 2-1/2" screws', finish: 'stain_oak'
+          note: 'Z = 0.375..16.50" — Face-glued & screwed to A2 with #10 × 2-1/2" screws', finish: 'doug_fir'
         });
+      });
+
+      // 1B. Six 1/4" × 3.50" Hardwood L-Wrap Leg Sleeves [Part P] (Phase 5 — hides 2-ply 2x4 seams!)
+      addParametricBox(3.50, 0.25, 12.375, 0.75, 0.50, 0.375, 0xc084fc, new THREE.Vector3(0, 0, -6), null, 1.0, {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_FL Front',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Glue + pin/clamp under H1 — 1/2" Craftsman shadow reveal hides 2×4 seam!', finish: 'stain_oak'
+      });
+      addParametricBox(0.25, 3.50, 12.375, 0.50, 0.50, 0.375, 0xc084fc, new THREE.Vector3(-6, 0, 0), null, 1.0, {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_FL Outer Side',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Wraps front sleeve edge cleanly — zero rip cut, 1/2" reveal under Side Apron [I]', finish: 'stain_oak'
+      });
+      addParametricBox(3.50, 0.25, 12.375, 75.75, 0.50, 0.375, 0xc084fc, new THREE.Vector3(0, 0, -6), null, 1.0, {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_FR Front',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Glue + pin/clamp under H1 — 1/2" Craftsman shadow reveal hides 2×4 seam!', finish: 'stain_oak'
+      });
+      addParametricBox(0.25, 3.50, 12.375, 79.25, 0.50, 0.375, 0xc084fc, new THREE.Vector3(6, 0, 0), null, 1.0, {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_FR Outer Side',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Wraps front sleeve edge cleanly — zero rip cut, 1/2" reveal under Side Apron [I]', finish: 'stain_oak'
+      });
+      const sleeveRearPts = [[21.75, 0.375], [24.50, 0.375], [25.25, 0.675], [25.25, 12.75], [21.75, 12.75]];
+      addExtrudedYZShape(sleeveRearPts, 0.50, 0.25, 0xc084fc, new THREE.Vector3(-6, 0, 0), null, 'stain_oak', {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_BL Outer Side (20° Bevel)',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Matches 20° bottom-back bevel — hides rear 2-ply 2×4 seam w/ 1/2" reveal!', finish: 'stain_oak'
+      });
+      addExtrudedYZShape(sleeveRearPts, 79.25, 0.25, 0xc084fc, new THREE.Vector3(6, 0, 0), null, 'stain_oak', {
+        tag: 'PART P', name: 'Leg L-Wrap Sleeve — Leg_BR Outer Side (20° Bevel)',
+        stock: '1/4" × 4" Hardwood Craft Board', dims: '0.25" × 3.50" × 12.375" (12-3/8")',
+        note: 'Matches 20° bottom-back bevel — hides rear 2-ply 2×4 seam w/ 1/2" reveal!', finish: 'stain_oak'
       });
 
       // 2. Three Rear 2-Ply 2x4 Legs + 20° Bevel + Bolt-On Inner Rollers
@@ -1654,15 +1731,15 @@ def get_v2_js_builder_snippet() -> str:
         addParametricBox(3.5, 1.5, 16.125, lx, 22.25, 0.375, 0x60a5fa, legDown, null, 1.0, {
           tag: 'PART A1', name: `Full-Height Inner Ply — ${lbl}`,
           stock: '2×4 Stud (1.50"×3.50")', dims: '1.50" × 3.50" × 16.125" (16-1/8")',
-          note: 'Y = 22.25..23.75", Z = 0.375..16.50"', finish: 'stain_oak'
+          note: 'Y = 22.25..23.75", Z = 0.375..16.50"', finish: 'doug_fir'
         });
         // Extruded Part A2 with 20° bottom-back floor-clearance bevel
         addExtrudedYZShape(
           [[23.75, 0.375], [24.50, 0.375], [25.25, 0.675], [25.25, 13.00], [23.75, 13.00]],
-          lx, 3.50, 0x93c5fd, legDown, null, 'stain_oak', {
+          lx, 3.50, 0x93c5fd, legDown, null, 'doug_fir', {
             tag: 'PART A2', name: `Rear Shoulder Ply w/ 20° Bevel — ${lbl}`,
             stock: '2×4 Stud (1.50"×3.50")', dims: '1.50" × 3.50" × 12.625" (20° Back Bevel)',
-            note: 'Instant ledge @ Z=13.00" + 20° chamfer prevents floor scrape during high wheelbarrow lifts!', finish: 'stain_oak'
+            note: 'Instant ledge @ Z=13.00" + 20° chamfer prevents floor scrape during high wheelbarrow lifts!', finish: 'doug_fir'
           }
         );
       });

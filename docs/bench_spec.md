@@ -7,10 +7,11 @@
 - **Footprint:** `80.00" L (X) × 29.00" D (Y)` base (`31.91"` at top of `10°` backrest).
 - **Ergonomic Seat Height:** **`21.25"`** (`17.25"` deck + standard `78" × 24" × 4"` foam cushion), down from `23.75"` in V1.
 - **Under-Bench Storage Bay:** **`71.50" W × 13.00" H`** to framing (`12.75"` clear under front `1x6` apron; fits 4× standard `11.5"` cube baskets with zero center front post).
-- **Lumber Profiles (3 SKUs — down from 6):**
+- **Lumber Profiles (3 structural SKUs + `1/4"` leg sleeve wrap):**
   - `8× 2x4 × 8 ft` kiln-dried select studs
   - `3× 1x6 × 8 ft` stain-grade select pine / poplar / oak
   - `1× 3/4" × 4' × 8'` cabinet-grade Birch plywood
+  - `2× 1/4" × 4" × 4 ft` (or `1× 8 ft`) stain-grade hardwood craft boards (oak / poplar / maple) for **Part P** L-wrap leg sleeves
 - **Fasteners (2 boxes — down from 5):**
   - `#10 × 2-1/2"` structural framing screws (T-25)
   - `#8 × 1-3/4"` flat/trim-head wood screws
@@ -20,7 +21,7 @@
 | Feature | Z-Start (`in`) | Z-End (`in`) | Height (`in`) | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Pads (Front) & Bolt-On Rollers (Rear)** | `0.000` | `0.375` | `0.375` | Front `3.5"×3.0"×3/8"` rubber pads; rear inner-face fixed plate/side rollers (`150+ lb` rated) |
-| **5× 2-Ply Laminated `2x4` Legs (`A1/A2`)** | `0.375` | `16.500` | `16.125` | `A1`: `16-1/8"`; `A2`: `12-5/8"` (factory-square ledge @ `Z=13.00"`); `20°` bottom-back bevel on rear 3 `A2` plies |
+| **5× 2-Ply Laminated `2x4` Legs (`A1/A2`) + Sleeves (`P`)** | `0.375` | `16.500` | `16.125` | `A1`: `16-1/8"`; `A2`: `12-5/8"` (factory-square ledge @ `Z=13.00"`); `20°` bottom-back bevel on rear 3 `A2` plies; **`6× 12-3/8"` `1/4"×3.5"` hardwood L-wrap sleeves (`Part P`)** tucked `1/2"` under the `1x6` apron hide the rough `2x4` V-groove seams |
 | **Unobstructed Basket Bay** | `0.000` | `13.000` | `13.000` | Clear span `X = 4.25..75.75"` (`12.75"` clear under front `1x6` apron) |
 | **Coplanar `2x4` Frame (`B1, B2, C, D, E`)** | `13.000` | `16.500` | `3.500` | 4 joists (`E`, `20.00"`) @ `X = 16.5, 32.0, 48.0, 63.5"` (clear of `Leg_BC` @ `X = 38.25..41.75"`) |
 | **Raised Rear Slot Channel (`B3, F`)** | `13.750` | `17.250` | `3.500` | Raised `+0.75"` flush with deck (deletes all `1x2` caps `J & M`); 4 slots = `1-5/8" (L-R) × 1-1/2" (F-B)` |
@@ -58,6 +59,7 @@
 - `2x4 #7`: `A1 #5 (16.125") + A2 #5 (12.625") + D #2 (18.50") + 2× F Mid (22.75")` = `93.250"` (spare `2.750"`)
 - `2x4 #8`: `4× K (22.00") + 4× N Plugs (1.56")` = `95.115"` (spare `0.885"`)
 - `1x6 #1`: `H1 (80.00")` | `1x6 #2`: `H2 (78.50")` | `1x6 #3`: `2× I (28.25")` = `56.625"`
+- `1/4"×4" Craft #1 & #2 (48" each, or 1× 96")`: `6× Part P (12.375")` = `37.375"` per `48"` board (`74.875"` total)
 - `3/4" Birch Ply (48"×96")`: `G (78.50"×24.50")` + `2× L (39.25"×15.00")`
 
 ---
