@@ -1,5 +1,11 @@
 # 🛋️ 80" × 29" Heavy-Duty Modular Playroom Couch, Bench & Table
 
+> **✨ NEW — Interactive Before / After Comparison (`V2 Simplified` ↔ `V1 Original`):**
+> The live portal now defaults to **V2 Simplified & Fixed** (3 lumber SKUs instead of 6, 2 screw boxes instead of 5, zero chiseling, zero end-grain mortising, zero pocket holes, zero long taper rips, zero `45°` miters, ergonomic `21.25"` seat height, and 4 flush Table-Mode slot plugs) — with a persistent 1-click toggle to inspect the **V1 Original** (`4x4` + doubled `2x6`) side-by-side in 3D CAD, blueprints, cut maps, and roadmap.
+> - **V2 SVGs:** [`assets/blueprints/`](assets/blueprints/)
+> - **V1 Archive SVGs:** [`assets/blueprints/v1/`](assets/blueprints/v1/)
+> - **V2 Spec:** [`docs/bench_spec.md`](docs/bench_spec.md)
+
 [![Live Interactive 3D CAD & Build Guide](https://img.shields.io/badge/🌐_Live_Interactive_3D_CAD_&_Build_Guide-Launch_Web_App-10b981?style=for-the-badge)](https://armacintosh.github.io/bench-build/)
 [![Beginner DIY Video (YouTube)](https://img.shields.io/badge/▶️_Beginner_3D_DIY_Video-Watch_on_YouTube-ef4444?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/tZgbSqcj_mg)
 [![Detailed Blueprint Video (YouTube)](https://img.shields.io/badge/📐_Detailed_CAD_&_Blueprint_Video-Watch_on_YouTube-3b82f6?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/bgo88c1nscw)

@@ -1,0 +1,20 @@
+<svg viewBox="0 0 640 210" class="phase-svg" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="210" fill="#f8fafc" rx="8" stroke="#cbd5e1"/>
+  <text x="18" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">PHASE 6 DIAGRAM: Doubled 2x6 Uprights (90° Solid Wood Ledge + 10° Front Lean)</text>
+  <!-- Side profile of Doubled 2x6 Upright sitting in couch slot -->
+  <rect x="42" y="145" width="48" height="45" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+  <rect x="118" y="145" width="84" height="45" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+  <polygon points="92,190 116,190 116,145 198,145 198,48 156,48 92,145" fill="#fdba74" stroke="#c2410c" stroke-width="2.2"/>
+  <line x1="116" y1="145" x2="198" y2="145" stroke="#15803d" stroke-width="4"/>
+  <text x="157" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#15803d">90° Wood Ledge</text>
+  <text x="104" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0369a1">1.44&quot; Peg</text>
+  <text x="112" y="92" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#c2410c">10° Front</text>
+  <text x="205" y="92" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f172a">90° Back</text>
+
+  <text x="285" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#15803d">Doubled 2x6 Lamination &amp; Self-Alignment:</text>
+  <text x="285" y="84" font-family="Inter, sans-serif" font-size="11" fill="#334155">1. Cut 8 halves from two 8-ft 2x6s (90° back L-notch + 10° front lean).</text>
+  <text x="285" y="103" font-family="Inter, sans-serif" font-size="11" fill="#334155">2. Glue &amp; screw pairs face-to-face → four 3.00&quot; wide uprights [Part K].</text>
+  <text x="285" y="122" font-family="Inter, sans-serif" font-size="11" fill="#334155">3. Drop into the 3-1/8&quot;×1-1/2&quot; slots so the 90° wood ledge sits flat on couch.</text>
+  <text x="285" y="141" font-family="Inter, sans-serif" font-size="11" fill="#334155">4. Set 39.25&quot;×15.00&quot; Birch Panel [Part L] on a 3.5&quot; spacer &amp; screw to uprights!</text>
+  <text x="285" y="168" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0369a1">Fit: 1/16&quot; Snug Front-to-Back (1-7/16&quot; peg) | 1/8&quot; Relaxed Left-to-Right</text>
+</svg>

@@ -7,7 +7,30 @@ build guide, architectural blueprint suite, cut list optimizer, and interactive
 """
 
 import math
+import sys
 from pathlib import Path
+
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
+from v2_simplified import (
+    generate_svg_v2_plywood_cut_map,
+    generate_svg_v2_2x4_upright_detail,
+    generate_svg_v2_dimensional_lumber_map,
+    generate_svg_v2_blueprint_side_section,
+    generate_svg_v2_blueprint_top_plan,
+    generate_svg_v2_blueprint_elevations,
+    generate_svg_v2_blueprint_joinery_details,
+    generate_v2_phase_svgs,
+    get_v2_comparison_card_html,
+    get_v2_spec_table_html,
+    get_v2_materials_html,
+    get_v2_blueprints_html,
+    get_v2_roadmap_html,
+    get_v2_audit_html,
+    get_v2_js_builder_snippet,
+)
 
 # ==============================================================================
 # STAGE 1: CANONICAL ENGINEERING LOCK-IN (COPLANAR TORSION-BOX Z-STACK)
@@ -279,9 +302,15 @@ def generate_svg_dimensional_lumber_map() -> str:
             ("Part I: Left Apron Trim (29.00\")", 29.00, "#c4b5fd"),
             ("Part I: Right Apron Trim (29.00\")", 29.00, "#c4b5fd"),
         ]),
-        ("1x2 #1 &amp; #2 (8 ft)", "Stain-Grade 0.75\"×1.5\"", [
+        ("1x2 #1 (8 ft)", "Stain-Grade 0.75\"×1.5\"", [
             ("Part J: Rear Pocket Cap (78.50\")", 78.50, "#99f6e4"),
-            ("Part M: 5× Spacer Caps", 16.00, "#5eead4"),
+            ("M: End (5.5\")", 5.50, "#5eead4"),
+            ("M: End (5.5\")", 5.50, "#5eead4"),
+        ]),
+        ("1x2 #2 (8 ft)", "Stain-Grade 0.75\"×1.5\"", [
+            ("M: Mid Spacer Cap (21.25\")", 21.25, "#5eead4"),
+            ("M: Mid Spacer Cap (21.25\")", 21.25, "#5eead4"),
+            ("M: Ctr Cap (12.50\")", 12.50, "#5eead4"),
         ]),
     ]
 
@@ -1462,6 +1491,144 @@ def build_html_part1() -> str:
       padding: 2.25rem 1.5rem 2rem;
     }}
 
+    /* Design Edition Before/After Toggle & Visibility */
+    body[data-edition="v2"] .edition-v1 {{ display: none !important; }}
+    body[data-edition="v1"] .edition-v2 {{ display: none !important; }}
+    body[data-page="materials"] .edition-v2 section.card:not([data-view*="materials"]),
+    body[data-page="blueprints"] .edition-v2 section.card:not([data-view*="blueprints"]),
+    body[data-page="roadmap"] .edition-v2 section.card:not([data-view*="roadmap"]),
+    body[data-page="studio"] .edition-v2 section.card:not([data-view*="studio"]),
+    body[data-page="materials"] .edition-v1 section.card:not([data-view*="materials"]),
+    body[data-page="blueprints"] .edition-v1 section.card:not([data-view*="blueprints"]),
+    body[data-page="roadmap"] .edition-v1 section.card:not([data-view*="roadmap"]),
+    body[data-page="studio"] .edition-v1 section.card:not([data-view*="studio"]) {{
+      display: none !important;
+    }}
+    .gs-edition-fieldset {{
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      padding: 0.25rem;
+      margin: 0;
+    }}
+    .gs-edition-fieldset legend {{
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }}
+    .gs-edition-option {{
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }}
+    .gs-edition-option input[type="radio"] {{
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+    }}
+    .gs-edition-label {{
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      transition: background-color 0.15s, color 0.15s;
+      min-block-size: 32px;
+    }}
+    .gs-edition-option input[type="radio"]:checked + .gs-edition-label {{
+      background: var(--color-forest-solid);
+      color: #ffffff;
+    }}
+    html.dark .gs-edition-option input[type="radio"]:checked + .gs-edition-label {{
+      background: var(--color-sage);
+      color: #ffffff;
+    }}
+    .gs-edition-option input[type="radio"]:checked + .gs-edition-label::after {{
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid #7A9581;
+    }}
+    .gs-edition-option input[type="radio"]:focus-visible + .gs-edition-label,
+    :where(a:any-link, button, input[type="range"]):focus-visible {{
+      outline: 2px solid var(--border-strong);
+      outline-offset: 2px;
+    }}
+
+    /* Mobile & Touch UX Polish */
+    @media (max-width: 768px) {{
+      .gs-edition-fieldset {{
+        width: 100%;
+        display: flex;
+      }}
+      .gs-edition-option {{
+        flex: 1 1 0;
+      }}
+      .gs-edition-label {{
+        width: 100%;
+        justify-content: center;
+        min-block-size: 44px;
+        text-align: center;
+        padding: 0.45rem 0.5rem;
+      }}
+      table {{
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }}
+    }}
+    @media (pointer: coarse) {{
+      .gs-edition-label {{
+        min-block-size: 44px;
+      }}
+      .cad-btn {{
+        min-block-size: 40px;
+      }}
+    }}
+    @media (max-width: 640px) {{
+      #cad-canvas-container {{
+        height: 400px;
+      }}
+      #btn-edition-cad {{
+        width: 100%;
+        min-height: 42px;
+      }}
+      #cad-tooltip {{
+        max-width: calc(100% - 20px);
+      }}
+      .cad-toolbar {{
+        padding: 0.6rem 0.7rem;
+        gap: 0.45rem;
+      }}
+      .cad-btn {{
+        padding: 0.4rem 0.62rem;
+        font-size: 0.69rem;
+      }}
+      .slider-wrap {{
+        width: 100%;
+        justify-content: space-between;
+      }}
+      .slider-wrap input[type=range] {{
+        flex: 1;
+        width: auto;
+      }}
+    }}
+
     /* Page Switcher Pill Bar inside Main */
     .gs-view-bar {{
       display: flex;
@@ -2122,7 +2289,7 @@ def build_html_part1() -> str:
     }}
   </style>
 </head>
-<body data-page="studio">
+<body data-page="studio" data-edition="v2">
 
   <!-- GROUNDED SCIENTIFIC STICKY WEBSITE HEADER -->
   <header class="gs-header">
@@ -2240,7 +2407,19 @@ def build_html_part1() -> str:
           01 // Interactive 3D CAD Studio, Video Walkthrough &amp; Z-Stack Spec
         </strong>
       </div>
-      <div class="gs-view-tabs">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+        <fieldset class="gs-edition-fieldset no-print">
+          <legend>Design Edition Before or After Comparison</legend>
+          <label class="gs-edition-option" for="ed-v2">
+            <input type="radio" id="ed-v2" name="gs-edition" value="v2" checked onchange="setDesignEdition('v2')" />
+            <span class="gs-edition-label">✨ After: V2 Simplified</span>
+          </label>
+          <label class="gs-edition-option" for="ed-v1">
+            <input type="radio" id="ed-v1" name="gs-edition" value="v1" onchange="setDesignEdition('v1')" />
+            <span class="gs-edition-label">📦 Before: V1 Original</span>
+          </label>
+        </fieldset>
+        <div class="gs-view-tabs">
         <button class="gs-tab-btn active" data-tab="studio" onclick="switchSitePage('studio')">
           <span class="material-symbols-outlined" style="font-size:16px;">view_in_ar</span> 01. 3D Studio &amp; Video
         </button>
@@ -2256,6 +2435,7 @@ def build_html_part1() -> str:
         <button class="gs-tab-btn" data-tab="all" onclick="switchSitePage('all')">
           <span class="material-symbols-outlined" style="font-size:16px;">menu_book</span> All Sections
         </button>
+        </div>
       </div>
     </div>
 
@@ -2308,14 +2488,21 @@ def build_html_part1() -> str:
         </div>
       </div>
 
-      <h3>Canonical Coplanar Torsion-Box Z-Stack &amp; Specification Summary</h3>
+      {get_v2_comparison_card_html()}
+
+      <div class="edition-v2">
+      {get_v2_spec_table_html()}
+      </div>
+
+      <div class="edition-v1">
+      <h3>V1 Original Z-Stack &amp; Specification Summary (4×4 &amp; Doubled 2×6)</h3>
       <table>
         <thead>
           <tr>
-            <th>Parameter / Elevation Layer</th>
-            <th>Z-Elevation Range</th>
-            <th>Exact Dimension</th>
-            <th>Engineering &amp; Functional Role</th>
+            <th scope="col">Parameter / Elevation Layer</th>
+            <th scope="col">Z-Elevation Range</th>
+            <th scope="col">Exact Dimension</th>
+            <th scope="col">Engineering &amp; Functional Role</th>
           </tr>
         </thead>
         <tbody>
@@ -2369,11 +2556,15 @@ def build_html_part1() -> str:
           </tr>
         </tbody>
       </table>
+      </div>
 
       <!-- EMBEDDED INTERACTIVE 3D THREE.JS CAD EXPLORER -->
       <div class="cad-wrapper">
         <div class="cad-toolbar">
           <div class="cad-btn-group">
+            <button id="btn-edition-cad" class="cad-btn render-toggle" onclick="setDesignEdition(currentEdition === 'v2' ? 'v1' : 'v2')" style="background:#1c2e36; border-color:#a7f3d0; color:#a7f3d0;">
+              ⇄ Showing: V2 Simplified (Click for V1)
+            </button>
             <button id="btn-render-style" class="cad-btn render-toggle" onclick="toggleRenderStyle()">
               ✨ Switch to: Finished Wood &amp; Fabric Render
             </button>
@@ -2494,6 +2685,9 @@ def build_html_part1() -> str:
       </div>
     </section>
 
+    {get_v2_materials_html()}
+
+    <div class="edition-v1">
     <!-- ================================================================== -->
     <!-- SECTION 2: COMPLETE TOOL CHECKLIST                                 -->
     <!-- ================================================================== -->
@@ -2867,6 +3061,7 @@ def build_html_part1() -> str:
       <h3>SVG 3: Dimensional Lumber Optimization Map (4x4, 2x4, 1x6, 1x2)</h3>
       {svg_lumber}
     </section>
+    </div>
 '''
 
 
@@ -2878,8 +3073,17 @@ def build_html_part2() -> str:
     bp4 = generate_svg_blueprint_joinery_details()
     p_svgs = generate_phase_svgs()
     audit = compute_engineering_audit()
+    v2_bp_html = get_v2_blueprints_html()
+    v2_rm_html = get_v2_roadmap_html()
+    v2_au_html = get_v2_audit_html()
+    v2_js_snippet = get_v2_js_builder_snippet()
 
     return f'''
+    {v2_bp_html}
+    {v2_rm_html}
+    {v2_au_html}
+
+    <div class="edition-v1">
     <!-- ================================================================== -->
     <!-- SECTION 5: ARCHITECTURAL ORTHOGRAPHIC BLUEPRINTS (HIGH-RES SVGs)   -->
     <!-- ================================================================== -->
@@ -3238,6 +3442,7 @@ def build_html_part2() -> str:
         </div>
       </details>
     </section>
+    </div>
 
     <!-- ================================================================== -->
     <!-- SECTION 8: GROUNDED SCIENTIFIC WORKSHOP CTA BANNER                 -->
@@ -3417,8 +3622,89 @@ def build_html_part2() -> str:
       syncThemeIcon();
     }}
 
+    function initEditionPreference() {{
+      let ed = 'v2';
+      try {{
+        const params = new URLSearchParams(window.location.search);
+        const q = (params.get('edition') || '').toLowerCase();
+        if (q === 'v1' || q === 'v2') {{
+          ed = q;
+        }} else {{
+          const saved = localStorage.getItem('gs_bench_edition');
+          if (saved === 'v1' || saved === 'v2') ed = saved;
+        }}
+      }} catch (e) {{}}
+      currentEdition = ed;
+      syncEditionUI(ed);
+    }}
+
+    function syncEditionUI(ed) {{
+      document.body.setAttribute('data-edition', ed);
+      const rV2 = document.getElementById('ed-v2');
+      const rV1 = document.getElementById('ed-v1');
+      if (rV2) rV2.checked = (ed === 'v2');
+      if (rV1) rV1.checked = (ed === 'v1');
+      const cadBtn = document.getElementById('btn-edition-cad');
+      if (cadBtn) {{
+        cadBtn.textContent = ed === 'v2'
+          ? '⇄ Showing: V2 Simplified (Click for V1)'
+          : '⇄ Showing: V1 Original (Click for V2)';
+      }}
+      const cmpBtn = document.getElementById('btn-compare-card-toggle');
+      if (cmpBtn) {{
+        cmpBtn.textContent = ed === 'v2'
+          ? '⇄ Switch to V1 Original (Before) to Compare'
+          : '⇄ Switch to V2 Simplified (After) to Compare';
+      }}
+      const legBar = document.getElementById('cad-legend-bar');
+      if (legBar) {{
+        if (ed === 'v2') {{
+          legBar.innerHTML = '<span><i class="legend-dot" style="background:#60a5fa;"></i>2-Ply 2×4 Legs (5×) &amp; Bolt-On Rollers</span>'
+            + '<span><i class="legend-dot" style="background:#fbbf24;"></i>2×4 Frame (4 Joists) &amp; Raised Slots</span>'
+            + '<span><i class="legend-dot" style="background:#f97316;"></i>3/4&quot; Birch Deck (24.5&quot;)</span>'
+            + '<span><i class="legend-dot" style="background:#a78bfa;"></i>Un-Ripped 1×6 Aprons (90° Ends)</span>'
+            + '<span><i class="legend-dot" style="background:#fb923c;"></i>Single-2×4 Backrests (10°)</span>'
+            + '<span><i class="legend-dot" style="background:#22c55e;"></i>Table-Mode Plugs [N]</span>'
+            + '<span style="margin-left:auto;color:#fde68a;">🔍 Hover any 3D part to inspect!</span>';
+        }} else {{
+          legBar.innerHTML = '<span><i class="legend-dot" style="background:#60a5fa;"></i>4x4 Notched Legs (5×) &amp; 3/8&quot; Feet</span>'
+            + '<span><i class="legend-dot" style="background:#fbbf24;"></i>Coplanar 2x4 Frame &amp; Laminated Beam</span>'
+            + '<span><i class="legend-dot" style="background:#f97316;"></i>3/4&quot; Birch Plywood Torsion Deck</span>'
+            + '<span><i class="legend-dot" style="background:#a78bfa;"></i>1x6 Stain-Grade Apron (+1&quot; Lip)</span>'
+            + '<span><i class="legend-dot" style="background:#fb923c;"></i>Drop-In 10° Backrests (2× 40&quot;)</span>'
+            + '<span><i class="legend-dot" style="background:#38bdf8;"></i>4&quot; Foam Cushion &amp; Pillows</span>'
+            + '<span style="margin-left:auto;color:#fde68a;">🔍 Hover any 3D part to inspect!</span>';
+        }}
+      }}
+      const p1Btn = document.querySelector('#phase-stepper-btns button[data-phase="1"]');
+      if (p1Btn) p1Btn.textContent = ed === 'v2' ? 'P1: 2×4 Legs' : 'P1: 4×4 Legs';
+      const p3Btn = document.querySelector('#phase-stepper-btns button[data-phase="3"]');
+      if (p3Btn) p3Btn.textContent = ed === 'v2' ? 'P3: Raised Slots' : 'P3: Joist Grid';
+      const p5Btn = document.querySelector('#phase-stepper-btns button[data-phase="5"]');
+      if (p5Btn) p5Btn.textContent = ed === 'v2' ? 'P5: 90° Aprons' : 'P5: 1×6 Trim';
+    }}
+
+    function setDesignEdition(ed) {{
+      if (ed !== 'v1' && ed !== 'v2') return;
+      currentEdition = ed;
+      try {{ localStorage.setItem('gs_bench_edition', ed); }} catch (e) {{}}
+      syncEditionUI(ed);
+      if (typeof scene !== 'undefined' && scene) {{
+        clearCADMeshes();
+        buildCADMeshes(ed);
+        const exSlider = document.getElementById('explode-slider');
+        if (exSlider && parseFloat(exSlider.value) > 0 && activeBuildPhase === 0) {{
+          updateExplode(exSlider.value);
+        }}
+        if (activeBuildPhase > 0) {{
+          setBuildPhase(activeBuildPhase, true);
+        }}
+      }}
+    }}
+
     window.addEventListener('DOMContentLoaded', () => {{
       syncThemeIcon();
+      initEditionPreference();
       const preset = window.__INITIAL_GS_PAGE;
       const hash = (window.location.hash || '').replace('#', '').toLowerCase();
       if (['studio', 'materials', 'blueprints', 'roadmap', 'all'].includes(hash)) {{
@@ -3467,6 +3753,7 @@ def build_html_part2() -> str:
     let showBaskets = true;
     let isRealisticRender = false;
     let hoveredMesh = null;
+    let currentEdition = 'v2';
 
     const explodeParts = []; // {{ mesh, line, cadMat, realMat, basePos, dir, info }}
     const pickableMeshes = [];
@@ -3474,6 +3761,7 @@ def build_html_part2() -> str:
     const cushionGroup = [];
     const backPillowGroup = [];
     const basketGroup = [];
+    const tablePlugGroup = [];
     let texLib = {{}};
 
     function createProceduralTextures() {{
@@ -3685,6 +3973,131 @@ def build_html_part2() -> str:
       studioFloor.visible = false;
       scene.add(studioFloor);
 
+      // Build initial meshes for active edition (v2 default or URL/localStorage override)
+      buildCADMeshes(currentEdition);
+
+      // --- 7. INTERACTIVE RAYCASTER HOVER & TOUCH TAP-TO-INSPECT TOOLTIP ---
+      const raycaster = new THREE.Raycaster();
+      const mouse = new THREE.Vector2();
+      const tooltip = document.getElementById('cad-tooltip');
+
+      function inspectCADAtClientXY(clientX, clientY) {{
+        const rect = renderer.domElement.getBoundingClientRect();
+        mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(mouse, camera);
+        const visibleMeshes = pickableMeshes.filter(m => m.visible);
+        const hits = raycaster.intersectObjects(visibleMeshes, false);
+
+        if (hoveredMesh && hoveredMesh.material && hoveredMesh.material.emissive) {{
+          hoveredMesh.material.emissive.setHex(0x000000);
+        }}
+
+        if (hits.length > 0) {{
+          const hitMesh = hits[0].object;
+          hoveredMesh = hitMesh;
+          if (hitMesh.material && hitMesh.material.emissive) {{
+            hitMesh.material.emissive.setHex(0x3b2806);
+          }}
+          const d = hitMesh.userData;
+          tooltip.innerHTML = `
+            <div class="tt-head"><span class="tt-badge">${{d.tag}}</span> ${{d.name}}</div>
+            <div class="tt-row"><strong>Material:</strong> ${{d.stock}}</div>
+            <div class="tt-dims">📏 ${{d.dims}}</div>
+            <div class="tt-row" style="margin-top:2px;color:#94a3b8;">${{d.note}}</div>
+          `;
+          tooltip.style.display = 'block';
+          const maxLeft = Math.max(10, rect.width - Math.min(320, rect.width - 20) - 10);
+          const tx = Math.min(clientX - rect.left + 16, maxLeft);
+          const ty = Math.min(Math.max(clientY - rect.top - 10, 10), Math.max(10, rect.height - 110));
+          tooltip.style.left = Math.max(10, tx) + 'px';
+          tooltip.style.top = ty + 'px';
+        }} else {{
+          hoveredMesh = null;
+          tooltip.style.display = 'none';
+        }}
+      }}
+
+      container.addEventListener('mousemove', (ev) => {{
+        inspectCADAtClientXY(ev.clientX, ev.clientY);
+      }});
+
+      let tapStart = null;
+      container.addEventListener('pointerdown', (ev) => {{
+        if (ev.pointerType === 'touch' || ev.pointerType === 'pen') {{
+          tapStart = {{ x: ev.clientX, y: ev.clientY }};
+        }}
+      }});
+      container.addEventListener('pointerup', (ev) => {{
+        if (tapStart && (ev.pointerType === 'touch' || ev.pointerType === 'pen')) {{
+          if (Math.hypot(ev.clientX - tapStart.x, ev.clientY - tapStart.y) < 8) {{
+            inspectCADAtClientXY(ev.clientX, ev.clientY);
+          }}
+          tapStart = null;
+        }}
+      }});
+
+      container.addEventListener('mouseleave', () => {{
+        if (hoveredMesh && hoveredMesh.material && hoveredMesh.material.emissive) {{
+          hoveredMesh.material.emissive.setHex(0x000000);
+        }}
+        hoveredMesh = null;
+        tooltip.style.display = 'none';
+      }});
+
+      window.addEventListener('resize', () => {{
+        const nw = container.clientWidth;
+        const nh = container.clientHeight;
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
+      }});
+
+      (function animate() {{
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }})();
+    }}
+
+    function syncBackPillows() {{
+      const showPillows = isRealisticRender && isCouchMode && showCushions;
+      backPillowGroup.forEach(m => {{ m.visible = showPillows; }});
+    }}
+
+    function clearCADMeshes() {{
+      hoveredMesh = null;
+      const tt = document.getElementById('cad-tooltip');
+      if (tt) tt.style.display = 'none';
+      explodeParts.forEach(item => {{
+        scene.remove(item.mesh);
+        if (item.mesh.geometry) item.mesh.geometry.dispose();
+        if (item.line && item.line.geometry) item.line.geometry.dispose();
+      }});
+      explodeParts.length = 0;
+      pickableMeshes.length = 0;
+      backrestGroup.length = 0;
+      cushionGroup.length = 0;
+      backPillowGroup.length = 0;
+      basketGroup.length = 0;
+      tablePlugGroup.length = 0;
+    }}
+
+    function buildCADMeshes(edition) {{
+      if (edition === 'v1') buildCADMeshesV1();
+      else buildCADMeshesV2();
+      // Preserve active toggles across edition switches
+      backrestGroup.forEach(m => {{ m.visible = isCouchMode; }});
+      tablePlugGroup.forEach(m => {{ m.visible = !isCouchMode && edition === 'v2'; }});
+      cushionGroup.forEach(m => {{ m.visible = showCushions; }});
+      basketGroup.forEach(m => {{ m.visible = showBaskets; }});
+      syncBackPillows();
+    }}
+
+{v2_js_snippet}
+
+    function buildCADMeshesV1() {{
       // --- 1. FIVE 4x4 NOTCHED LEGS (Z = 0.375..19.00) + FEET (Z = 0..0.375) ---
       const legDown = new THREE.Vector3(0, -10, 0);
       [
@@ -3704,7 +4117,6 @@ def build_html_part2() -> str:
         addParametricBox(3.5, 3.5, 15.125, lx, ly, 0.375, 0x60a5fa, legDown, null, 1.0, legInfo);
         addParametricBox(3.5, 2.0, 3.50, lx, ly + 1.5, 15.50, 0x60a5fa, legDown, null, 1.0, legInfo);
       }});
-
       [
         [0.75, 21.75, 'Leg_BL (Back-Left)'],
         [38.25, 21.75, 'Leg_BC (5th Center-Back Leg, X=38.25..41.75")'],
@@ -3723,8 +4135,6 @@ def build_html_part2() -> str:
         addParametricBox(3.5, 3.5, 15.125, lx, ly, 0.375, 0x60a5fa, legDown, null, 1.0, rLegInfo);
         addParametricBox(3.5, 2.0, 3.50, lx, ly, 15.50, 0x60a5fa, legDown, null, 1.0, rLegInfo);
       }});
-
-      // --- 2. COPLANAR 2x4 STRUCTURAL FRAME (Z = 15.50..19.00) ---
       const frameDir = new THREE.Vector3(0, 0, 0);
       addParametricBox(78.5, 1.5, 3.5, 0.75, 0.75, 15.50, 0xfbbf24, new THREE.Vector3(0, 0, -4), null, 1.0, {{
         tag: 'PART B', name: 'Outer Front Structural Rail',
@@ -3786,15 +4196,11 @@ def build_html_part2() -> str:
         stock: 'Stain-Grade 1x2 Trim (0.75"×1.50")', dims: '0.75" × 1.50" × 78.50" (78-1/2")',
         note: 'Y = 26.75"..28.25", Z = 19.00"..19.75" — Supports the 90° solid wood rear shoulder ledge of each 2x6 upright!', finish: 'stain_oak'
       }});
-
-      // --- 3. 3/4" BIRCH PLYWOOD SEAT DECK (Z = 19.00..19.75) ---
       addParametricBox(78.5, 23.75, 0.75, 0.75, 0.75, 19.00, 0xd97706, new THREE.Vector3(0, 8, 0), null, 1.0, {{
         tag: 'PART G', name: 'Recessed Torsion-Box Seat Deck',
         stock: '3/4" Cabinet-Grade Birch Plywood', dims: '78.50" L × 23.75" D × 0.75" Thick',
         note: 'Z = 19.00"..19.75" — Glued & screwed atop 2x4 frame; 1.00" below 1x6 apron lip', finish: 'birch_ply'
       }});
-
-      // --- 4. OUTER 1x6 STAIN-GRADE APRON TRIM (Z = 15.25..20.75) ---
       addParametricBox(80.0, 0.75, 5.50, 0.0, 0.0, 15.25, 0xa78bfa, new THREE.Vector3(0, 2, -12), null, 1.0, {{
         tag: 'PART H', name: 'Front Stain-Grade Outer Apron Trim',
         stock: 'Stain-Grade 1x6 Select Pine / Oak', dims: '0.75" × 5.50" × 80.00" (45° Mitered Ends)',
@@ -3803,7 +4209,7 @@ def build_html_part2() -> str:
       addParametricBox(80.0, 0.75, 4.50, 0.0, 28.25, 15.25, 0xa78bfa, new THREE.Vector3(0, 2, 12), null, 1.0, {{
         tag: 'PART H', name: 'Rear Stain-Grade Outer Apron Trim',
         stock: 'Stain-Grade 1x6 Select Pine / Oak', dims: '0.75" × 5.50" × 80.00" (Flush at Z=19.75" at Slots)',
-        note: 'Y = 28.25"..29.00", Z = 15.25"..19.75" — Flush with rear cap at slots so the 2x6 90° wood ledge sits flat', finish: 'stain_oak'
+        note: 'Y = 28.25"..29.00", Z = 15.25"..19.75" — Ripped 1" shorter in CAD so the 2x6 90° wood ledge sits flat', finish: 'stain_oak'
       }});
       addParametricBox(0.75, 27.5, 5.50, 0.0, 0.75, 15.25, 0x8b5cf6, new THREE.Vector3(-12, 2, 0), null, 1.0, {{
         tag: 'PART I', name: 'Left Side Stain-Grade Outer Apron',
@@ -3815,53 +4221,32 @@ def build_html_part2() -> str:
         stock: 'Stain-Grade 1x6 Select Pine / Oak', dims: '0.75" × 5.50" × 29.00" (45° Mitered Ends)',
         note: 'X = 79.25"..80.00", Z = 15.25"..20.75" — Projects +1.00" above plywood deck', finish: 'stain_oak'
       }});
-
-      // --- 5. TWO 40" MODULAR DROP-IN 10° SLANTED BACKRESTS (DOUBLED 2x6 = 3.00" WIDE) ---
       const backDir = new THREE.Vector3(0, 18, 4);
       function addExtruded2x6Half(x0, colorHex, info) {{
-        // Exact 6-point side profile in (oldX = -(benchY - 25.25), oldY = benchZ - 15.50)
         const sh = new THREE.Shape();
-        sh.moveTo(0.0, 0.0);        // Bottom-front of peg (Y=25.25, Z=15.50)
-        sh.lineTo(-1.44, 0.0);      // Bottom-back of peg (Y=26.69, Z=15.50)
-        sh.lineTo(-1.44, 4.25);     // 90° inner corner at top of peg (Y=26.69, Z=19.75)
-        sh.lineTo(-5.50, 4.25);     // 90° Solid Wood Rear Shoulder Ledge resting on couch (Y=30.75, Z=19.75)
-        sh.lineTo(-5.50, 23.50);    // 90° Vertical Back Edge up to top (Y=30.75, Z=39.00)
-        sh.lineTo(-3.39, 23.50);    // Top-front corner (2.11" wide top, Y=28.64, Z=39.00)
-        sh.lineTo(0.0, 4.25);       // 10° Front Lean down to couch surface (Y=25.25, Z=19.75)
+        sh.moveTo(0.0, 0.0);
+        sh.lineTo(-1.44, 0.0);
+        sh.lineTo(-1.44, 4.25);
+        sh.lineTo(-5.50, 4.25);
+        sh.lineTo(-5.50, 23.50);
+        sh.lineTo(-3.39, 23.50);
+        sh.lineTo(0.0, 4.25);
         sh.closePath();
-
         const geom = new THREE.ExtrudeGeometry(sh, {{ depth: 1.50, bevelEnabled: false }});
         geom.rotateY(Math.PI / 2);
-
         const cadMat = new THREE.MeshStandardMaterial({{ color: colorHex, roughness: 0.55, metalness: 0.08 }});
         const realMat = makeRealMaterial('stain_oak');
         const mesh = new THREE.Mesh(geom, isRealisticRender ? realMat : cadMat);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-
+        mesh.castShadow = true; mesh.receiveShadow = true;
         const edges = new THREE.EdgesGeometry(geom);
-        const line = new THREE.LineSegments(
-          edges,
-          new THREE.LineBasicMaterial({{ color: 0x0f172a, transparent: true, opacity: 0.50 }})
-        );
+        const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({{ color: 0x0f172a, transparent: true, opacity: 0.50 }}));
         mesh.add(line);
-
-        const cx = x0 - 40.0;
-        const cy = 15.50;
-        const cz = 25.25 - 14.5;
-        mesh.position.set(cx, cy, cz);
-        mesh.userData = info;
-
-        scene.add(mesh);
-        pickableMeshes.push(mesh);
-        explodeParts.push({{
-          mesh, line, cadMat, realMat,
-          basePos: new THREE.Vector3(cx, cy, cz),
-          dir: backDir
-        }});
+        const cx = x0 - 40.0, cy = 15.50, cz = 25.25 - 14.5;
+        mesh.position.set(cx, cy, cz); mesh.userData = info;
+        scene.add(mesh); pickableMeshes.push(mesh);
+        explodeParts.push({{ mesh, line, cadMat, realMat, basePos: new THREE.Vector3(cx, cy, cz), dir: backDir }});
         backrestGroup.push(mesh);
       }}
-
       [
         [6.3125, 'Slot #1 (X = 6.25..9.375", Left-Outer)'],
         [30.6875, 'Slot #2 (X = 30.625..33.75", Left-Inner)'],
@@ -3889,30 +4274,23 @@ def build_html_part2() -> str:
         note: 'Lifts straight out in 3 seconds to convert couch into flat play/coffee table!', finish: 'birch_ply'
       }});
       pR.rotation.x = THREE.MathUtils.degToRad(10.0);
-
-      // --- 6. SEAT CUSHION (78.0" x 23.5" x 4.0") & BACKREST PILLOWS ---
       addParametricBox(78.0, 23.5, 4.0, 1.0, 0.85, 19.75, 0x38bdf8, new THREE.Vector3(0, 14, -3), cushionGroup, 0.85, {{
         tag: 'CUSHION', name: 'Recessed High-Density Foam Bench Cushion',
         stock: '4.0" Foam (ILD 35–45) + Washable Performance Cover', dims: '78.00" L × 23.50" D × 4.00" Thick',
         note: 'Z = 19.75"..23.75" — Locked inside the 1.00" sunken 1x6 perimeter tray without Velcro!', finish: 'cushion_fabric'
       }});
-      // Two 39.0" Wide Angled Backrest Bolster Pillows (shown in Finished Render mode)
       const pilL = addParametricBox(38.8, 3.6, 14.5, 0.9, 22.8, 23.8, 0x7dd3fc, new THREE.Vector3(0, 16, -2), backPillowGroup, 0.82, {{
         tag: 'PILLOW #1', name: 'Left Modular Backrest Bolster Pillow',
         stock: 'Medium-Firm Foam / Dacron Fill (ILD 28–32)', dims: '39.00" W × 16.00" H × 4.00" Thick',
         note: 'Rests at 10° against Left Backrest Panel [Part L]', finish: 'pillow_fabric'
       }});
-      pilL.rotation.x = THREE.MathUtils.degToRad(10.0);
-      pilL.visible = false; // toggled on in Realistic Render mode!
+      pilL.rotation.x = THREE.MathUtils.degToRad(10.0); pilL.visible = false;
       const pilR = addParametricBox(38.8, 3.6, 14.5, 40.3, 22.8, 23.8, 0x7dd3fc, new THREE.Vector3(0, 16, -2), backPillowGroup, 0.82, {{
         tag: 'PILLOW #2', name: 'Right Modular Backrest Bolster Pillow',
         stock: 'Medium-Firm Foam / Dacron Fill (ILD 28–32)', dims: '39.00" W × 16.00" H × 4.00" Thick',
         note: 'Rests at 10° against Right Backrest Panel [Part L]', finish: 'pillow_fabric'
       }});
-      pilR.rotation.x = THREE.MathUtils.degToRad(10.0);
-      pilR.visible = false;
-
-      // 4 Under-Bench Storage Baskets inside the 71.50" x 15.50" clear bay
+      pilR.rotation.x = THREE.MathUtils.degToRad(10.0); pilR.visible = false;
       for (let i = 0; i < 4; i++) {{
         addParametricBox(15.5, 18.0, 12.5, 6.5 + i * 17.5, 2.5, 0.2, 0x475569, new THREE.Vector3(0, 0, -14), basketGroup, 0.55, {{
           tag: `BASKET #${{i + 1}}`, name: `Under-Bench Playroom Storage Basket #${{i + 1}}`,
@@ -3920,75 +4298,6 @@ def build_html_part2() -> str:
           note: 'Slides smoothly inside the 71.50" W × 15.50" H unobstructed front bay!', finish: 'basket'
         }});
       }}
-
-      // --- 7. INTERACTIVE RAYCASTER HOVER TOOLTIP ---
-      const raycaster = new THREE.Raycaster();
-      const mouse = new THREE.Vector2();
-      const tooltip = document.getElementById('cad-tooltip');
-
-      container.addEventListener('mousemove', (ev) => {{
-        const rect = renderer.domElement.getBoundingClientRect();
-        mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-        mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-
-        raycaster.setFromCamera(mouse, camera);
-        const visibleMeshes = pickableMeshes.filter(m => m.visible);
-        const hits = raycaster.intersectObjects(visibleMeshes, false);
-
-        if (hoveredMesh && hoveredMesh.material && hoveredMesh.material.emissive) {{
-          hoveredMesh.material.emissive.setHex(0x000000);
-        }}
-
-        if (hits.length > 0) {{
-          const hitMesh = hits[0].object;
-          hoveredMesh = hitMesh;
-          if (hitMesh.material && hitMesh.material.emissive) {{
-            hitMesh.material.emissive.setHex(0x3b2806);
-          }}
-          const d = hitMesh.userData;
-          tooltip.innerHTML = `
-            <div class="tt-head"><span class="tt-badge">${{d.tag}}</span> ${{d.name}}</div>
-            <div class="tt-row"><strong>Material:</strong> ${{d.stock}}</div>
-            <div class="tt-dims">📏 ${{d.dims}}</div>
-            <div class="tt-row" style="margin-top:2px;color:#94a3b8;">${{d.note}}</div>
-          `;
-          tooltip.style.display = 'block';
-          const tx = Math.min(ev.clientX - rect.left + 16, rect.width - 320);
-          const ty = Math.max(ev.clientY - rect.top - 10, 10);
-          tooltip.style.left = Math.max(10, tx) + 'px';
-          tooltip.style.top = ty + 'px';
-        }} else {{
-          hoveredMesh = null;
-          tooltip.style.display = 'none';
-        }}
-      }});
-
-      container.addEventListener('mouseleave', () => {{
-        if (hoveredMesh && hoveredMesh.material && hoveredMesh.material.emissive) {{
-          hoveredMesh.material.emissive.setHex(0x000000);
-        }}
-        hoveredMesh = null;
-        tooltip.style.display = 'none';
-      }});
-
-      window.addEventListener('resize', () => {{
-        const nw = container.clientWidth;
-        const nh = container.clientHeight;
-        camera.aspect = nw / nh;
-        camera.updateProjectionMatrix();
-        renderer.setSize(nw, nh);
-      }});
-
-      (function animate() {{
-        requestAnimationFrame(animate);
-        controls.update();
-        renderer.render(scene, camera);
-      }})();
-    }}
-
-    function syncBackPillows() {{
-      const showPillows = isRealisticRender && isCouchMode && showCushions;
-      backPillowGroup.forEach(m => {{ m.visible = showPillows; }});
     }}
 
     function toggleRenderStyle() {{
@@ -4032,6 +4341,7 @@ def build_html_part2() -> str:
       isCouchMode = !isCouchMode;
       const btn = document.getElementById('btn-mode');
       backrestGroup.forEach(m => {{ m.visible = isCouchMode; }});
+      tablePlugGroup.forEach(m => {{ m.visible = !isCouchMode && currentEdition === 'v2'; }});
       syncBackPillows();
       if (isCouchMode) {{
         btn.textContent = '🛋️ Mode: Couch Mode (Backrests In)';
@@ -4116,7 +4426,7 @@ def build_html_part2() -> str:
       if (!d || !d.tag) return 1;
       const t = d.tag;
       const n = d.name || '';
-      if (t === 'HARDWARE' || t === 'PART A') return 1;
+      if (t === 'HARDWARE' || t === 'PART A' || t === 'PART A1' || t === 'PART A2') return 1;
       if (t === 'PART C') return 2;
       if (t === 'PART B') return n.includes('Backer') ? 3 : 2;
       if (t === 'PART D' || t === 'PART E' || t === 'PART F') return 3;
@@ -4158,6 +4468,7 @@ def build_html_part2() -> str:
         explodeParts.forEach(item => {{
           const p = getPartPhase(item.mesh.userData);
           if (p === 6) item.mesh.visible = isCouchMode;
+          else if (item.mesh.userData.tag === 'PART N') item.mesh.visible = !isCouchMode && currentEdition === 'v2';
           else if (item.mesh.userData.tag && item.mesh.userData.tag.startsWith('PILLOW')) item.mesh.visible = isRealisticRender && isCouchMode && showCushions;
           else if (item.mesh.userData.tag === 'CUSHION') item.mesh.visible = showCushions;
           else if (item.mesh.userData.tag && item.mesh.userData.tag.startsWith('BASKET')) item.mesh.visible = showBaskets;
@@ -4167,7 +4478,7 @@ def build_html_part2() -> str:
         return;
       }}
 
-      const info = PHASE_HUD_INFO[phaseNum];
+      const info = (currentEdition === 'v2' ? PHASE_HUD_INFO_V2 : PHASE_HUD_INFO)[phaseNum];
       if (hud && info) {{
         hud.style.display = 'block';
         document.getElementById('hud-phase-title').textContent = info.title;
@@ -4348,19 +4659,49 @@ def main():
     ]
     for fname, default_view in pages:
         page_html = base_html.replace(
-            '<body data-page="studio">',
-            f'<body data-page="{default_view}">\n  <script>window.__INITIAL_GS_PAGE = "{default_view}";</script>',
+            '<body data-page="studio" data-edition="v2">',
+            f'<body data-page="{default_view}" data-edition="v2">\n  <script>window.__INITIAL_GS_PAGE = "{default_view}";</script>',
             1,
         )
         out_path = repo_root / fname
         out_path.write_text(page_html, encoding="utf-8")
         print(f"[OK] Generated {out_path} (default_view='{default_view}', {len(page_html):,} bytes)")
 
-    # Also export all 14 standalone SVG files to assets/blueprints/
+    # Export V2 Simplified standalone SVGs to assets/blueprints/
     bp_dir = repo_root / "assets" / "blueprints"
     bp_dir.mkdir(parents=True, exist_ok=True)
+    v2_ps = generate_v2_phase_svgs()
+    v2_exports = [
+        ("cut_map_01_plywood_sheet.svg", generate_svg_v2_plywood_cut_map()),
+        ("cut_map_02_framing_lumber.svg", generate_svg_v2_2x4_upright_detail()),
+        ("cut_map_03_trim_and_4x4.svg", generate_svg_v2_dimensional_lumber_map()),
+        ("blueprint_01_top_plan_view.svg", generate_svg_v2_blueprint_top_plan()),
+        ("blueprint_02_front_elevation.svg", generate_svg_v2_blueprint_elevations()),
+        ("blueprint_03_side_cross_section.svg", generate_svg_v2_blueprint_side_section()),
+        ("blueprint_04_mortise_sleeve_detail.svg", generate_svg_v2_blueprint_joinery_details()),
+        ("phase_01_legs_and_wheel_notches.svg", v2_ps[1]),
+        ("phase_02_outer_frame_and_sleeves.svg", v2_ps[2]),
+        ("phase_03_interior_ribs_and_center_leg.svg", v2_ps[3]),
+        ("phase_04_plywood_seat_deck.svg", v2_ps[4]),
+        ("phase_05_mitered_1x6_trim_apron.svg", v2_ps[5]),
+        ("phase_06_slanted_backrest_modules.svg", v2_ps[6]),
+        ("phase_07_finishing_pads_and_rollers.svg", v2_ps[7]),
+    ]
+    for svg_name, svg_wrap in v2_exports:
+        s_idx = svg_wrap.find("<svg")
+        e_idx = svg_wrap.rfind("</svg>")
+        if s_idx != -1 and e_idx != -1:
+            raw_svg = svg_wrap[s_idx : e_idx + 6]
+            if 'xmlns="http://www.w3.org/2000/svg"' not in raw_svg:
+                raw_svg = raw_svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+            (bp_dir / svg_name).write_text(raw_svg, encoding="utf-8")
+            print(f"[OK] Exported V2 {bp_dir / svg_name}")
+
+    # Export V1 Original (with fixed SVG 3 1x2 layout) to assets/blueprints/v1/
+    bp_v1_dir = bp_dir / "v1"
+    bp_v1_dir.mkdir(parents=True, exist_ok=True)
     p_svgs = generate_phase_svgs()
-    svg_exports = [
+    v1_exports = [
         ("cut_map_01_plywood_sheet.svg", generate_svg_plywood_cut_map()),
         ("cut_map_02_framing_lumber.svg", generate_svg_2x6_backrest_nesting()),
         ("cut_map_03_trim_and_4x4.svg", generate_svg_dimensional_lumber_map()),
@@ -4376,15 +4717,15 @@ def main():
         ("phase_06_slanted_backrest_modules.svg", p_svgs[6]),
         ("phase_07_finishing_pads_and_rollers.svg", p_svgs[7]),
     ]
-    for svg_name, svg_wrap in svg_exports:
+    for svg_name, svg_wrap in v1_exports:
         s_idx = svg_wrap.find("<svg")
         e_idx = svg_wrap.rfind("</svg>")
         if s_idx != -1 and e_idx != -1:
             raw_svg = svg_wrap[s_idx : e_idx + 6]
             if 'xmlns="http://www.w3.org/2000/svg"' not in raw_svg:
                 raw_svg = raw_svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
-            (bp_dir / svg_name).write_text(raw_svg, encoding="utf-8")
-            print(f"[OK] Exported {bp_dir / svg_name}")
+            (bp_v1_dir / svg_name).write_text(raw_svg, encoding="utf-8")
+            print(f"[OK] Exported V1 {bp_v1_dir / svg_name}")
 
 
 if __name__ == "__main__":
