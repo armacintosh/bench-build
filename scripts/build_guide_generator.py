@@ -1034,53 +1034,86 @@ def build_html_part1() -> str:
   <script>
     (function() {{
       try {{
-        const saved = localStorage.getItem('gs_theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const isDark = saved === 'dark' || (!saved && prefersDark);
-        if (isDark) {{
-          document.documentElement.classList.add('dark');
-          const m = document.querySelector('meta[name="color-scheme"]');
-          if (m) m.setAttribute('content', 'dark');
-        }} else if (saved === 'light') {{
-          const m = document.querySelector('meta[name="color-scheme"]');
-          if (m) m.setAttribute('content', 'light');
+        let saved = localStorage.getItem('theme');
+        if (!saved) {{
+          const legacy = localStorage.getItem('gs_theme');
+          if (legacy === 'dark' || legacy === 'light') {{
+            saved = legacy;
+            localStorage.setItem('theme', legacy);
+            localStorage.removeItem('gs_theme');
+          }}
         }}
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+        if (isDark) document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        const m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.setAttribute('content', saved === 'dark' || saved === 'light' ? saved : 'light dark');
       }} catch (e) {{}}
     }})();
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <style>
+    /**
+ * Grounded Scientific Design System Tokens (v1.0.0)
+ * Direction: shadcn/ui Restraint — calm hairline surfaces, softened Deep Slate + Sage
+ * Framework-agnostic CSS custom properties for Light and Dark modes.
+ */
+
+:root {{
+  --background: #ffffff;
+  --foreground: #1c2e36;
+  --card: #ffffff;
+  --card-foreground: #1c2e36;
+  --popover: #ffffff;
+  --popover-foreground: #1c2e36;
+  --muted: #f4f6f5;
+  --muted-foreground: #52635f;
+  --border: #e4e8e6;
+  --input: #dce2df;
+  --primary: #1c2e36;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f6f5;
+  --secondary-foreground: #1c2e36;
+  --accent: #eef3f0;
+  --accent-foreground: #1c2e36;
+  --sage: #4a6f5e;
+  --sage-subtle: #eef3f0;
+  --destructive: #b91c1c;
+  --ring: #4a6f5e;
+  --radius: 0.375rem;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}}
+
+.dark {{
+  --background: #0b0f10;
+  --foreground: #e6ecee;
+  --card: #101618;
+  --card-foreground: #e6ecee;
+  --popover: #101618;
+  --popover-foreground: #e6ecee;
+  --muted: #141c1f;
+  --muted-foreground: #94a5a9;
+  --border: #222e32;
+  --input: #263439;
+  --primary: #e6ecee;
+  --primary-foreground: #0b0f10;
+  --secondary: #141c1f;
+  --secondary-foreground: #e6ecee;
+  --accent: #182326;
+  --accent-foreground: #e6ecee;
+  --sage: #7fa996;
+  --sage-subtle: rgba(127, 169, 150, 0.14);
+  --destructive: #f87171;
+  --ring: #7fa996;
+}}
+
     :root {{
       color-scheme: light dark;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --target-size: 24px;
-      --radius: 0.375rem;
       --radius-lg: 0.5rem;
-
-      /* Canonical @grounded-scientific/design-system v1.0.0 Palette */
-      --color-primary: #1c2e36;
-      --color-forest-solid: #1c2e36;
-      --color-forest-deep: #1c2e36;
-      --color-sage: #4a6f5e;
-      --color-sage-light: #4a6f5e;
-      --sage-subtle: #eef3f0;
-      --color-arctic: #f4f6f5;
-      --color-arctic-tint: #f4f6f5;
-      --surface-muted: #f4f6f5;
-      --primary: #1c2e36;
-      --primary-fg: #ffffff;
-      --bg: #ffffff;
-      --card: #ffffff;
-      --ink: #1c2e36;
-      --muted: #52635f;
-      --border: #e4e8e6;
-      --border-strong: #dce2df;
-      --ring: #4a6f5e;
-
-      /* Functional Semantic Tokens */
-      --accent: #4a6f5e;
       --accent-soft: #eef3f0;
       --amber: #92400e;
       --amber-soft: #fef9c3;
@@ -1090,24 +1123,8 @@ def build_html_part1() -> str:
       --danger-soft: #fef2f2;
     }}
 
-    html.dark {{
+    .dark {{
       color-scheme: dark;
-      --color-primary: #e6ecee;
-      --color-forest-solid: #e6ecee;
-      --color-arctic: #141c1f;
-      --color-arctic-tint: #141c1f;
-      --surface-muted: #141c1f;
-      --primary: #e6ecee;
-      --primary-fg: #0b0f10;
-      --bg: #0b0f10;
-      --card: #101618;
-      --ink: #e6ecee;
-      --muted: #94a5a9;
-      --border: #222e32;
-      --border-strong: #263439;
-      --color-sage: #7fa996;
-      --sage-subtle: rgba(127, 169, 150, 0.14);
-      --ring: #7fa996;
       --amber: #fcd34d;
       --amber-soft: rgba(180, 83, 9, 0.18);
       --emerald: #7fa996;
@@ -1118,9 +1135,11 @@ def build_html_part1() -> str:
 
     * {{ box-sizing: border-box; }}
     html {{
-      scroll-behavior: smooth;
       scroll-padding-top: 3.75rem;
       scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }}
+    @media (prefers-reduced-motion: no-preference) {{
+      html {{ scroll-behavior: smooth; }}
     }}
     @media (pointer: coarse) {{
       :root {{ --target-size: 44px; }}
@@ -1128,8 +1147,8 @@ def build_html_part1() -> str:
     body {{
       margin: 0;
       font-family: var(--font-sans);
-      color: var(--ink);
-      background: var(--bg);
+      color: var(--foreground);
+      background: var(--background);
       line-height: 1.6;
       overflow-wrap: break-word;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -1144,8 +1163,8 @@ def build_html_part1() -> str:
       font-family: var(--font-mono);
     }}
     code {{
-      background: var(--color-arctic);
-      color: var(--ink);
+      background: var(--muted);
+      color: var(--foreground);
       padding: 0.12rem 0.38rem;
       font-size: 0.84em;
       border-radius: 2px;
@@ -1182,7 +1201,7 @@ def build_html_part1() -> str:
       top: 0;
       z-index: 60;
       height: 3.5rem;
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      background: color-mix(in srgb, var(--background) 92%, transparent);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -1203,13 +1222,15 @@ def build_html_part1() -> str:
       align-items: center;
       gap: 0.6rem;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--foreground);
       flex-shrink: 0;
       border-radius: var(--radius);
     }}
+    .gs-brand svg,
     .gs-brand img {{
       height: 24px;
-      width: auto;
+      width: 24px;
+      flex-shrink: 0;
       object-fit: contain;
     }}
     .gs-brand-text {{
@@ -1222,13 +1243,13 @@ def build_html_part1() -> str:
       font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: -0.015em;
-      color: var(--ink);
+      color: var(--foreground);
       white-space: nowrap;
     }}
     .gs-brand-sub {{
       font-size: 0.8rem;
       font-weight: 400;
-      color: var(--muted);
+      color: var(--muted-foreground);
       white-space: nowrap;
     }}
 
@@ -1253,7 +1274,7 @@ def build_html_part1() -> str:
       font-family: var(--font-sans);
       font-size: 0.875rem;
       font-weight: 400;
-      color: var(--muted);
+      color: var(--muted-foreground);
       text-decoration: none;
       cursor: pointer;
       transition: color 0.15s ease;
@@ -1263,10 +1284,10 @@ def build_html_part1() -> str:
       white-space: nowrap;
     }}
     .gs-nav-link:hover {{
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .gs-nav-link.active {{
-      color: var(--ink);
+      color: var(--foreground);
       font-weight: 500;
     }}
     .gs-nav-link.active::after {{
@@ -1274,7 +1295,7 @@ def build_html_part1() -> str:
       position: absolute;
       inset: auto 0 0 0;
       height: 2px;
-      background: var(--color-sage);
+      background: var(--sage);
     }}
 
     .gs-header-actions {{
@@ -1288,7 +1309,7 @@ def build_html_part1() -> str:
       background: none;
       border: none;
       border-radius: var(--radius);
-      color: var(--muted);
+      color: var(--muted-foreground);
       width: 32px;
       height: 32px;
       cursor: pointer;
@@ -1299,8 +1320,8 @@ def build_html_part1() -> str:
       transition: color 0.15s ease, background-color 0.15s ease;
     }}
     .gs-icon-btn:hover {{
-      color: var(--ink);
-      background: var(--surface-muted);
+      color: var(--foreground);
+      background: var(--muted);
     }}
     .gs-cta-btn {{
       display: inline-flex;
@@ -1308,7 +1329,7 @@ def build_html_part1() -> str:
       justify-content: center;
       gap: 0.45rem;
       background: var(--primary);
-      color: var(--primary-fg);
+      color: var(--primary-foreground);
       border: 1px solid transparent;
       font-family: var(--font-sans);
       font-size: 0.8125rem;
@@ -1331,13 +1352,13 @@ def build_html_part1() -> str:
     }}
     .gs-cta-btn.outline {{
       background: var(--card);
-      color: var(--ink);
+      color: var(--foreground);
       border: 1px solid var(--border);
     }}
     .gs-cta-btn.outline:hover {{
       opacity: 1;
-      background: var(--surface-muted);
-      border-color: var(--border-strong);
+      background: var(--muted);
+      border-color: var(--input);
     }}
 
     .gs-mobile-toggle {{
@@ -1345,7 +1366,7 @@ def build_html_part1() -> str:
       background: none;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      color: var(--ink);
+      color: var(--foreground);
       width: 36px;
       height: 36px;
       cursor: pointer;
@@ -1363,7 +1384,7 @@ def build_html_part1() -> str:
         top: 3.5rem;
         left: 0;
         right: 0;
-        background: var(--bg);
+        background: var(--background);
         padding: 1.25rem 1.5rem 1.5rem;
         z-index: 80;
         overflow-y: auto;
@@ -1385,7 +1406,7 @@ def build_html_part1() -> str:
       }}
       .gs-nav-wrap.mobile-open .gs-nav-link.active {{
         background: var(--sage-subtle);
-        color: var(--color-sage);
+        color: var(--sage);
       }}
       .gs-nav-wrap.mobile-open .gs-nav-link.active::after {{
         display: none;
@@ -1410,7 +1431,7 @@ def build_html_part1() -> str:
     /* GROUNDED SCIENTIFIC v1.0.0 HERO                                        */
     /* ====================================================================== */
     .gs-hero {{
-      background: var(--bg);
+      background: var(--background);
       border-bottom: 1px solid var(--border);
       padding: 3rem 1.5rem 2.25rem;
       text-align: center;
@@ -1430,23 +1451,23 @@ def build_html_part1() -> str:
       padding: 0.28rem 0.8rem;
       border-radius: 9999px;
       border: 1px solid var(--border);
-      background: var(--surface-muted);
+      background: var(--muted);
       font-size: 0.75rem;
       font-weight: 500;
-      color: var(--muted);
+      color: var(--muted-foreground);
     }}
     .gs-hero-dot {{
       width: 6px;
       height: 6px;
       border-radius: 9999px;
-      background: var(--color-sage);
+      background: var(--sage);
       flex-shrink: 0;
     }}
     .gs-overline {{
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      color: var(--color-sage);
+      color: var(--sage);
       margin: 0;
     }}
     .gs-hero h1 {{
@@ -1455,15 +1476,15 @@ def build_html_part1() -> str:
       font-weight: 600;
       line-height: 1.1;
       letter-spacing: -0.03em;
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .gs-hero h1 .text-sage {{
-      color: var(--color-sage);
+      color: var(--sage);
     }}
     .gs-hero-subtitle {{
       margin: 0;
       font-size: 1rem;
-      color: var(--muted);
+      color: var(--muted-foreground);
       max-width: 660px;
       line-height: 1.6;
     }}
@@ -1480,8 +1501,8 @@ def build_html_part1() -> str:
       font-weight: 500;
       padding: 0.2rem 0.65rem;
       border-radius: 9999px;
-      background: var(--surface-muted);
-      color: var(--muted);
+      background: var(--muted);
+      color: var(--muted-foreground);
       border: 1px solid var(--border);
     }}
     .gs-hero-ctas {{
@@ -1538,7 +1559,7 @@ def build_html_part1() -> str:
       gap: 2px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--bg);
+      background: var(--background);
       padding: 3px;
       margin: 0;
     }}
@@ -1573,13 +1594,13 @@ def build_html_part1() -> str:
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      color: var(--muted);
+      color: var(--muted-foreground);
       transition: background-color 0.15s, color 0.15s;
       min-block-size: 30px;
     }}
     .gs-edition-option input[type="radio"]:checked + .gs-edition-label {{
       background: var(--primary);
-      color: var(--primary-fg);
+      color: var(--primary-foreground);
     }}
     .gs-edition-option input[type="radio"]:focus-visible + .gs-edition-label,
     :where(a:any-link, button, input[type="range"]):focus-visible {{
@@ -1603,7 +1624,7 @@ def build_html_part1() -> str:
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--card);
-      color: var(--ink);
+      color: var(--foreground);
       font-family: var(--font-sans);
       font-size: 0.72rem;
       font-weight: 500;
@@ -1623,7 +1644,7 @@ def build_html_part1() -> str:
       z-index: 75;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      background: var(--bg);
+      background: var(--background);
       border-top: 1px solid var(--border);
       padding: 0.25rem max(0.25rem, env(safe-area-inset-right, 0px)) max(0.35rem, env(safe-area-inset-bottom, 0px)) max(0.25rem, env(safe-area-inset-left, 0px));
       box-shadow: 0 -2px 10px rgba(11, 15, 16, 0.06);
@@ -1642,20 +1663,20 @@ def build_html_part1() -> str:
       padding: 0.25rem 0.15rem;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--muted-foreground);
       font-family: var(--font-sans);
       font-size: 0.68rem;
       font-weight: 500;
       cursor: pointer;
     }}
     .gs-bnav-btn.active {{
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .gs-bnav-btn.active::before {{
       content: "";
       position: absolute;
       inset: 0 22% auto 22%;
-      border-block-start: 2px solid var(--color-sage);
+      border-block-start: 2px solid var(--sage);
     }}
     .nav-badge {{
       position: absolute;
@@ -1665,7 +1686,7 @@ def build_html_part1() -> str:
       font-weight: 800;
       line-height: 1;
       padding: 2px 4px;
-      background: var(--color-sage);
+      background: var(--sage);
       color: #ffffff;
       border-radius: 2px;
     }}
@@ -1680,13 +1701,13 @@ def build_html_part1() -> str:
       gap: 0.5rem 1rem;
       width: 100%;
       padding: 0.6rem 0.9rem;
-      background: var(--surface-muted);
+      background: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .gs-progress-metrics {{
       display: flex;
@@ -1698,7 +1719,7 @@ def build_html_part1() -> str:
       min-block-size: 32px;
       padding: 0.3rem 0.75rem;
       background: var(--primary);
-      color: var(--primary-fg);
+      color: var(--primary-foreground);
       border: none;
       border-radius: var(--radius);
       font-family: var(--font-sans);
@@ -1731,11 +1752,11 @@ def build_html_part1() -> str:
       font-family: var(--font-sans);
       font-size: 0.875rem;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--foreground);
       cursor: pointer;
     }}
     details.gs-disclosure > summary:hover {{
-      background: var(--surface-muted);
+      background: var(--muted);
     }}
     details.gs-disclosure > summary::-webkit-details-marker,
     details.cad-more-details > summary::-webkit-details-marker {{ display: none; }}
@@ -1743,7 +1764,7 @@ def build_html_part1() -> str:
     details.cad-more-details > summary::before {{
       content: "▸";
       font-size: 0.85rem;
-      color: var(--muted);
+      color: var(--muted-foreground);
       transition: transform 0.15s ease;
     }}
     details.gs-disclosure[open] > summary::before,
@@ -1782,7 +1803,7 @@ def build_html_part1() -> str:
       gap: 0.6rem;
       margin: 0.85rem 0 1rem;
       padding: 0.5rem;
-      background: var(--surface-muted);
+      background: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius);
     }}
@@ -1803,7 +1824,7 @@ def build_html_part1() -> str:
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--card);
-      color: var(--ink);
+      color: var(--foreground);
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 500;
@@ -1812,16 +1833,16 @@ def build_html_part1() -> str:
     .shop-pill.active {{
       background: var(--primary);
       border-color: var(--primary);
-      color: var(--primary-fg);
+      color: var(--primary-foreground);
     }}
     .shop-pill.done {{
-      border-color: var(--color-sage);
+      border-color: var(--sage);
       background: var(--emerald-soft);
-      color: var(--color-sage);
+      color: var(--sage);
     }}
     .shop-pill.active.done {{
-      background: var(--color-sage);
-      border-color: var(--color-sage);
+      background: var(--sage);
+      border-color: var(--sage);
       color: #ffffff;
     }}
     .btn-focus-mode {{
@@ -1830,15 +1851,15 @@ def build_html_part1() -> str:
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--card);
-      color: var(--ink);
+      color: var(--foreground);
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
       cursor: pointer;
     }}
     .btn-focus-mode[aria-pressed="true"] {{
-      background: var(--color-sage);
-      border-color: var(--color-sage);
+      background: var(--sage);
+      border-color: var(--sage);
       color: #ffffff;
     }}
     body.focus-mode .gs-roadmap-timeline .phase-card:not(.is-active-phase) {{
@@ -1856,7 +1877,7 @@ def build_html_part1() -> str:
       gap: 0.7rem;
       padding: 0.7rem 0.85rem;
       min-block-size: 44px;
-      background: var(--surface-muted);
+      background: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       font-size: 0.875rem;
@@ -1868,12 +1889,12 @@ def build_html_part1() -> str:
       height: 18px;
       flex-shrink: 0;
       margin-top: 2px;
-      accent-color: var(--color-sage);
+      accent-color: var(--sage);
       cursor: pointer;
     }}
     .shop-step-item.checked-step {{
       background: var(--emerald-soft);
-      color: var(--color-sage);
+      color: var(--sage);
       text-decoration: line-through;
     }}
     .phase-footer-bar {{
@@ -1894,7 +1915,7 @@ def build_html_part1() -> str:
       padding: 0.35rem 0.8rem;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--surface-muted);
+      background: var(--muted);
       font-family: var(--font-sans);
       font-size: 0.8125rem;
       font-weight: 500;
@@ -1903,12 +1924,12 @@ def build_html_part1() -> str:
     .phase-done-toggle input[type="checkbox"] {{
       width: 16px;
       height: 16px;
-      accent-color: var(--color-sage);
+      accent-color: var(--sage);
     }}
     .phase-done-toggle.is-done {{
       background: var(--sage-subtle);
-      border-color: var(--color-sage);
-      color: var(--color-sage);
+      border-color: var(--sage);
+      color: var(--sage);
     }}
     .phase-nav-btns {{
       display: flex;
@@ -1941,7 +1962,7 @@ def build_html_part1() -> str:
       }}
       .table-wrapper tbody tr {{
         border: 1.5px solid var(--border);
-        border-left: 5px solid var(--color-sage);
+        border-left: 5px solid var(--sage);
         background: var(--card) !important;
         padding: 0.7rem 0.85rem;
         margin-bottom: 0.75rem;
@@ -1975,24 +1996,24 @@ def build_html_part1() -> str:
         font-family: var(--font-mono);
         font-size: 0.65rem;
         font-weight: 800;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 0.08em;
-        color: var(--muted);
+        color: var(--muted-foreground);
         flex: 0 0 auto;
       }}
       .table-wrapper tbody td input[type="checkbox"] {{
         width: 24px;
         height: 24px;
-        accent-color: var(--color-sage);
+        accent-color: var(--sage);
       }}
       .table-wrapper tbody td.cut-dim-cell {{
-        background: var(--color-arctic-tint) !important;
-        border: 1px solid var(--border-strong);
+        background: var(--muted) !important;
+        border: 1px solid var(--input);
         padding: 0.45rem 0.65rem;
         margin: 0.25rem 0;
         font-size: 1rem;
         font-weight: 800;
-        color: var(--ink);
+        color: var(--foreground);
       }}
     }}
 
@@ -2014,16 +2035,16 @@ def build_html_part1() -> str:
       font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 700;
-      color: var(--color-sage);
+      color: var(--sage);
     }}
     dialog#svg-zoom-dialog {{
       width: 96vw;
       max-width: 1200px;
       height: 88dvh;
       padding: 0;
-      border: 2px solid var(--border-strong);
+      border: 2px solid var(--input);
       background: var(--card);
-      color: var(--ink);
+      color: var(--foreground);
     }}
     dialog#svg-zoom-dialog::backdrop {{
       background: rgba(15, 23, 42, 0.8);
@@ -2035,7 +2056,7 @@ def build_html_part1() -> str:
       justify-content: space-between;
       gap: 0.45rem;
       padding: 0.6rem 0.85rem;
-      background: var(--color-forest-solid);
+      background: var(--foreground);
       color: #ffffff;
     }}
     .svg-dialog-bar button {{
@@ -2201,7 +2222,7 @@ def build_html_part1() -> str:
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      background: var(--surface-muted);
+      background: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 0.75rem 1rem;
@@ -2214,11 +2235,11 @@ def build_html_part1() -> str:
       padding: 3px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--bg);
+      background: var(--background);
     }}
     .gs-tab-btn {{
       background: transparent;
-      color: var(--muted);
+      color: var(--muted-foreground);
       border: none;
       border-radius: calc(var(--radius) - 2px);
       padding: 0.4rem 0.75rem;
@@ -2232,12 +2253,12 @@ def build_html_part1() -> str:
       gap: 0.35rem;
     }}
     .gs-tab-btn:hover {{
-      color: var(--ink);
-      background: var(--surface-muted);
+      color: var(--foreground);
+      background: var(--muted);
     }}
     .gs-tab-btn.active {{
       background: var(--primary);
-      color: var(--primary-fg);
+      color: var(--primary-foreground);
     }}
 
     /* ====================================================================== */
@@ -2265,8 +2286,8 @@ def build_html_part1() -> str:
       gap: 0.75rem;
     }}
     .section-num {{
-      background: var(--surface-muted);
-      color: var(--muted);
+      background: var(--muted);
+      color: var(--muted-foreground);
       border: 1px solid var(--border);
       border-radius: 4px;
       font-family: var(--font-mono);
@@ -2279,7 +2300,7 @@ def build_html_part1() -> str:
       font-size: 1.5rem;
       font-weight: 600;
       letter-spacing: -0.025em;
-      color: var(--ink);
+      color: var(--foreground);
       line-height: 1.2;
     }}
     h3 {{
@@ -2287,7 +2308,7 @@ def build_html_part1() -> str:
       font-size: 1.0625rem;
       font-weight: 600;
       letter-spacing: -0.015em;
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .grid-3 {{
       display: grid;
@@ -2313,14 +2334,14 @@ def build_html_part1() -> str:
       gap: 0.55rem;
     }}
     .feature-box:hover {{
-      border-color: color-mix(in srgb, var(--color-sage) 60%, var(--border));
+      border-color: color-mix(in srgb, var(--sage) 60%, var(--border));
     }}
     .feature-icon-box {{
       width: 36px;
       height: 36px;
       border-radius: var(--radius);
       background: var(--sage-subtle);
-      color: var(--color-sage);
+      color: var(--sage);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2330,19 +2351,19 @@ def build_html_part1() -> str:
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 500;
-      color: var(--color-sage);
+      color: var(--sage);
     }}
     .feature-box h4 {{
       margin: 0;
       font-size: 1rem;
       font-weight: 600;
       letter-spacing: -0.01em;
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .feature-box p {{
       margin: 0;
       font-size: 0.875rem;
-      color: var(--muted);
+      color: var(--muted-foreground);
       line-height: 1.55;
     }}
 
@@ -2366,22 +2387,22 @@ def build_html_part1() -> str:
       border-bottom: none;
     }}
     th {{
-      background: var(--surface-muted);
-      color: var(--muted);
+      background: var(--muted);
+      color: var(--muted-foreground);
       font-family: var(--font-sans);
       font-weight: 500;
       font-size: 0.75rem;
     }}
-    tbody tr:hover td {{ background: color-mix(in srgb, var(--surface-muted) 45%, transparent); }}
+    tbody tr:hover td {{ background: color-mix(in srgb, var(--muted) 45%, transparent); }}
     tr.checked-row td {{
       background: var(--emerald-soft) !important;
-      color: var(--color-sage);
+      color: var(--sage);
       text-decoration: line-through;
     }}
     .part-tag {{
       display: inline-block;
       background: var(--sage-subtle);
-      color: var(--color-sage);
+      color: var(--sage);
       font-weight: 600;
       font-family: var(--font-mono);
       padding: 0.15rem 0.5rem;
@@ -2563,17 +2584,17 @@ def build_html_part1() -> str:
     .alert-danger {{
       background: var(--danger-soft);
       border-color: color-mix(in srgb, var(--danger) 30%, transparent);
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .alert-amber {{
       background: var(--amber-soft);
       border-color: color-mix(in srgb, var(--amber) 30%, transparent);
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .alert-emerald {{
       background: var(--emerald-soft);
-      border-color: color-mix(in srgb, var(--color-sage) 30%, transparent);
-      color: var(--ink);
+      border-color: color-mix(in srgb, var(--sage) 30%, transparent);
+      color: var(--foreground);
     }}
 
     /* Interactive Checklists */
@@ -2589,19 +2610,19 @@ def build_html_part1() -> str:
       padding: 0.75rem 0.9rem;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--surface-muted);
+      background: var(--muted);
       cursor: pointer;
       font-size: 0.875rem;
       transition: border-color 0.15s ease;
     }}
     .check-item:hover {{
-      border-color: color-mix(in srgb, var(--color-sage) 60%, var(--border));
+      border-color: color-mix(in srgb, var(--sage) 60%, var(--border));
     }}
     .check-item input[type=checkbox] {{
       margin-top: 0.2rem;
       width: 16px;
       height: 16px;
-      accent-color: var(--color-sage);
+      accent-color: var(--sage);
       cursor: pointer;
     }}
 
@@ -2634,7 +2655,7 @@ def build_html_part1() -> str:
       transition: border-color 0.15s ease;
     }}
     .phase-card:hover {{
-      border-color: color-mix(in srgb, var(--color-sage) 55%, var(--border));
+      border-color: color-mix(in srgb, var(--sage) 55%, var(--border));
     }}
     .phase-card::before {{
       content: '';
@@ -2644,8 +2665,8 @@ def build_html_part1() -> str:
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: var(--bg);
-      border: 2px solid var(--color-sage);
+      background: var(--background);
+      border: 2px solid var(--sage);
       z-index: 2;
     }}
     @media (max-width: 640px) {{
@@ -2665,11 +2686,11 @@ def build_html_part1() -> str:
       font-size: 1.125rem;
       font-weight: 600;
       letter-spacing: -0.015em;
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .phase-pill {{
-      background: var(--surface-muted);
-      color: var(--muted);
+      background: var(--muted);
+      color: var(--muted-foreground);
       border: 1px solid var(--border);
       font-weight: 500;
       padding: 0.2rem 0.55rem;
@@ -2680,7 +2701,7 @@ def build_html_part1() -> str:
     .phase-3d-jump {{
       margin-left: auto;
       background: var(--card);
-      color: var(--ink);
+      color: var(--foreground);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 0.35rem 0.75rem;
@@ -2691,8 +2712,8 @@ def build_html_part1() -> str:
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }}
     .phase-3d-jump:hover {{
-      background: var(--surface-muted);
-      border-color: var(--color-sage);
+      background: var(--muted);
+      border-color: var(--sage);
     }}
     .phase-meta-grid {{
       display: grid;
@@ -2705,33 +2726,33 @@ def build_html_part1() -> str:
       border-radius: var(--radius);
       border: 1px solid var(--border);
       font-size: 0.84rem;
-      background: var(--surface-muted);
+      background: var(--muted);
     }}
-    .meta-why {{ background: var(--sage-subtle); border-color: color-mix(in srgb, var(--color-sage) 25%, var(--border)); }}
-    .meta-fasteners {{ background: var(--surface-muted); }}
+    .meta-why {{ background: var(--sage-subtle); border-color: color-mix(in srgb, var(--sage) 25%, var(--border)); }}
+    .meta-fasteners {{ background: var(--muted); }}
     .meta-protip {{ background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 25%, var(--border)); }}
 
     details.audit-details {{
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--surface-muted);
+      background: var(--muted);
       padding: 1rem 1.25rem;
     }}
     details.audit-details summary {{
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
-      color: var(--ink);
+      color: var(--foreground);
     }}
 
     /* ====================================================================== */
     /* GROUNDED SCIENTIFIC v1.0.0 FOOTER                                      */
     /* ====================================================================== */
     .gs-footer {{
-      background: var(--surface-muted);
+      background: var(--muted);
       border-top: 1px solid var(--border);
       padding: 3rem 1.5rem 2.25rem;
-      color: var(--ink);
+      color: var(--foreground);
       margin-top: auto;
     }}
     .gs-footer-inner {{
@@ -2754,7 +2775,7 @@ def build_html_part1() -> str:
       font-size: 0.75rem;
       font-weight: 500;
       margin: 0 0 0.85rem 0;
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .gs-footer-col ul {{
       list-style: none;
@@ -2770,14 +2791,14 @@ def build_html_part1() -> str:
       padding: 0;
       font-family: var(--font-sans);
       font-size: 0.8125rem;
-      color: var(--muted);
+      color: var(--muted-foreground);
       text-decoration: none;
       cursor: pointer;
       text-align: left;
       transition: color 0.15s ease;
     }}
     .gs-footer-col a:hover, .gs-footer-col button:hover {{
-      color: var(--ink);
+      color: var(--foreground);
     }}
     .gs-footer-bottom {{
       padding-top: 1.5rem;
@@ -2789,7 +2810,7 @@ def build_html_part1() -> str:
       gap: 0.75rem;
       font-family: var(--font-sans);
       font-size: 0.75rem;
-      color: var(--muted);
+      color: var(--muted-foreground);
     }}
 
     /* SECTION 8: PRINT & EXPORT READY STYLES */
@@ -2819,10 +2840,10 @@ def build_html_part1() -> str:
   <header class="gs-header">
     <div class="gs-header-inner">
       <a href="index.html" class="gs-brand" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('studio');}}">
-        <img src="assets/images/gs-logo.png" alt="" />
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M50 12C33.4315 12 20 25.4315 20 42C20 58.5685 33.4315 72 50 72C66.5685 72 80 58.5685 80 42C80 25.4315 66.5685 12 50 12ZM50 33C45.0294 33 41 37.0294 41 42C41 46.9706 45.0294 51 50 51C54.9706 51 59 46.9706 59 42C59 37.0294 54.9706 33 50 33Z" fill="var(--primary)"/><path d="M8 55H23.5C27.5 68.2 37.8 77 50 77C62.2 77 72.5 68.2 76.5 55H92C92 78.2 73.2 95 50 95C26.8 95 8 78.2 8 55Z" fill="var(--sage)"/></svg>
         <div class="gs-brand-text">
           <span class="gs-brand-title">Grounded Scientific</span>
-          <span class="gs-brand-sub">/ Bench Build</span>
+          <span class="gs-brand-sub">/ Bench build</span>
         </div>
       </a>
 
@@ -2848,7 +2869,6 @@ def build_html_part1() -> str:
           <a href="materials.html" class="gs-nav-link" data-nav="materials" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('materials');}}">Materials &amp; cuts</a>
           <a href="blueprints.html" class="gs-nav-link" data-nav="blueprints" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('blueprints');}}">Blueprints</a>
           <a href="roadmap.html" class="gs-nav-link" data-nav="roadmap" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('roadmap');}}">Build roadmap</a>
-          <a href="modular_couch_build_guide.html" class="gs-nav-link" data-nav="all" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('all');}}">Full manual</a>
         </nav>
 
         <div class="gs-header-actions">
@@ -2856,10 +2876,9 @@ def build_html_part1() -> str:
             <svg class="gs-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
             <svg class="gs-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
-          <button type="button" class="gs-cta-btn gs-cta-sm" onclick="window.print()">
-            <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-            Print guide
-          </button>
+          <a href="modular_couch_build_guide.html" class="gs-cta-btn gs-cta-sm" data-nav="all" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('all');}}">
+            Full manual
+          </a>
         </div>
       </div>
     </div>
@@ -2899,6 +2918,10 @@ def build_html_part1() -> str:
           <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
           7-phase roadmap
         </button>
+        <button type="button" class="gs-cta-btn outline" onclick="window.print()">
+          <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          Print guide
+        </button>
       </div>
       <div class="gs-progress-strip no-print" id="shop-progress-strip" role="status" aria-live="polite">
         <div class="gs-progress-metrics">
@@ -2916,10 +2939,10 @@ def build_html_part1() -> str:
     <!-- MULTI-PAGE WEBSITE VIEW CONTROLLER BAR -->
     <div class="gs-view-bar no-print">
       <div>
-        <span style="font-size:0.75rem; font-weight:500; color:var(--color-sage); display:block;">
+        <span style="font-size:0.75rem; font-weight:500; color:var(--sage); display:block;">
           Interactive portal view
         </span>
-        <strong id="active-view-label" style="font-size:0.9rem; font-weight:600; color:var(--ink);">
+        <strong id="active-view-label" style="font-size:0.9rem; font-weight:600; color:var(--foreground);">
           3D CAD studio, video walkthrough &amp; Z-stack spec
         </strong>
       </div>
@@ -3646,7 +3669,7 @@ def build_html_part2() -> str:
         <!-- PHASE 1 -->
         <div class="phase-card" id="phase-card-1">
           <h3 class="phase-title">
-            <span class="phase-pill">PHASE 01 // 07</span>
+            <span class="phase-pill">Phase 01 · 07</span>
             <span>Prepping the 5 Legs: 18-5/8&quot; Cuts, Roller Mortises, Grip Pads &amp; Half-Lap Notches</span>
             <button class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(1)">▶ View Phase 01 in 3D CAD</button>
           </h3>
@@ -3673,15 +3696,15 @@ def build_html_part2() -> str:
           </ol>
           {p_svgs[1]}
           <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--color-arctic); padding:3px 8px; text-transform:uppercase; letter-spacing:0.1em;">✓ DOD CHECKPOINT 01</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--muted);">All 5 legs measure 19.000&quot; total height w/ 1.50&quot;×3.50&quot; top half-lap shoulders</span>
+            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--muted); padding:3px 8px; text-transform:none; letter-spacing:0.1em;">✓ DoD checkpoint 01</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--muted-foreground);">All 5 legs measure 19.000&quot; total height w/ 1.50&quot;×3.50&quot; top half-lap shoulders</span>
           </div>
         </div>
 
         <!-- PHASE 2 -->
         <div class="phase-card" id="phase-card-2">
           <h3 class="phase-title">
-            <span class="phase-pill">PHASE 02 // 07</span>
+            <span class="phase-pill">Phase 02 · 07</span>
             <span>Laminating the Unbreakable Front Beam &amp; Assembling Front/Rear Portals</span>
             <button class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(2)">▶ View Phase 02 in 3D CAD</button>
           </h3>
@@ -3707,15 +3730,15 @@ def build_html_part2() -> str:
           </ol>
           {p_svgs[2]}
           <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--color-arctic); padding:3px 8px; text-transform:uppercase; letter-spacing:0.1em;">✓ DOD CHECKPOINT 02</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--muted);">Front 2-Leg Portal &amp; Rear 3-Leg Portal square at 90° with 71.50&quot; clear front span</span>
+            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--muted); padding:3px 8px; text-transform:none; letter-spacing:0.1em;">✓ DoD checkpoint 02</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--muted-foreground);">Front 2-Leg Portal &amp; Rear 3-Leg Portal square at 90° with 71.50&quot; clear front span</span>
           </div>
         </div>
 
         <!-- PHASE 3 -->
         <div class="phase-card" id="phase-card-3">
           <h3 class="phase-title">
-            <span class="phase-pill">PHASE 03 // 07</span>
+            <span class="phase-pill">Phase 03 · 07</span>
             <span>Building the Coplanar Ladder Joist Grid &amp; Rear Drop-In Mortise Sleeve</span>
             <button class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(3)">▶ View Phase 03 in 3D CAD</button>
           </h3>
@@ -3750,15 +3773,15 @@ def build_html_part2() -> str:
           </ol>
           {p_svgs[3]}
           <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--color-arctic); padding:3px 8px; text-transform:uppercase; letter-spacing:0.1em;">✓ DOD CHECKPOINT 03</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--muted);">All joists coplanar at Z = 19.00&quot;; 3.00&quot;-wide doubled 2x6 gauge slides smoothly into all 4 rear slots</span>
+            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--muted); padding:3px 8px; text-transform:none; letter-spacing:0.1em;">✓ DoD checkpoint 03</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--muted-foreground);">All joists coplanar at Z = 19.00&quot;; 3.00&quot;-wide doubled 2x6 gauge slides smoothly into all 4 rear slots</span>
           </div>
         </div>
 
         <!-- PHASE 4 -->
         <div class="phase-card" id="phase-card-4">
           <h3 class="phase-title">
-            <span class="phase-pill">PHASE 04 // 07</span>
+            <span class="phase-pill">Phase 04 · 07</span>
             <span>Installing the 3/4&quot; Birch Plywood Torsion-Box Seat Deck</span>
             <button class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(4)">▶ View Phase 04 in 3D CAD</button>
           </h3>
@@ -3783,15 +3806,15 @@ def build_html_part2() -> str:
           </ol>
           {p_svgs[4]}
           <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--color-arctic); padding:3px 8px; text-transform:uppercase; letter-spacing:0.1em;">✓ DOD CHECKPOINT 04</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--muted);">78.50&quot;×23.75&quot; Birch deck glued &amp; screwed at Z = 19.75&quot; with rear mortise channel unobstructed</span>
+            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--muted); padding:3px 8px; text-transform:none; letter-spacing:0.1em;">✓ DoD checkpoint 04</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--muted-foreground);">78.50&quot;×23.75&quot; Birch deck glued &amp; screwed at Z = 19.75&quot; with rear mortise channel unobstructed</span>
           </div>
         </div>
 
         <!-- PHASE 5 -->
         <div class="phase-card" id="phase-card-5">
           <h3 class="phase-title">
-            <span class="phase-pill">PHASE 05 // 07</span>
+            <span class="phase-pill">Phase 05 · 07</span>
             <span>Wrapping the Blind-Fastened 1x6 Stain-Grade Apron &amp; Rear Pocket Cap Trim</span>
             <button class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(5)">▶ View Phase 05 in 3D CAD</button>
           </h3>
@@ -3817,15 +3840,15 @@ def build_html_part2() -> str:
           </ol>
           {p_svgs[5]}
           <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--color-arctic); padding:3px 8px; text-transform:uppercase; letter-spacing:0.1em;">✓ DOD CHECKPOINT 05</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--muted);">Outer footprint 80.00&quot;×29.00&quot; with uniform 1.00&quot; cushion lip at Z = 20.75&quot;</span>
+            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--muted); padding:3px 8px; text-transform:none; letter-spacing:0.1em;">✓ DoD checkpoint 05</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--muted-foreground);">Outer footprint 80.00&quot;×29.00&quot; with uniform 1.00&quot; cushion lip at Z = 20.75&quot;</span>
           </div>
         </div>
 
         <!-- PHASE 6 -->
         <div class="phase-card" id="phase-card-6">
           <h3 class="phase-title">
-            <span class="phase-pill">PHASE 06 // 07</span>
+            <span class="phase-pill">Phase 06 · 07</span>
             <span>Cutting &amp; Laminating the Doubled 2x6 Uprights &amp; Two 40&quot; Drop-In Backrests</span>
             <button class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(6)">▶ View Phase 06 in 3D CAD</button>
           </h3>
@@ -3856,15 +3879,15 @@ def build_html_part2() -> str:
           </ol>
           {p_svgs[6]}
           <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--color-arctic); padding:3px 8px; text-transform:uppercase; letter-spacing:0.1em;">✓ DOD CHECKPOINT 06</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--muted);">4 doubled 3.00&quot; uprights rest flat on their 90° solid wood rear ledges &amp; recline 10° on the front</span>
+            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--muted); padding:3px 8px; text-transform:none; letter-spacing:0.1em;">✓ DoD checkpoint 06</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--muted-foreground);">4 doubled 3.00&quot; uprights rest flat on their 90° solid wood rear ledges &amp; recline 10° on the front</span>
           </div>
         </div>
 
         <!-- PHASE 7 -->
         <div class="phase-card" id="phase-card-7">
           <h3 class="phase-title">
-            <span class="phase-pill">PHASE 07 // 07</span>
+            <span class="phase-pill">Phase 07 · 07</span>
             <span>Sanding, Staining/Finishing, and Waxing the Backrest Tenons</span>
             <button class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(7)">▶ View Phase 07 in 3D CAD</button>
           </h3>
@@ -3891,8 +3914,8 @@ def build_html_part2() -> str:
           </ol>
           {p_svgs[7]}
           <div style="border-top:1px solid var(--border); padding-top:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--color-arctic); padding:3px 8px; text-transform:uppercase; letter-spacing:0.1em;">✓ DOD CHECKPOINT 07</span>
-            <span class="mono" style="font-size:0.75rem; color:var(--muted);">Waxed tenons, 4&quot; cushion seated in 1.00&quot; tray, 1-inch wheelbarrow lift verified</span>
+            <span class="mono" style="font-size:0.7rem; font-weight:700; background:var(--muted); padding:3px 8px; text-transform:none; letter-spacing:0.1em;">✓ DoD checkpoint 07</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--muted-foreground);">Waxed tenons, 4&quot; cushion seated in 1.00&quot; tray, 1-inch wheelbarrow lift verified</span>
           </div>
         </div>
       </div>
@@ -3929,28 +3952,28 @@ def build_html_part2() -> str:
                 <td class="mono">&delta; = (P &middot; L³) / (48 &middot; E &middot; I<sub>comp</sub>)<br>P = 600 lb center point load, L = 71.50&quot;</td>
                 <td class="mono"><strong>&delta; = {audit["delta_center"]:.3f}&quot;</strong><br>(L / {audit["span_ratio"]:.0f} stiffness)</td>
                 <td class="mono">&delta;<sub>max</sub> = L / 360 = <strong>{audit["limit_L360"]:.3f}&quot;</strong></td>
-                <td><strong style="color:var(--color-sage);">✅ PASS (40% Margin)</strong></td>
+                <td><strong style="color:var(--sage);">✅ PASS (40% Margin)</strong></td>
               </tr>
               <tr>
                 <td><strong>2. Direct Half-Lap Bearing Capacity</strong><br><small>(1.50&quot; × 3.50&quot; Notched 4x4 Ledges)</small></td>
                 <td class="mono">R<sub>allow</sub> = N<sub>legs</sub> &middot; A<sub>ledge</sub> &middot; F<sub>c&parallel;</sub><br>A<sub>ledge</sub> = 5.25 in² per leg</td>
                 <td class="mono"><strong>{audit["direct_wood_capacity_two_front_legs"]:,.0f} lbs</strong> (Front 2 Legs)<br><strong>30,187 lbs</strong> (All 5 Legs)</td>
                 <td class="mono">&gt; 1,000 lbs Dynamic Jump Load</td>
-                <td><strong style="color:var(--color-sage);">✅ PASS (&gt;12× Factor)</strong></td>
+                <td><strong style="color:var(--sage);">✅ PASS (&gt;12× Factor)</strong></td>
               </tr>
               <tr>
                 <td><strong>3. Volumetric Clash Detection</strong><br><small>(5 Legs vs. 4 Backrest Receiver Slots)</small></td>
                 <td class="mono">Rear Legs: Y = [21.75..25.25&quot;]<br>Backrest Slots: Y = [25.25..26.75&quot;]</td>
                 <td class="mono"><strong>0.000 in³ Overlap</strong><br>(Disjoint in both X &amp; Y!)</td>
                 <td class="mono">0.000 in³ Clash</td>
-                <td><strong style="color:var(--color-sage);">✅ PASS (100% Clear)</strong></td>
+                <td><strong style="color:var(--sage);">✅ PASS (100% Clear)</strong></td>
               </tr>
               <tr>
                 <td><strong>4. Anti-Tip Stability at 10° Recline</strong><br><small>(Rear Roller Fulcrum at Y = 23.50&quot;)</small></td>
                 <td class="mono">SF<sub>tip</sub> = M<sub>restoring</sub> / M<sub>overturning</sub><br>Under 150 lb horizontal backrest lean</td>
                 <td class="mono"><strong>SF = {audit["safety_factor_tip"]:.2f}×</strong> (Seated)<br><strong>SF = 1.54×</strong> (Unoccupied)</td>
                 <td class="mono">SF &ge; 1.50×</td>
-                <td><strong style="color:var(--color-sage);">✅ PASS (Zero Tip Risk)</strong></td>
+                <td><strong style="color:var(--sage);">✅ PASS (Zero Tip Risk)</strong></td>
               </tr>
             </tbody>
           </table>
@@ -3962,11 +3985,11 @@ def build_html_part2() -> str:
     <!-- ================================================================== -->
     <!-- SECTION 8: WORKSHOP CTA BANNER                                     -->
     <!-- ================================================================== -->
-    <section class="card no-print" id="sec-8" data-view="studio materials blueprints roadmap all" style="background:var(--surface-muted); border:1px solid var(--border); padding:2rem; margin-top:2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
+    <section class="card no-print" id="sec-8" data-view="studio materials blueprints roadmap all" style="background:var(--muted); border:1px solid var(--border); padding:2rem; margin-top:2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
       <div style="max-width:560px;">
         <p class="gs-overline" style="margin-bottom:0.35rem;">Workshop ready</p>
         <h2 style="font-size:1.5rem; margin-bottom:0.4rem;">Ready to build in the shop?</h2>
-        <p style="margin:0; color:var(--muted); font-size:0.9rem;">
+        <p style="margin:0; color:var(--muted-foreground); font-size:0.9rem;">
           Print the complete workshop packet formatted for <code>8.5&quot; × 11&quot;</code> sheets, or view the continuous single-page manual.
         </p>
       </div>
@@ -3997,7 +4020,7 @@ def build_html_part2() -> str:
             <img src="assets/images/gs-logo.png" alt="" style="height:24px; width:auto;" />
             <strong style="font-size:0.875rem; font-weight:600; letter-spacing:-0.015em;">Grounded Scientific</strong>
           </div>
-          <p style="color:var(--muted); font-size:0.8125rem; max-width:360px; margin:0 0 1rem; line-height:1.6;">
+          <p style="color:var(--muted-foreground); font-size:0.8125rem; max-width:360px; margin:0 0 1rem; line-height:1.6;">
             Grounded Scientific brings PhD-level structural and analytical rigour to practical systems. This open-source hardware portal documents the 80&quot; × 29&quot; Modular Playroom Couch, Bench &amp; Table.
           </p>
           <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
@@ -4102,7 +4125,7 @@ def build_html_part2() -> str:
       const target = valid.includes(page) ? page : 'studio';
       document.body.setAttribute('data-page', target);
 
-      document.querySelectorAll('.gs-nav-link[data-nav]').forEach(el => {{
+      document.querySelectorAll('[data-nav]').forEach(el => {{
         const active = el.getAttribute('data-nav') === target;
         el.classList.toggle('active', active);
         if (active) el.setAttribute('aria-current', 'page');
@@ -4176,19 +4199,49 @@ def build_html_part2() -> str:
       // Theme icons swap purely via CSS based on html.dark
     }}
 
-    function toggleGsTheme() {{
-      const isDark = document.documentElement.classList.toggle('dark');
-      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    function applyGsTheme(isDark, metaValue) {{
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
       const m = document.querySelector('meta[name="color-scheme"]');
-      if (m) m.setAttribute('content', isDark ? 'dark' : 'light');
+      if (m) m.setAttribute('content', metaValue);
+    }}
+
+    function toggleGsTheme() {{
+      const isDark = !document.documentElement.classList.contains('dark');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       try {{
         if (isDark === systemDark) {{
-          localStorage.removeItem('gs_theme');
+          localStorage.removeItem('theme');
+          applyGsTheme(isDark, 'light dark');
         }} else {{
-          localStorage.setItem('gs_theme', isDark ? 'dark' : 'light');
+          const val = isDark ? 'dark' : 'light';
+          localStorage.setItem('theme', val);
+          applyGsTheme(isDark, val);
         }}
-      }} catch (e) {{}}
+      }} catch (e) {{
+        applyGsTheme(isDark, isDark ? 'dark' : 'light');
+      }}
     }}
+
+    (function wireThemeListeners() {{
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      mq.addEventListener('change', (e) => {{
+        try {{
+          const stored = localStorage.getItem('theme');
+          if (stored !== 'light' && stored !== 'dark') {{
+            applyGsTheme(e.matches, 'light dark');
+          }}
+        }} catch (_) {{
+          applyGsTheme(e.matches, 'light dark');
+        }}
+      }});
+      window.addEventListener('storage', (e) => {{
+        if (e.key !== 'theme') return;
+        if (e.newValue === 'dark') applyGsTheme(true, 'dark');
+        else if (e.newValue === 'light') applyGsTheme(false, 'light');
+        else applyGsTheme(mq.matches, 'light dark');
+      }});
+    }})();
 
     function initEditionPreference() {{
       let ed = 'v2';

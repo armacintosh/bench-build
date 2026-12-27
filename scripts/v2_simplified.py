@@ -874,10 +874,10 @@ def generate_v2_phase_svgs() -> dict:
 
 def get_v2_comparison_card_html() -> str:
     return '''
-      <div class="alert-box alert-emerald" style="margin:0.5rem 0 0; border:1px solid var(--border); background:var(--surface-muted); border-radius:var(--radius); padding:1.25rem;">
+      <div class="alert-box alert-emerald" style="margin:0.5rem 0 0; border:1px solid var(--border); background:var(--muted); border-radius:var(--radius); padding:1.25rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
           <div>
-            <span class="mono" style="font-size:0.75rem; font-weight:500; color:var(--color-sage);">
+            <span class="mono" style="font-size:0.75rem; font-weight:500; color:var(--sage);">
               Before vs. after · Design simplification scorecard
             </span>
             <h3 style="margin:0.2rem 0 0; font-size:1.05rem;">V1 Original (before) vs. V2 Simplified &amp; Fixed (after)</h3>
@@ -1381,7 +1381,7 @@ def get_v2_roadmap_html() -> str:
       </div>
       <div class="gs-roadmap-timeline">
         <div class="phase-card" id="v2-phase-card-1" data-phase-card="1">
-          <h3 class="phase-title"><span class="phase-pill">PHASE 01 // 07</span><span>Glue &amp; Screw Five 2-Ply Legs, 4-Sided Sleeves [P] &amp; Rollers</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(1)">▶ View in 3D CAD</button></h3>
+          <h3 class="phase-title"><span class="phase-pill">Phase 01 · 07</span><span>Glue &amp; Screw Five 2-Ply Legs, 4-Sided Sleeves [P] &amp; Rollers</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(1)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Laminating A1+A2 gives a dead-square shoulder ledge; wrapping all 4 sides in 1/4&quot; hardwood [P] turns every leg into a clean 4.00&quot;×3.50&quot; post with zero rips.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> Wood glue + 4× <code>#10 × 2-1/2&quot;</code> screws per leg • glue + pin/clamp for 20× [P] sleeves • 3× inner-face rollers • 2× <code>3/8&quot;</code> front pads.</div>
@@ -1404,7 +1404,7 @@ def get_v2_roadmap_html() -> str:
         </div>
 
         <div class="phase-card" id="v2-phase-card-2" data-phase-card="2">
-          <h3 class="phase-title"><span class="phase-pill">PHASE 02 // 07</span><span>Direct-Screw Joist Ladder Core &amp; Laminate Front Beam</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(2)">▶ View in 3D CAD</button></h3>
+          <h3 class="phase-title"><span class="phase-pill">Phase 02 · 07</span><span>Direct-Screw Joist Ladder Core &amp; Laminate Front Beam</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(2)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Screwing joists straight through Inner Front Beam [C] and Back Rail [B2] eliminates the pocket-hole jig completely.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> <code>#10 × 2-1/2&quot;</code> structural screws (2 per joist end + W-pattern beam lamination every 8&quot;) + wood glue.</div>
@@ -1427,7 +1427,7 @@ def get_v2_roadmap_html() -> str:
         </div>
 
         <div class="phase-card" id="v2-phase-card-3" data-phase-card="3">
-          <h3 class="phase-title"><span class="phase-pill">PHASE 03 // 07</span><span>Side Rails &amp; Raised Rear Mortise Channel (Zero 1×2 Caps!)</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(3)">▶ View in 3D CAD</button></h3>
+          <h3 class="phase-title"><span class="phase-pill">Phase 03 · 07</span><span>Side Rails &amp; Raised Rear Mortise Channel (Zero 1×2 Caps!)</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(3)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Mounting Backer Rail [B3] and Spacers [F] +3/4&quot; higher (Z=13.75..17.25&quot;) brings them flush with the plywood deck without any 1×2 trim.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> Wood glue + <code>#10 × 2-1/2&quot;</code> screws through B2/B3. Drive 2 short stop screws at Z=13.75&quot; inside each slot for Table Plugs [N].</div>
@@ -1450,7 +1450,7 @@ def get_v2_roadmap_html() -> str:
         </div>
 
         <div class="phase-card" id="v2-phase-card-4" data-phase-card="4">
-          <h3 class="phase-title"><span class="phase-pill">PHASE 04 // 07</span><span>Install Full-Coverage 78.50&quot; × 24.50&quot; Birch Seat Deck</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(4)">▶ View in 3D CAD</button></h3>
+          <h3 class="phase-title"><span class="phase-pill">Phase 04 · 07</span><span>Install Full-Coverage 78.50&quot; × 24.50&quot; Birch Seat Deck</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(4)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Stretching the deck 3/4&quot; deeper covers 100% of Back Rail [B2] up to the slots and fits standard 78&quot;×24&quot; bench cushions.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> Continuous glue bead + <code>#8 × 1-3/4&quot;</code> flat-head screws every 8&quot; along perimeter &amp; 4 joists.</div>
@@ -1472,7 +1472,7 @@ def get_v2_roadmap_html() -> str:
         </div>
 
         <div class="phase-card" id="v2-phase-card-5" data-phase-card="5">
-          <h3 class="phase-title"><span class="phase-pill">PHASE 05 // 07</span><span>Attach Straight-Cut 90° Butt-Overlap 1×6 Aprons</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(5)">▶ View in 3D CAD</button></h3>
+          <h3 class="phase-title"><span class="phase-pill">Phase 05 · 07</span><span>Attach Straight-Cut 90° Butt-Overlap 1×6 Aprons</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(5)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Straight 90° corners screw directly into the front legs—far stronger than floating 45° miters—and H2 stays un-ripped flush @ Z=17.25&quot;.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> <code>#8 × 1-3/4&quot;</code> trim-head screws driven from the outside into rails &amp; legs (slightly countersunk &amp; filled/plugged).</div>
@@ -1494,7 +1494,7 @@ def get_v2_roadmap_html() -> str:
         </div>
 
         <div class="phase-card" id="v2-phase-card-6" data-phase-card="6">
-          <h3 class="phase-title"><span class="phase-pill">PHASE 06 // 07</span><span>Cut 4 Single-Ply 2×4 Uprights &amp; Mount Two Birch Panels</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(6)">▶ View in 3D CAD</button></h3>
+          <h3 class="phase-title"><span class="phase-pill">Phase 06 · 07</span><span>Cut 4 Single-Ply 2×4 Uprights &amp; Mount Two Birch Panels</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(6)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Tilting a whole 2×4 by 10° keeps both factory edges intact—zero 2×6s, zero long circular-saw taper rips, and zero pair laminations.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> Wood glue + <code>#8 × 1-3/4&quot;</code> screws (3 per upright through each 39.25&quot;×15.00&quot; Birch panel [L]).</div>
@@ -1516,7 +1516,7 @@ def get_v2_roadmap_html() -> str:
         </div>
 
         <div class="phase-card" id="v2-phase-card-7" data-phase-card="7">
-          <h3 class="phase-title"><span class="phase-pill">PHASE 07 // 07</span><span>Finish, Paraffin-Wax Pegs &amp; Cut 4 Table-Mode Slot Plugs</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(7)">▶ View in 3D CAD</button></h3>
+          <h3 class="phase-title"><span class="phase-pill">Phase 07 · 07</span><span>Finish, Paraffin-Wax Pegs &amp; Cut 4 Table-Mode Slot Plugs</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(7)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Paraffin wax gives effortless 1-hand backrest removal, and 4 flush plugs from the 2×4 #8 offcut eliminate LEGO/crayon traps in Table Mode.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> 80→120→180 grit discs • 3 coats water-based poly • paraffin wax • 4× <code>Part N</code> plugs (1.56&quot;×1.44&quot;×3.50&quot;).</div>
@@ -1572,28 +1572,28 @@ def get_v2_audit_html() -> str:
                 <td class="mono">&delta; = (P &middot; L³) / (48 &middot; E &middot; I<sub>comp</sub>)</td>
                 <td class="mono"><strong>&delta; = {a["delta_center"]:.3f}&quot;</strong> (L / {a["span_ratio"]:.0f})</td>
                 <td class="mono">L / 360 = {a["limit_L360"]:.3f}&quot;</td>
-                <td><strong style="color:var(--color-sage);">✅ PASS</strong></td>
+                <td><strong style="color:var(--sage);">✅ PASS</strong></td>
               </tr>
               <tr>
                 <td><strong>2. 2-Ply 2×4 Shoulder Bearing</strong><br><small>(1.50&quot; × 3.50&quot; A2 Ledges)</small></td>
                 <td class="mono">R<sub>allow</sub> = N &middot; A<sub>ledge</sub> &middot; F<sub>c&parallel;</sub></td>
                 <td class="mono"><strong>{a["direct_wood_capacity_two_front_legs"]:,.0f} lbs</strong> (Front 2)<br><strong>{a["direct_wood_capacity_all_five_legs"]:,.0f} lbs</strong> (All 5)</td>
                 <td class="mono">&gt; 1,000 lbs Dynamic</td>
-                <td><strong style="color:var(--color-sage);">✅ PASS (&gt;12×)</strong></td>
+                <td><strong style="color:var(--sage);">✅ PASS (&gt;12×)</strong></td>
               </tr>
               <tr>
                 <td><strong>3. Volumetric Clash Detection</strong><br><small>(Legs, 4 Joists, Rear Apron, Uprights)</small></td>
                 <td class="mono">All AABBs checked programmatically</td>
                 <td class="mono"><strong>0.000 in³ Overlap</strong></td>
                 <td class="mono">0.000 in³ Clash</td>
-                <td><strong style="color:var(--color-sage);">✅ PASS (100% Clear)</strong></td>
+                <td><strong style="color:var(--sage);">✅ PASS (100% Clear)</strong></td>
               </tr>
               <tr>
                 <td><strong>4. Anti-Tip Stability (21.25&quot; Seat)</strong><br><small>(Rear Roller Fulcrum Y = 23.75&quot;)</small></td>
                 <td class="mono">SF = M<sub>restoring</sub> / M<sub>overturning</sub></td>
                 <td class="mono"><strong>SF = {a["safety_factor_tip"]:.2f}×</strong> (Seated)<br><strong>SF = {a["safety_factor_empty"]:.2f}×</strong> (Empty)</td>
                 <td class="mono">SF &ge; 1.50×</td>
-                <td><strong style="color:var(--color-sage);">✅ PASS</strong></td>
+                <td><strong style="color:var(--sage);">✅ PASS</strong></td>
               </tr>
             </tbody>
           </table>
