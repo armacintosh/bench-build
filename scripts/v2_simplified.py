@@ -1107,7 +1107,7 @@ def get_v2_materials_html() -> str:
         <span class="section-num">Module 02C // V2 Cuts</span>
       </div>
 
-      <table>
+      <table class="shop-check-table cut-list-table">
         <thead>
           <tr>
             <th scope="col">Cut</th>
@@ -1126,7 +1126,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">A1</span></td>
             <td><strong>Full-Height Leg Ply</strong></td>
             <td>2×4</td><td class="mono"><strong>5</strong></td><td class="mono">1.50&quot;×3.50&quot;</td>
-            <td class="mono"><strong>16.125&quot;</strong> (16-1/8&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>16.125&quot;</strong> (16-1/8&quot;)</td>
             <td>Inner ply of each 2-ply leg (Z=0.375..16.50&quot;). Straight 90° cuts!</td>
           </tr>
           <tr>
@@ -1134,7 +1134,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">A2</span></td>
             <td><strong>Shoulder Leg Ply</strong></td>
             <td>2×4</td><td class="mono"><strong>5</strong></td><td class="mono">1.50&quot;×3.50&quot;</td>
-            <td class="mono"><strong>12.625&quot;</strong> (12-5/8&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>12.625&quot;</strong> (12-5/8&quot;)</td>
             <td>Creates factory-square 1.50&quot;×3.50&quot; ledge @ Z=13.00&quot;. Bevel bottom-back 20° on 3 rear legs.</td>
           </tr>
           <tr>
@@ -1142,7 +1142,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">B1–B3</span></td>
             <td><strong>Long Structural Rails</strong></td>
             <td>2×4</td><td class="mono"><strong>3</strong></td><td class="mono">1.50&quot;×3.50&quot;</td>
-            <td class="mono"><strong>78.500&quot;</strong> (78-1/2&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>78.500&quot;</strong> (78-1/2&quot;)</td>
             <td>B1 (Front Outer), B2 (Main Back), B3 (Rear Backer raised +3/4&quot; to Z=13.75..17.25&quot;).</td>
           </tr>
           <tr>
@@ -1150,7 +1150,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">C</span></td>
             <td><strong>Inner Laminated Front Beam</strong></td>
             <td>2×4</td><td class="mono"><strong>1</strong></td><td class="mono">1.50&quot;×3.50&quot;</td>
-            <td class="mono"><strong>71.500&quot;</strong> (71-1/2&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>71.500&quot;</strong> (71-1/2&quot;)</td>
             <td>Fits between FL &amp; FR A1 plies. Pre-screw joists [E] through C before laminating to B1!</td>
           </tr>
           <tr>
@@ -1158,7 +1158,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">D</span></td>
             <td><strong>Side Frame Rails</strong></td>
             <td>2×4</td><td class="mono"><strong>2</strong></td><td class="mono">1.50&quot;×3.50&quot;</td>
-            <td class="mono"><strong>18.500&quot;</strong> (18-1/2&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>18.500&quot;</strong> (18-1/2&quot;)</td>
             <td>Spans Y=3.75..22.25&quot; cleanly between front &amp; rear 2-ply legs.</td>
           </tr>
           <tr>
@@ -1166,7 +1166,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">E</span></td>
             <td><strong>Interior Cross-Joists</strong></td>
             <td>2×4</td><td class="mono"><strong>4</strong></td><td class="mono">1.50&quot;×3.50&quot;</td>
-            <td class="mono"><strong>20.000&quot;</strong> (20&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>20.000&quot;</strong> (20&quot;)</td>
             <td>Centered at X = 16.5&quot;, 32.0&quot;, 48.0&quot;, 63.5&quot; (clear of Leg_BC!). Direct end-screwed.</td>
           </tr>
           <tr>
@@ -1174,7 +1174,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">F</span></td>
             <td><strong>Raised Slot Spacers</strong></td>
             <td>2×4</td><td class="mono"><strong>5</strong></td><td class="mono">1.50&quot;×3.50&quot;</td>
-            <td class="mono">2× <strong>7.00&quot;</strong> | 2× <strong>22.75&quot;</strong> | 1× <strong>12.50&quot;</strong></td>
+            <td class="mono cut-dim-cell">2× <strong>7.00&quot;</strong> | 2× <strong>22.75&quot;</strong> | 1× <strong>12.50&quot;</strong></td>
             <td>Mounted at Z=13.75..17.25&quot; flush w/ deck; leaves four 1-5/8&quot;×1-1/2&quot; slots.</td>
           </tr>
           <tr>
@@ -1182,7 +1182,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">G</span></td>
             <td><strong>Full-Coverage Seat Deck</strong></td>
             <td>3/4&quot; Ply</td><td class="mono"><strong>1</strong></td><td class="mono">0.75&quot;×24.50&quot;</td>
-            <td class="mono"><strong>78.500&quot;</strong> (78-1/2&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>78.500&quot;</strong> (78-1/2&quot;)</td>
             <td>Y=0.75..25.25&quot;, Z=16.50..17.25&quot;. Covers 100% of back rail B2.</td>
           </tr>
           <tr>
@@ -1190,7 +1190,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">H1</span></td>
             <td><strong>Front Outer Apron</strong></td>
             <td>1×6</td><td class="mono"><strong>1</strong></td><td class="mono">0.75&quot;×5.50&quot;</td>
-            <td class="mono"><strong>80.000&quot;</strong> (80&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>80.000&quot;</strong> (80&quot;)</td>
             <td>Straight 90° ends! Overlaps sides; Z=12.75..18.25&quot; (+1.00&quot; tray lip).</td>
           </tr>
           <tr>
@@ -1198,7 +1198,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">H2</span></td>
             <td><strong>Rear Outer Apron</strong></td>
             <td>1×6</td><td class="mono"><strong>1</strong></td><td class="mono">0.75&quot;×5.50&quot;</td>
-            <td class="mono"><strong>78.500&quot;</strong> (78-1/2&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>78.500&quot;</strong> (78-1/2&quot;)</td>
             <td>Tucked between Side Aprons; un-ripped Z=11.75..17.25&quot; flush w/ deck!</td>
           </tr>
           <tr>
@@ -1206,7 +1206,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">I</span></td>
             <td><strong>Side Outer Aprons</strong></td>
             <td>1×6</td><td class="mono"><strong>2</strong></td><td class="mono">0.75&quot;×5.50&quot;</td>
-            <td class="mono"><strong>28.250&quot;</strong> (28-1/4&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>28.250&quot;</strong> (28-1/4&quot;)</td>
             <td>Straight 90° ends; Y=0.75..29.00&quot;, Z=12.75..18.25&quot; (+1.00&quot; lip).</td>
           </tr>
           <tr>
@@ -1214,7 +1214,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">K</span></td>
             <td><strong>Single-Ply 2×4 Uprights</strong></td>
             <td>2×4 #8</td><td class="mono"><strong>4</strong></td><td class="mono">1.50&quot;×3.50&quot;</td>
-            <td class="mono"><strong>22.000&quot;</strong> (22&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>22.000&quot;</strong> (22&quot;)</td>
             <td>Uncut factory edges tilted 10°; small bottom peg (1.44&quot;×3.50&quot;) + 2.11&quot; flat ledge.</td>
           </tr>
           <tr>
@@ -1222,7 +1222,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">L</span></td>
             <td><strong>Backrest Face Panels</strong></td>
             <td>3/4&quot; Ply</td><td class="mono"><strong>2</strong></td><td class="mono">0.75&quot;×15.00&quot;</td>
-            <td class="mono"><strong>39.250&quot;</strong> (39-1/4&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>39.250&quot;</strong> (39-1/4&quot;)</td>
             <td>Screwed onto 10° front edge of upright pairs starting 3.5&quot; above deck.</td>
           </tr>
           <tr>
@@ -1230,7 +1230,7 @@ def get_v2_materials_html() -> str:
             <td><span class="part-tag">N</span></td>
             <td><strong>Table-Mode Slot Plugs</strong></td>
             <td>2×4 #8 tail</td><td class="mono"><strong>4</strong></td><td class="mono">1.44&quot;×3.50&quot;</td>
-            <td class="mono"><strong>1.560&quot;</strong> (1-9/16&quot;)</td>
+            <td class="mono cut-dim-cell"><strong>1.560&quot;</strong> (1-9/16&quot;)</td>
             <td>Bonus cuts from 7.6&quot; tail of 2×4 #8. Drop flush @ Z=17.25&quot; when backrests are off!</td>
           </tr>
         </tbody>
@@ -1287,75 +1287,175 @@ def get_v2_roadmap_html() -> str:
         <span class="section-num">Module 04 // V2 Roadmap</span>
       </div>
       <p>7 straightforward phases with <strong>zero chiseling, zero end-grain mortising, zero pocket holes, zero long taper rips, and zero 45° miters</strong>.</p>
+      <div class="shop-phase-bar no-print">
+        <div class="shop-phase-pills" role="group" aria-label="Jump to build phase">
+          <button type="button" class="shop-pill active" data-jp="1" onclick="selectShopPhase(1)">P1</button>
+          <button type="button" class="shop-pill" data-jp="2" onclick="selectShopPhase(2)">P2</button>
+          <button type="button" class="shop-pill" data-jp="3" onclick="selectShopPhase(3)">P3</button>
+          <button type="button" class="shop-pill" data-jp="4" onclick="selectShopPhase(4)">P4</button>
+          <button type="button" class="shop-pill" data-jp="5" onclick="selectShopPhase(5)">P5</button>
+          <button type="button" class="shop-pill" data-jp="6" onclick="selectShopPhase(6)">P6</button>
+          <button type="button" class="shop-pill" data-jp="7" onclick="selectShopPhase(7)">P7</button>
+        </div>
+        <button type="button" class="btn-focus-mode" id="btn-focus-mode-v2" onclick="toggleRoadmapFocusMode()">
+          🎯 Focus: 1 Step at a Time
+        </button>
+      </div>
       <div class="gs-roadmap-timeline">
-        <div class="phase-card" id="v2-phase-card-1">
+        <div class="phase-card" id="v2-phase-card-1" data-phase-card="1">
           <h3 class="phase-title"><span class="phase-pill">PHASE 01 // 07</span><span>Glue &amp; Screw Five 2-Ply 2×4 Legs + Bolt-On Rear Rollers</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(1)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Laminating a 16-1/8&quot; [A1] and 12-5/8&quot; [A2] 2×4 creates a dead-square 1.50&quot;×3.50&quot; shoulder ledge with zero chiseling.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> Wood glue + 4× <code>#10 × 2-1/2&quot;</code> screws per leg • 3× inner-face bolt-on rollers • 2× <code>3/8&quot;</code> front rubber pads.</div>
             <div class="meta-panel meta-protip"><strong>🛠️ Pro-Tip:</strong> Snip a 20° bevel off the bottom-back corner of the 3 rear A2 plies so lifting the front apron high never scrapes the floor!</div>
           </div>
+          <div class="shop-steps-list">
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p1-s1"> <span>Crosscut <strong>5× [A1] at 16-1/8&quot; [16.125&quot;]</strong> and <strong>5× [A2] at 12-5/8&quot; [12.625&quot;]</strong> at straight 90°.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p1-s2"> <span>Glue &amp; screw each A1+A2 pair flush at the bottom with <strong>4× #10 × 2-1/2&quot;</strong> screws (label 2 front, 3 rear).</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p1-s3"> <span>Cut a small <strong>20° bevel</strong> off the bottom-back corner of the 3 rear [A2] plies (0.75&quot; back × 0.30&quot; up).</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p1-s4"> <span>Attach <strong>2× 3/8&quot; rubber pads</strong> to front legs &amp; bolt <strong>3× fixed rollers</strong> to inner rear leg faces (3/8&quot; reveal).</span></label>
+          </div>
           {ps[1]}
+          <div class="phase-footer-bar no-print">
+            <label class="phase-done-toggle"><input type="checkbox" data-store="v2-phase-done-1" onchange="onPhaseDoneToggle(1, this.checked)"> <span>✓ Phase 01 Complete</span></label>
+            <div class="phase-nav-btns">
+              <button type="button" class="gs-cta-btn" onclick="completeAndAdvancePhase(1)">Next: Phase 02 →</button>
+            </div>
+          </div>
         </div>
 
-        <div class="phase-card" id="v2-phase-card-2">
+        <div class="phase-card" id="v2-phase-card-2" data-phase-card="2">
           <h3 class="phase-title"><span class="phase-pill">PHASE 02 // 07</span><span>Direct-Screw Joist Ladder Core &amp; Laminate Front Beam</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(2)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Screwing joists straight through Inner Front Beam [C] and Back Rail [B2] eliminates the pocket-hole jig completely.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> <code>#10 × 2-1/2&quot;</code> structural screws (2 per joist end + W-pattern beam lamination every 8&quot;) + wood glue.</div>
             <div class="meta-panel meta-protip"><strong>🛠️ Pro-Tip:</strong> Space the 4 joists at <strong>X = 16.5&quot;, 32&quot;, 48&quot;, 63.5&quot;</strong> so none collide with rear-center Leg_BC at X = 38.25..41.75&quot;!</div>
           </div>
+          <div class="shop-steps-list">
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p2-s1"> <span>Cut <strong>3× [B1–B3] at 78-1/2&quot; [78.500&quot;]</strong>, <strong>1× [C] at 71-1/2&quot; [71.500&quot;]</strong>, and <strong>4× [E] at 20&quot; [20.000&quot;]</strong>.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p2-s2"> <span>Mark joist centers at <strong>X = 16.5&quot;, 32&quot;, 48&quot;, 63.5&quot;</strong>; screw straight through [C] &amp; [B2] into joist ends (<strong>2× #10 × 2-1/2&quot;</strong> each).</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p2-s3"> <span>Set the ladder onto all 5 leg ledges (Z=13.00&quot;) and glue + screw [B1] onto the front of [C] in a staggered W-pattern.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p2-s4"> <span>Drive <strong>2× #10 × 2-1/2&quot;</strong> screws from inside each leg into [B1] and [B2] to lock all 5 legs square.</span></label>
+          </div>
           {ps[2]}
+          <div class="phase-footer-bar no-print">
+            <label class="phase-done-toggle"><input type="checkbox" data-store="v2-phase-done-2" onchange="onPhaseDoneToggle(2, this.checked)"> <span>✓ Phase 02 Complete</span></label>
+            <div class="phase-nav-btns">
+              <button type="button" class="gs-cta-btn outline" onclick="selectShopPhase(1)">← Prev</button>
+              <button type="button" class="gs-cta-btn" onclick="completeAndAdvancePhase(2)">Next: Phase 03 →</button>
+            </div>
+          </div>
         </div>
 
-        <div class="phase-card" id="v2-phase-card-3">
+        <div class="phase-card" id="v2-phase-card-3" data-phase-card="3">
           <h3 class="phase-title"><span class="phase-pill">PHASE 03 // 07</span><span>Side Rails &amp; Raised Rear Mortise Channel (Zero 1×2 Caps!)</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(3)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Mounting Backer Rail [B3] and Spacers [F] +3/4&quot; higher (Z=13.75..17.25&quot;) brings them flush with the plywood deck without any 1×2 trim.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> Wood glue + <code>#10 × 2-1/2&quot;</code> screws through B2/B3. Drive 2 short stop screws at Z=13.75&quot; inside each slot for Table Plugs [N].</div>
             <div class="meta-panel meta-protip"><strong>🛠️ Pro-Tip:</strong> Drop a scrap 2×4 + 1/8&quot; shim inside each slot while clamping so all 4 slots finish at an exact 1-5/8&quot; × 1-1/2&quot;.</div>
           </div>
+          <div class="shop-steps-list">
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s1"> <span>Install <strong>2× Side Rails [D] at 18-1/2&quot; [18.500&quot;]</strong> between front &amp; rear legs, top flush at Z=16.50&quot;.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s2"> <span>Cut <strong>5× Spacers [F]</strong>: 2× <strong>7.00&quot;</strong>, 2× <strong>22-3/4&quot; [22.75&quot;]</strong>, 1× <strong>12-1/2&quot; [12.50&quot;]</strong>.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s3"> <span>Clamp [F] &amp; Backer Rail [B3] <strong>+3/4&quot; higher</strong> (Z=13.75..17.25&quot;) using a scrap 2×4 + 1/8&quot; shim in all 4 slots, then screw with <strong>#10 × 2-1/2&quot;</strong>.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s4"> <span>Drive 2 short stop screws at the bottom lip (Z=13.75&quot;) inside each slot to catch Table Plugs [N].</span></label>
+          </div>
           {ps[3]}
+          <div class="phase-footer-bar no-print">
+            <label class="phase-done-toggle"><input type="checkbox" data-store="v2-phase-done-3" onchange="onPhaseDoneToggle(3, this.checked)"> <span>✓ Phase 03 Complete</span></label>
+            <div class="phase-nav-btns">
+              <button type="button" class="gs-cta-btn outline" onclick="selectShopPhase(2)">← Prev</button>
+              <button type="button" class="gs-cta-btn" onclick="completeAndAdvancePhase(3)">Next: Phase 04 →</button>
+            </div>
+          </div>
         </div>
 
-        <div class="phase-card" id="v2-phase-card-4">
+        <div class="phase-card" id="v2-phase-card-4" data-phase-card="4">
           <h3 class="phase-title"><span class="phase-pill">PHASE 04 // 07</span><span>Install Full-Coverage 78.50&quot; × 24.50&quot; Birch Seat Deck</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(4)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Stretching the deck 3/4&quot; deeper covers 100% of Back Rail [B2] up to the slots and fits standard 78&quot;×24&quot; bench cushions.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> Continuous glue bead + <code>#8 × 1-3/4&quot;</code> flat-head screws every 8&quot; along perimeter &amp; 4 joists.</div>
             <div class="meta-panel meta-protip"><strong>🛠️ Pro-Tip:</strong> Verify front/sides are dead-flush—the factory-square Birch sheet squares the whole bench automatically!</div>
           </div>
+          <div class="shop-steps-list">
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p4-s1"> <span>Rip 3/4&quot; Birch sheet at <strong>24-1/2&quot; [24.50&quot;]</strong> and crosscut deck [G] to <strong>78-1/2&quot; [78.50&quot;]</strong>.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p4-s2"> <span>Dry-fit flush over front, sides, and Back Rail [B2]; check that top meets raised Spacers [F] evenly at Z=17.25&quot;.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p4-s3"> <span>Run wood glue along rails &amp; 4 joists, then drive <strong>#8 × 1-3/4&quot;</strong> countersunk screws every 8&quot;.</span></label>
+          </div>
           {ps[4]}
+          <div class="phase-footer-bar no-print">
+            <label class="phase-done-toggle"><input type="checkbox" data-store="v2-phase-done-4" onchange="onPhaseDoneToggle(4, this.checked)"> <span>✓ Phase 04 Complete</span></label>
+            <div class="phase-nav-btns">
+              <button type="button" class="gs-cta-btn outline" onclick="selectShopPhase(3)">← Prev</button>
+              <button type="button" class="gs-cta-btn" onclick="completeAndAdvancePhase(4)">Next: Phase 05 →</button>
+            </div>
+          </div>
         </div>
 
-        <div class="phase-card" id="v2-phase-card-5">
+        <div class="phase-card" id="v2-phase-card-5" data-phase-card="5">
           <h3 class="phase-title"><span class="phase-pill">PHASE 05 // 07</span><span>Attach Straight-Cut 90° Butt-Overlap 1×6 Aprons</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(5)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Straight 90° corners screw directly into the front legs—far stronger than floating 45° miters—and H2 stays un-ripped flush @ Z=17.25&quot;.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> <code>#8 × 1-3/4&quot;</code> trim-head screws driven from the outside into rails &amp; legs (slightly countersunk &amp; filled/plugged).</div>
             <div class="meta-panel meta-protip"><strong>🛠️ Pro-Tip:</strong> Rest 1&quot; scrap blocks on the seat deck to hold H1 (80&quot;) &amp; I (28.25&quot;) at an exact +1.00&quot; lip before fastening.</div>
           </div>
+          <div class="shop-steps-list">
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s1"> <span>Make straight 90° cuts on 1×6: <strong>H1 = 80&quot;</strong>, <strong>H2 = 78-1/2&quot;</strong>, <strong>2× I = 28-1/4&quot; [28.25&quot;]</strong>.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s2"> <span>Fasten Rear <strong>H2</strong> flush with Z=17.25&quot; (between sides) using <strong>#8 × 1-3/4&quot;</strong> trim screws.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p5-s3"> <span>Clamp Side Aprons <strong>I</strong> &amp; Front <strong>H1</strong> using 1&quot; spacer blocks on the deck (+1.00&quot; lip @ Z=18.25&quot;); screw straight into legs &amp; rails.</span></label>
+          </div>
           {ps[5]}
+          <div class="phase-footer-bar no-print">
+            <label class="phase-done-toggle"><input type="checkbox" data-store="v2-phase-done-5" onchange="onPhaseDoneToggle(5, this.checked)"> <span>✓ Phase 05 Complete</span></label>
+            <div class="phase-nav-btns">
+              <button type="button" class="gs-cta-btn outline" onclick="selectShopPhase(4)">← Prev</button>
+              <button type="button" class="gs-cta-btn" onclick="completeAndAdvancePhase(5)">Next: Phase 06 →</button>
+            </div>
+          </div>
         </div>
 
-        <div class="phase-card" id="v2-phase-card-6">
+        <div class="phase-card" id="v2-phase-card-6" data-phase-card="6">
           <h3 class="phase-title"><span class="phase-pill">PHASE 06 // 07</span><span>Cut 4 Single-Ply 2×4 Uprights &amp; Mount Two Birch Panels</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(6)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Tilting a whole 2×4 by 10° keeps both factory edges intact—zero 2×6s, zero long circular-saw taper rips, and zero pair laminations.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> Wood glue + <code>#8 × 1-3/4&quot;</code> screws (3 per upright through each 39.25&quot;×15.00&quot; Birch panel [L]).</div>
             <div class="meta-panel meta-protip"><strong>🛠️ Pro-Tip:</strong> Set the 4 uprights into the couch slots first, drop a 3.5&quot; scrap 2×4 under each panel, and screw in place for perfect alignment!</div>
           </div>
+          <div class="shop-steps-list">
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p6-s1"> <span>Crosscut <strong>4× blanks at 22&quot;</strong> from 2×4 #8 (save the <strong>7.6&quot; tail</strong> for [N] plugs!).</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p6-s2"> <span>Trace &amp; cut the small bottom <strong>1.44&quot; peg</strong> + <strong>2.11&quot; horizontal ledge</strong> (both long edges stay factory-uncut at 10°).</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p6-s3"> <span>Drop uprights into Slots 1–4; rest each <strong>39-1/4&quot; × 15&quot; [L]</strong> panel on a 3.5&quot; spacer and screw with <strong>#8 × 1-3/4&quot;</strong>.</span></label>
+          </div>
           {ps[6]}
+          <div class="phase-footer-bar no-print">
+            <label class="phase-done-toggle"><input type="checkbox" data-store="v2-phase-done-6" onchange="onPhaseDoneToggle(6, this.checked)"> <span>✓ Phase 06 Complete</span></label>
+            <div class="phase-nav-btns">
+              <button type="button" class="gs-cta-btn outline" onclick="selectShopPhase(5)">← Prev</button>
+              <button type="button" class="gs-cta-btn" onclick="completeAndAdvancePhase(6)">Next: Phase 07 →</button>
+            </div>
+          </div>
         </div>
 
-        <div class="phase-card" id="v2-phase-card-7">
+        <div class="phase-card" id="v2-phase-card-7" data-phase-card="7">
           <h3 class="phase-title"><span class="phase-pill">PHASE 07 // 07</span><span>Finish, Paraffin-Wax Pegs &amp; Cut 4 Table-Mode Slot Plugs</span><button type="button" class="phase-3d-jump no-print" onclick="viewPhaseIn3DStudio(7)">▶ View in 3D CAD</button></h3>
           <div class="phase-meta-grid">
             <div class="meta-panel meta-why"><strong>💡 Why:</strong> Paraffin wax gives effortless 1-hand backrest removal, and 4 flush plugs from the 2×4 #8 offcut eliminate LEGO/crayon traps in Table Mode.</div>
             <div class="meta-panel meta-fasteners"><strong>🔩 Hardware:</strong> 80→120→180 grit discs • 3 coats water-based poly • paraffin wax • 4× <code>Part N</code> plugs (1.56&quot;×1.44&quot;×3.50&quot;).</div>
             <div class="meta-panel meta-protip"><strong>🛠️ Pro-Tip:</strong> Toggle <strong>Table Mode</strong> in the 3D Studio above to see the 4 Table-Mode slot plugs drop flush into the rear channel!</div>
           </div>
+          <div class="shop-steps-list">
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p7-s1"> <span>Fill trim-head screw holes, sand <strong>80 → 120 → 180 grit</strong>, and round the 1×6 cushion lip to 1/8&quot;.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p7-s2"> <span>Mask bottom 3.5&quot; pegs; apply 3 coats water-based polyurethane; rub <strong>paraffin wax</strong> on bare pegs.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p7-s3"> <span>Cut <strong>4× [N] Table-Mode Plugs (1-9/16&quot; [1.56&quot;])</strong> from 2×4 #8 tail; drop in standard <strong>78&quot;×24&quot;×4&quot;</strong> cushion &amp; test wheelbarrow roll!</span></label>
+          </div>
           {ps[7]}
+          <div class="phase-footer-bar no-print">
+            <label class="phase-done-toggle"><input type="checkbox" data-store="v2-phase-done-7" onchange="onPhaseDoneToggle(7, this.checked)"> <span>✓ Phase 07 Complete</span></label>
+            <div class="phase-nav-btns">
+              <button type="button" class="gs-cta-btn outline" onclick="selectShopPhase(6)">← Prev</button>
+              <button type="button" class="gs-cta-btn" onclick="switchSitePage('studio')">Finish &amp; View 3D →</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

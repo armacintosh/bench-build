@@ -1024,7 +1024,7 @@ def build_html_part1() -> str:
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <title>Grounded Scientific // 80&quot; × 29&quot; Modular Couch, Bench &amp; Table — Open Hardware Portal</title>
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -1056,6 +1056,7 @@ def build_html_part1() -> str:
       color-scheme: light dark;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --target-size: 24px;
 
       /* Grounded Scientific Canonical Palette */
       --color-primary: #1c2e36;
@@ -1103,18 +1104,29 @@ def build_html_part1() -> str:
     }}
 
     * {{ box-sizing: border-box; }}
-    html {{ scroll-behavior: smooth; }}
+    html {{
+      scroll-behavior: smooth;
+      scroll-padding-top: 3.75rem;
+      scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }}
+    @media (pointer: coarse) {{
+      :root {{ --target-size: 44px; }}
+    }}
     body {{
       margin: 0;
       font-family: var(--font-sans);
       color: var(--ink);
       background: var(--bg);
       line-height: 1.6;
+      overflow-wrap: break-word;
       transition: background-color 0.25s ease, color 0.25s ease;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
     }}
+    h1, h2, h3 {{ text-wrap: balance; }}
+    :where(a, code) {{ overflow-wrap: anywhere; }}
+    img, video {{ max-inline-size: 100%; block-size: auto; }}
     code, pre, .mono {{
       font-family: var(--font-mono);
     }}
@@ -1571,6 +1583,539 @@ def build_html_part1() -> str:
     }}
 
     /* Mobile & Touch UX Polish */
+    .gs-header-mobile-controls {{
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: auto;
+    }}
+    .gs-wake-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0 0.55rem;
+      min-block-size: 36px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }}
+    .gs-wake-btn[aria-pressed="true"] {{
+      background: #f59e0b;
+      border-color: #b45309;
+      color: #0f172a;
+    }}
+    .gs-wake-btn.unsupported {{ display: none !important; }}
+
+    /* Fixed Bottom Thumb Nav (Mobile Only < 960px) */
+    .gs-bottom-nav {{
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 75;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--card);
+      border-top: 2px solid var(--border-strong);
+      padding: 0.25rem max(0.25rem, env(safe-area-inset-right, 0px)) max(0.35rem, env(safe-area-inset-bottom, 0px)) max(0.25rem, env(safe-area-inset-left, 0px));
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+    }}
+    @media (min-width: 960px) {{
+      .gs-bottom-nav {{ display: none !important; }}
+    }}
+    .gs-bnav-btn {{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      min-block-size: 48px;
+      padding: 0.2rem 0.15rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }}
+    .gs-bnav-btn.active {{
+      color: var(--ink);
+    }}
+    html.dark .gs-bnav-btn.active {{
+      color: #a7f3d0;
+    }}
+    .gs-bnav-btn.active::before {{
+      content: "";
+      position: absolute;
+      inset: 0 18% auto 18%;
+      border-block-start: 3px solid var(--color-sage);
+    }}
+    .nav-badge {{
+      position: absolute;
+      top: 2px;
+      right: 6px;
+      font-size: 0.56rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 2px 4px;
+      background: var(--color-sage);
+      color: #ffffff;
+      border-radius: 2px;
+    }}
+    .nav-badge:empty {{ display: none; }}
+
+    /* Shop Progress Strip */
+    .gs-progress-strip {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-left: 5px solid var(--color-sage);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }}
+    .gs-progress-metrics {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      align-items: center;
+    }}
+    .gs-progress-resume {{
+      min-block-size: 36px;
+      padding: 0.3rem 0.7rem;
+      background: var(--color-forest-solid);
+      color: #fff;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }}
+    html.dark .gs-progress-resume {{
+      background: var(--color-sage);
+    }}
+
+    /* Mobile-First Collapsible Disclosures (no headings inside summary!) */
+    details.gs-disclosure,
+    details.cad-more-details {{
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      margin-top: 1rem;
+    }}
+    details.gs-disclosure > summary,
+    details.cad-more-details > summary {{
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0.75rem 1rem;
+      min-block-size: 44px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      cursor: pointer;
+    }}
+    details.gs-disclosure > summary::-webkit-details-marker,
+    details.cad-more-details > summary::-webkit-details-marker {{ display: none; }}
+    details.gs-disclosure > summary::before,
+    details.cad-more-details > summary::before {{
+      content: "▸";
+      font-size: 0.9rem;
+      transition: transform 0.15s ease;
+    }}
+    details.gs-disclosure[open] > summary::before,
+    details.cad-more-details[open] > summary::before {{
+      transform: rotate(90deg);
+    }}
+    details.gs-disclosure > .gs-disclosure-body,
+    details.cad-more-details > .cad-more-body {{
+      padding: 0.75rem 1rem 1rem;
+      border-top: 1px solid var(--border);
+    }}
+    details.cad-more-details {{
+      margin: 0;
+      background: #141f24;
+      border: none;
+      border-top: 1px solid rgba(225, 233, 234, 0.14);
+      color: #E1E9EA;
+    }}
+    details.cad-more-details > summary {{
+      color: #E1E9EA;
+      padding: 0.55rem 0.9rem;
+    }}
+    details.cad-more-details > .cad-more-body {{
+      border-top-color: rgba(225, 233, 234, 0.14);
+      padding: 0.65rem 0.85rem 0.85rem;
+    }}
+
+    /* Roadmap Shop Focus Bar, Checkable Steps & Phase Footer */
+    .shop-phase-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin: 0.85rem 0 1rem;
+      padding: 0.65rem;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+    }}
+    .shop-phase-pills {{
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+    }}
+    .shop-phase-pills::-webkit-scrollbar {{ display: none; }}
+    .shop-pill {{
+      flex: none;
+      min-inline-size: 44px;
+      min-block-size: 40px;
+      padding: 0.25rem 0.6rem;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }}
+    .shop-pill.active {{
+      background: var(--color-forest-solid);
+      border-color: var(--color-forest-solid);
+      color: #ffffff;
+    }}
+    html.dark .shop-pill.active {{
+      background: var(--color-sage);
+      border-color: var(--color-sage);
+    }}
+    .shop-pill.done {{
+      border-color: var(--color-sage);
+      background: var(--emerald-soft);
+      color: var(--color-sage);
+    }}
+    .shop-pill.active.done {{
+      background: var(--color-sage);
+      color: #ffffff;
+    }}
+    .btn-focus-mode {{
+      min-block-size: 40px;
+      padding: 0.35rem 0.8rem;
+      border: 1.5px solid var(--color-sage);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }}
+    .btn-focus-mode[aria-pressed="true"] {{
+      background: var(--color-sage);
+      color: #ffffff;
+    }}
+    body.focus-mode .gs-roadmap-timeline .phase-card:not(.is-active-phase) {{
+      display: none !important;
+    }}
+    .shop-steps-list {{
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+    }}
+    .shop-step-item {{
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.85rem;
+      min-block-size: 44px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--color-sage);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      cursor: pointer;
+    }}
+    .shop-step-item input[type="checkbox"] {{
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--color-sage);
+      cursor: pointer;
+    }}
+    .shop-step-item.checked-step {{
+      background: var(--emerald-soft);
+      color: var(--color-sage);
+      text-decoration: line-through;
+    }}
+    .phase-footer-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1.5px solid var(--border);
+    }}
+    .phase-done-toggle {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-block-size: 44px;
+      padding: 0.4rem 0.85rem;
+      border: 1.5px solid var(--color-sage);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }}
+    .phase-done-toggle input[type="checkbox"] {{
+      width: 20px;
+      height: 20px;
+      accent-color: var(--color-sage);
+    }}
+    .phase-done-toggle.is-done {{
+      background: var(--color-sage);
+      color: #ffffff;
+    }}
+    .phase-nav-btns {{
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }}
+
+    /* Container-Query Responsive Stacked Shop Card Tables */
+    .table-wrapper {{
+      container-type: inline-size;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0.75rem 0 1.35rem;
+    }}
+    .table-wrapper table {{
+      margin: 0;
+    }}
+    @container (inline-size < 680px) {{
+      .table-wrapper table,
+      .table-wrapper thead,
+      .table-wrapper tbody,
+      .table-wrapper tr,
+      .table-wrapper th,
+      .table-wrapper td {{
+        display: block;
+      }}
+      .table-wrapper thead {{
+        display: none;
+      }}
+      .table-wrapper tbody tr {{
+        border: 1.5px solid var(--border);
+        border-left: 5px solid var(--color-sage);
+        background: var(--card) !important;
+        padding: 0.7rem 0.85rem;
+        margin-bottom: 0.75rem;
+        position: relative;
+      }}
+      .table-wrapper tbody tr.has-row-check {{
+        cursor: pointer;
+      }}
+      .table-wrapper tbody tr.checked-row {{
+        background: var(--emerald-soft) !important;
+        border-left-color: #15803d;
+      }}
+      .table-wrapper tbody td {{
+        border: none;
+        border-bottom: 1px dashed var(--border);
+        padding: 0.35rem 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.35rem 0.75rem;
+        text-align: left;
+        background: transparent !important;
+      }}
+      .table-wrapper tbody td:last-child {{
+        border-bottom: none;
+        padding-bottom: 0.1rem;
+      }}
+      .table-wrapper tbody td[data-label]::before {{
+        content: attr(data-label);
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        flex: 0 0 auto;
+      }}
+      .table-wrapper tbody td input[type="checkbox"] {{
+        width: 24px;
+        height: 24px;
+        accent-color: var(--color-sage);
+      }}
+      .table-wrapper tbody td.cut-dim-cell {{
+        background: var(--color-arctic-tint) !important;
+        border: 1px solid var(--border-strong);
+        padding: 0.45rem 0.65rem;
+        margin: 0.25rem 0;
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--ink);
+      }}
+    }}
+
+    /* SVG Tap-to-Zoom Wrapper & Native <dialog> */
+    .svg-zoom-wrap {{
+      position: relative;
+      cursor: zoom-in;
+      margin: 0.6rem 0 1.25rem;
+    }}
+    .svg-zoom-wrap .blueprint-svg,
+    .svg-zoom-wrap .phase-svg {{
+      margin: 0;
+    }}
+    .svg-zoom-hint {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--color-sage);
+    }}
+    dialog#svg-zoom-dialog {{
+      width: 96vw;
+      max-width: 1200px;
+      height: 88dvh;
+      padding: 0;
+      border: 2px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+    }}
+    dialog#svg-zoom-dialog::backdrop {{
+      background: rgba(15, 23, 42, 0.8);
+    }}
+    .svg-dialog-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.6rem 0.85rem;
+      background: var(--color-forest-solid);
+      color: #ffffff;
+    }}
+    .svg-dialog-bar button {{
+      min-block-size: 38px;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid #7A9581;
+      background: #243842;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }}
+    .svg-dialog-bar button.active {{
+      background: #597E6D;
+      border-color: #ffffff;
+    }}
+    .svg-dialog-viewport {{
+      width: 100%;
+      height: calc(100% - 56px);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #f8fafc;
+      padding: 0.5rem;
+    }}
+    .svg-dialog-viewport svg {{
+      display: block;
+      height: auto;
+      max-width: none;
+    }}
+
+    /* Mobile & Smaller Screens (< 960px) */
+    @media (max-width: 959px) {{
+      .gs-header {{
+        padding: 0.45rem 0.75rem;
+      }}
+      .gs-brand img {{
+        height: 28px;
+      }}
+      .gs-brand-title {{
+        font-size: 0.9rem;
+      }}
+      .gs-brand-sub {{
+        display: none;
+      }}
+      .gs-header-mobile-controls {{
+        display: flex;
+      }}
+      .gs-hero {{
+        padding: 1rem 0.9rem 0.85rem;
+        text-align: left;
+      }}
+      .gs-hero-inner {{
+        align-items: flex-start;
+        gap: 0.6rem;
+      }}
+      .gs-hero-bar {{ display: none; }}
+      .gs-hero h1 {{
+        font-size: 1.45rem;
+      }}
+      .gs-hero-subtitle,
+      .gs-hero-badges,
+      .gs-hero-ctas {{
+        display: none;
+      }}
+      .gs-view-tabs {{
+        display: none;
+      }}
+      .gs-view-bar {{
+        padding: 0.6rem 0.75rem;
+        margin-bottom: 1rem;
+        border-left-width: 4px;
+      }}
+      #active-view-label {{
+        font-size: 0.8rem !important;
+      }}
+      .container {{
+        padding: 0 0.75rem;
+      }}
+      main.container {{
+        padding-top: 0.85rem;
+        padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      }}
+      .gs-footer {{
+        padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      }}
+    }}
     @media (max-width: 768px) {{
       .gs-edition-fieldset {{
         width: 100%;
@@ -1586,38 +2131,43 @@ def build_html_part1() -> str:
         text-align: center;
         padding: 0.45rem 0.5rem;
       }}
-      table {{
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }}
     }}
     @media (pointer: coarse) {{
-      .gs-edition-label {{
+      .gs-edition-label,
+      .cad-btn {{
         min-block-size: 44px;
       }}
-      .cad-btn {{
-        min-block-size: 40px;
-      }}
     }}
-    @media (max-width: 640px) {{
+    .phase-stepper-scroll {{
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.35rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }}
+    .phase-stepper-scroll::-webkit-scrollbar {{ display: none; }}
+    .phase-stepper-scroll .cad-btn {{ flex: none; white-space: nowrap; }}
+    @media (max-width: 959px) {{
       #cad-canvas-container {{
-        height: 400px;
+        height: min(48svh, 390px);
       }}
       #btn-edition-cad {{
         width: 100%;
-        min-height: 42px;
+        min-height: 44px;
       }}
       #cad-tooltip {{
         max-width: calc(100% - 20px);
       }}
       .cad-toolbar {{
-        padding: 0.6rem 0.7rem;
+        padding: 0.55rem 0.65rem;
         gap: 0.45rem;
       }}
       .cad-btn {{
-        padding: 0.4rem 0.62rem;
-        font-size: 0.69rem;
+        padding: 0.38rem 0.6rem;
+        font-size: 0.68rem;
       }}
       .slider-wrap {{
         width: 100%;
@@ -1626,6 +2176,14 @@ def build_html_part1() -> str:
       .slider-wrap input[type=range] {{
         flex: 1;
         width: auto;
+      }}
+      .phase-3d-jump {{
+        margin-left: 0;
+        width: 100%;
+        min-block-size: 42px;
+      }}
+      .grid-2, .grid-3 {{
+        grid-template-columns: 1fr;
       }}
     }}
 
@@ -2272,7 +2830,7 @@ def build_html_part1() -> str:
     @media print {{
       body {{ background: #fff !important; color: #000 !important; font-size: 10.5pt; }}
       body[data-page] section.card {{ display: block !important; }}
-      .gs-header, .gs-view-bar, .cad-wrapper, .gs-footer, .no-print {{ display: none !important; }}
+      .gs-header, .gs-view-bar, .gs-bottom-nav, .shop-phase-bar, .cad-wrapper, .gs-footer, .svg-zoom-hint, .no-print, dialog#svg-zoom-dialog {{ display: none !important; }}
       .gs-hero {{ background: #fff !important; color: #000 !important; border-bottom: 2px solid #000; padding: 0.75rem 0; }}
       section.card, .phase-card {{
         box-shadow: none !important;
@@ -2302,7 +2860,16 @@ def build_html_part1() -> str:
         </div>
       </a>
 
-      <button class="gs-mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
+      <div class="gs-header-mobile-controls no-print">
+        <button type="button" class="gs-wake-btn" id="btn-wake-lock" aria-pressed="false" onclick="toggleShopWakeLock()" aria-label="Keep screen awake while building">
+          <span aria-hidden="true">🔆</span> <span id="wake-lock-label">Awake</span>
+        </button>
+        <button type="button" class="gs-icon-btn" onclick="toggleGsTheme()" aria-label="Toggle dark mode" style="min-block-size:36px; min-inline-size:36px;">
+          <span class="material-symbols-outlined" id="gs-theme-icon-mob" style="font-size:19px;">dark_mode</span>
+        </button>
+      </div>
+
+      <button class="gs-mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" style="min-block-size:36px; min-inline-size:36px;">
         <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
       </button>
 
@@ -2392,6 +2959,14 @@ def build_html_part1() -> str:
           7-Phase Build Roadmap
         </button>
       </div>
+      <div class="gs-progress-strip no-print" id="shop-progress-strip" role="status" aria-live="polite">
+        <div class="gs-progress-metrics">
+          <span id="prog-buy">🛒 Shop: 0/0</span>
+          <span id="prog-cut">🪚 Cuts: 0/0</span>
+          <span id="prog-phase">🔨 Phases: 0/7</span>
+        </div>
+        <button type="button" class="gs-progress-resume" id="btn-resume-step" onclick="resumeShopStep()">Resume P1 →</button>
+      </div>
     </div>
   </section>
 
@@ -2446,194 +3021,202 @@ def build_html_part1() -> str:
       <div class="section-header">
         <div>
           <p class="gs-overline" style="margin-bottom:4px;">Core Architecture &amp; Digital Twin</p>
-          <h2>1. Project Overview &amp; Interactive 3D CAD Studio</h2>
+          <h2>1. 3D CAD Studio &amp; Overview</h2>
         </div>
         <span class="section-num">Module 01 // Studio</span>
       </div>
 
-      <p>
-        This piece is an overbuilt, multi-functional <strong>80.00&quot; Long × 29.00&quot; Deep</strong> basement rec-room and playroom platform that converts in 10 seconds between a <strong>deep lounging sofa</strong>, a <strong>1,000+ lb capacity jump-proof bench</strong>, and a <strong>flat play/coffee table</strong>—while storing up to five large soft baskets underneath with zero center front post in the way.
-      </p>
-
-      <div class="grid-3">
-        <div class="feature-box">
-          <div class="feature-icon-box">
-            <span class="material-symbols-outlined">layers</span>
+      <!-- EMBEDDED INTERACTIVE 3D THREE.JS CAD EXPLORER (ABOVE THE FOLD ON MOBILE!) -->
+      <div class="cad-wrapper" style="margin-top:0.25rem;">
+        <!-- TOP BAR: HORIZONTALLY SCROLLABLE PHASE STEPPER -->
+        <div class="cad-toolbar" style="background:#090d16; padding:0.55rem 0.75rem; gap:0.5rem;">
+          <div class="phase-stepper-scroll" id="phase-stepper-btns" role="group" aria-label="3D build phases">
+            <button type="button" class="cad-btn active-mode" data-phase="0" onclick="setBuildPhase(0)">All</button>
+            <button type="button" class="cad-btn secondary" data-phase="1" onclick="setBuildPhase(1)">P1: 2×4 Legs</button>
+            <button type="button" class="cad-btn secondary" data-phase="2" onclick="setBuildPhase(2)">P2: Front Beam</button>
+            <button type="button" class="cad-btn secondary" data-phase="3" onclick="setBuildPhase(3)">P3: Raised Slots</button>
+            <button type="button" class="cad-btn secondary" data-phase="4" onclick="setBuildPhase(4)">P4: Birch Deck</button>
+            <button type="button" class="cad-btn secondary" data-phase="5" onclick="setBuildPhase(5)">P5: 90° Aprons</button>
+            <button type="button" class="cad-btn secondary" data-phase="6" onclick="setBuildPhase(6)">P6: Backrests</button>
+            <button type="button" class="cad-btn secondary" data-phase="7" onclick="setBuildPhase(7)">P7: Cushions</button>
           </div>
-          <span class="feature-step-tag">Architecture // 01</span>
-          <h4>Sunken 1.00&quot; Cushion Tray</h4>
-          <p>
-            A <code>3/4&quot;</code> Birch Plywood deck sits directly atop the coplanar <code>2x4</code> torsion frame (<code>Z = 19.00&quot;..19.75&quot;</code>), while a stain-grade <code>1x6</code> outer trim apron rises to <code>Z = 20.75&quot;</code>. This creates a <strong>1.00&quot; perimeter tray</strong> that locks the 4&quot; foam seat cushion in place without Velcro.
-          </p>
-        </div>
-        <div class="feature-box">
-          <div class="feature-icon-box">
-            <span class="material-symbols-outlined">motion_photos_on</span>
-          </div>
-          <span class="feature-step-tag">Architecture // 02</span>
-          <h4>&ldquo;Wheelbarrow&rdquo; Hidden Mobility</h4>
-          <p>
-            The <strong>2 front legs</strong> sit on high-friction <code>3/8&quot;</code> solid rubber grip pads (100% locked when kids jump). The <strong>3 rear legs</strong> house recessed fixed-axle rollers protruding exactly <code>3/8&quot;</code>. Lift the front apron by 1 inch to roll the entire couch effortlessly on the rear wheels!
-          </p>
-        </div>
-        <div class="feature-box">
-          <div class="feature-icon-box">
-            <span class="material-symbols-outlined">view_week</span>
-          </div>
-          <span class="feature-step-tag">Architecture // 03</span>
-          <h4>Drop-In 10° Slanted Backrests</h4>
-          <p>
-            Two independent <code>40&quot;</code>-wide backrest modules use <strong>doubled <code>2x6</code> uprights (<code>3.00&quot;</code> wide × <code>5.50&quot;</code> front-to-back)</strong>. Each upright has a <code>1-7/16&quot;</code> bottom peg that drops into the <code>1.50&quot;</code> slot, a <strong><code>90°</code> solid wood rear shoulder ledge</strong> that sits flat on top of the couch, and a <strong><code>10°</code> front lean</strong> where people lean back.
-          </p>
-        </div>
-      </div>
-
-      {get_v2_comparison_card_html()}
-
-      <div class="edition-v2">
-      {get_v2_spec_table_html()}
-      </div>
-
-      <div class="edition-v1">
-      <h3>V1 Original Z-Stack &amp; Specification Summary (4×4 &amp; Doubled 2×6)</h3>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Parameter / Elevation Layer</th>
-            <th scope="col">Z-Elevation Range</th>
-            <th scope="col">Exact Dimension</th>
-            <th scope="col">Engineering &amp; Functional Role</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Overall Base Footprint</strong></td>
-            <td class="mono">X: 0..80&quot; | Y: 0..29&quot;</td>
-            <td class="mono">80.00&quot; L × 29.00&quot; D</td>
-            <td>Fits standard 78&quot;×23.5&quot; bench/crib-depth cushion inside mitered 1x6 apron; 32.13&quot; total depth at top of 10° backrest.</td>
-          </tr>
-          <tr>
-            <td><strong>Feet: Pads (Front) &amp; Rollers (Rear)</strong></td>
-            <td class="mono">Z = 0.000&quot; to 0.375&quot;</td>
-            <td class="mono">0.375&quot; (3/8&quot;)</td>
-            <td>2× Front 3.5&quot;×3.5&quot;×3/8&quot; rubber grip pads + 3× Rear mortised rollers with 3/8&quot; wheel reveal.</td>
-          </tr>
-          <tr>
-            <td><strong>Five 4x4 Notched Post Legs</strong></td>
-            <td class="mono">Z = 0.375&quot; to 19.000&quot;</td>
-            <td class="mono">18.625&quot; (18-5/8&quot;)</td>
-            <td>2 Front corner legs + 3 Rear legs (Left, Center at X=40&quot;, Right). Top notched 1.50&quot;×3.50&quot;.</td>
-          </tr>
-          <tr>
-            <td><strong>Unobstructed Front Basket Bay</strong></td>
-            <td class="mono">Z = 0.000&quot; to 15.500&quot;</td>
-            <td class="mono">71.50&quot; W × 15.50&quot; H</td>
-            <td>Clear span from X=4.25&quot; to 75.75&quot; with zero front-center leg; 15.50&quot; clear to 2x4 frame (15.25&quot; to 1x6 trim bottom).</td>
-          </tr>
-          <tr>
-            <td><strong>Coplanar 2x4 Structural Frame</strong></td>
-            <td class="mono">Z = 15.500&quot; to 19.000&quot;</td>
-            <td class="mono">3.50&quot; Tall (Zero Ripping)</td>
-            <td>Dual laminated front beam, main back rail, 5 interior joists, side rails &amp; 5 pocket spacers all flush at Z=19.00&quot;.</td>
-          </tr>
-          <tr>
-            <td><strong>3/4&quot; Birch Plywood Seat Deck</strong></td>
-            <td class="mono">Z = 19.000&quot; to 19.750&quot;</td>
-            <td class="mono">78.50&quot; L × 23.75&quot; D × 0.75&quot;</td>
-            <td>Glued &amp; screwed directly atop the 2x4 ladder frame to form a true stressed-skin torsion box.</td>
-          </tr>
-          <tr>
-            <td><strong>1x6 Stain-Grade Outer Apron Trim</strong></td>
-            <td class="mono">Z = 15.250&quot; to 20.750&quot;</td>
-            <td class="mono">0.75&quot; Thick × 5.50&quot; Tall</td>
-            <td>Hides bottom of 2x4 frame by 0.25&quot; and projects <strong>+1.00&quot; above plywood deck (Z=19.75&quot;..20.75&quot;)</strong> as cushion tray.</td>
-          </tr>
-          <tr>
-            <td><strong>Seat Cushion &amp; Modular Backrests</strong></td>
-            <td class="mono">Z = 19.750&quot; to 38.710&quot;</td>
-            <td class="mono">23.75&quot; Seat | 38.71&quot; Back</td>
-            <td>4&quot; foam seat cushion sits 1&quot; recessed (top at Z=23.75&quot;); 10° slanted backrests reach Z=38.71&quot;.</td>
-          </tr>
-        </tbody>
-      </table>
-      </div>
-
-      <!-- EMBEDDED INTERACTIVE 3D THREE.JS CAD EXPLORER -->
-      <div class="cad-wrapper">
-        <div class="cad-toolbar">
-          <div class="cad-btn-group">
-            <button id="btn-edition-cad" class="cad-btn render-toggle" onclick="setDesignEdition(currentEdition === 'v2' ? 'v1' : 'v2')" style="background:#1c2e36; border-color:#a7f3d0; color:#a7f3d0;">
-              ⇄ Showing: V2 Simplified (Click for V1)
-            </button>
-            <button id="btn-render-style" class="cad-btn render-toggle" onclick="toggleRenderStyle()">
-              ✨ Switch to: Finished Wood &amp; Fabric Render
-            </button>
-            <button id="btn-mode" class="cad-btn active-mode" onclick="toggleCouchMode()">
-              🛋️ Mode: Couch Mode (Backrests In)
-            </button>
-            <button id="btn-cushion" class="cad-btn" onclick="toggleCushions()">
-              🟦 Cushions: Visible
-            </button>
-            <button id="btn-baskets" class="cad-btn secondary" onclick="toggleBaskets()">
-              🧺 Baskets: Visible
-            </button>
-          </div>
-          <div class="slider-wrap">
-            <label for="explode-slider">💥 Exploded View:</label>
-            <input type="range" id="explode-slider" min="0" max="100" value="0" oninput="updateExplode(this.value)" />
-            <span id="explode-val" class="mono">0%</span>
-          </div>
-          <div class="cad-btn-group">
-            <button class="cad-btn secondary" onclick="setCameraView('iso')">Isometric</button>
-            <button class="cad-btn secondary" onclick="setCameraView('front')">Front</button>
-            <button class="cad-btn secondary" onclick="setCameraView('side')">Right Side</button>
-            <button class="cad-btn secondary" onclick="setCameraView('top')">Top Plan</button>
-            <button class="cad-btn secondary" onclick="setCameraView('rear')">Rear Slots</button>
-          </div>
-        </div>
-        <!-- INTERACTIVE 3D PHASE-BY-PHASE STEPPER BAR -->
-        <div class="cad-toolbar" style="border-top:1px solid #1e293b; background:#090d16; padding:0.55rem 1rem;">
-          <span style="color:#93c5fd; font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; margin-right:0.35rem;">
-            🎬 3D Build Stepper:
-          </span>
-          <div class="cad-btn-group" id="phase-stepper-btns">
-            <button class="cad-btn active-mode" data-phase="0" onclick="setBuildPhase(0)">All Phases</button>
-            <button class="cad-btn secondary" data-phase="1" onclick="setBuildPhase(1)">P1: 4×4 Legs</button>
-            <button class="cad-btn secondary" data-phase="2" onclick="setBuildPhase(2)">P2: Front Beam</button>
-            <button class="cad-btn secondary" data-phase="3" onclick="setBuildPhase(3)">P3: Joist Grid</button>
-            <button class="cad-btn secondary" data-phase="4" onclick="setBuildPhase(4)">P4: Birch Deck</button>
-            <button class="cad-btn secondary" data-phase="5" onclick="setBuildPhase(5)">P5: 1×6 Trim</button>
-            <button class="cad-btn secondary" data-phase="6" onclick="setBuildPhase(6)">P6: Backrests</button>
-            <button class="cad-btn secondary" data-phase="7" onclick="setBuildPhase(7)">P7: Cushions</button>
-          </div>
-          <button id="btn-autoplay-phases" class="cad-btn render-toggle" style="margin-left:auto;" onclick="toggleAutoPlayPhases()">
-            ▶ Auto-Step 3D Build (Phases 1–7)
+          <button type="button" id="btn-autoplay-phases" class="cad-btn render-toggle" onclick="toggleAutoPlayPhases()">
+            ▶ Auto
           </button>
         </div>
         <div id="cad-canvas-container">
           <div id="cad-tooltip"></div>
-          <div id="cad-phase-hud" style="display:none; position:absolute; bottom:14px; left:14px; right:14px; background:rgba(15,23,42,0.92); border:1px solid #3b82f6; border-left:5px solid #f59e0b; border-radius:10px; padding:10px 16px; color:#f8fafc; pointer-events:none; z-index:20;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-              <div>
-                <div id="hud-phase-title" style="font-weight:800; font-size:0.95rem; color:#fde68a;">Phase 1: Prepping the Five Notched 4×4 Legs</div>
-                <div id="hud-phase-desc" style="font-size:0.82rem; color:#cbd5e1; margin-top:2px;">Cut five 4×4s to 18-5/8&quot;, bore 3/8&quot;-reveal rear roller mortises, and cut 1.5&quot;×3.5&quot; top half-lap notches.</div>
+          <div id="cad-phase-hud" style="display:none; position:absolute; bottom:10px; left:10px; right:10px; background:rgba(15,23,42,0.94); border:1px solid #3b82f6; border-left:5px solid #f59e0b; border-radius:6px; padding:9px 12px; color:#f8fafc; pointer-events:none; z-index:20;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="flex:1 1 220px; min-width:0;">
+                <div id="hud-phase-title" style="font-weight:800; font-size:0.86rem; color:#fde68a;">Phase 1</div>
+                <div id="hud-phase-desc" style="font-size:0.75rem; color:#cbd5e1; margin-top:2px;"></div>
               </div>
-              <div id="hud-phase-fasteners" class="mono" style="font-size:0.76rem; background:rgba(59,130,246,0.18); border:1px solid rgba(96,165,250,0.4); color:#93c5fd; padding:5px 10px; border-radius:6px;">
-                🔩 3× Rollers + 2× Rubber Pads
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <div id="hud-phase-fasteners" class="mono" style="font-size:0.7rem; background:rgba(59,130,246,0.18); border:1px solid rgba(96,165,250,0.4); color:#93c5fd; padding:4px 8px; border-radius:4px;"></div>
+                <div style="display:inline-flex; gap:4px; pointer-events:auto;">
+                  <button type="button" class="cad-btn secondary" style="padding:0.35rem 0.6rem; min-block-size:36px;" onclick="stepBuildPhase(-1)" aria-label="Previous 3D phase">◀ Prev</button>
+                  <button type="button" class="cad-btn" style="padding:0.35rem 0.6rem; min-block-size:36px;" onclick="stepBuildPhase(1)" aria-label="Next 3D phase">Next ▶</button>
+                </div>
               </div>
             </div>
           </div>
         </div>
+        <!-- PRIMARY MOBILE THUMB CONTROLS -->
+        <div class="cad-toolbar">
+          <div class="cad-btn-group" style="width:100%;">
+            <button type="button" id="btn-edition-cad" class="cad-btn render-toggle" onclick="setDesignEdition(currentEdition === 'v2' ? 'v1' : 'v2')" style="background:#1c2e36; border-color:#a7f3d0; color:#a7f3d0;">
+              ⇄ Showing: V2 Simplified (Click for V1)
+            </button>
+            <button type="button" id="btn-mode" class="cad-btn active-mode" onclick="toggleCouchMode()">
+              🛋️ Mode: Couch Mode (Backrests In)
+            </button>
+            <button type="button" id="btn-render-style" class="cad-btn render-toggle" onclick="toggleRenderStyle()">
+              ✨ Switch to: Finished Wood &amp; Fabric Render
+            </button>
+          </div>
+          <div class="slider-wrap">
+            <label for="explode-slider">💥 Explode:</label>
+            <input type="range" id="explode-slider" min="0" max="100" value="0" oninput="updateExplode(this.value)" />
+            <span id="explode-val" class="mono">0%</span>
+          </div>
+        </div>
+        <!-- COLLAPSIBLE CAMERA & LAYER DRAWER (Open on desktop, collapsed on mobile) -->
+        <details class="cad-more-details" data-desktop-open>
+          <summary>Camera Angles &amp; Layer Toggles (Iso / Front / Side / Top / Cushions / Baskets)</summary>
+          <div class="cad-more-body" style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:space-between;">
+            <div class="cad-btn-group">
+              <button type="button" id="btn-cushion" class="cad-btn" onclick="toggleCushions()">🟦 Cushions: Visible</button>
+              <button type="button" id="btn-baskets" class="cad-btn secondary" onclick="toggleBaskets()">🧺 Baskets: Visible</button>
+            </div>
+            <div class="cad-btn-group">
+              <button type="button" class="cad-btn secondary" onclick="setCameraView('iso')">Isometric</button>
+              <button type="button" class="cad-btn secondary" onclick="setCameraView('front')">Front</button>
+              <button type="button" class="cad-btn secondary" onclick="setCameraView('side')">Right Side</button>
+              <button type="button" class="cad-btn secondary" onclick="setCameraView('top')">Top Plan</button>
+              <button type="button" class="cad-btn secondary" onclick="setCameraView('rear')">Rear Slots</button>
+            </div>
+          </div>
+        </details>
         <div class="cad-legend" id="cad-legend-bar">
-          <span><i class="legend-dot" style="background:#60a5fa;"></i>4x4 Notched Legs (5×) &amp; 3/8&quot; Feet</span>
-          <span><i class="legend-dot" style="background:#fbbf24;"></i>Coplanar 2x4 Frame &amp; Laminated Beam</span>
-          <span><i class="legend-dot" style="background:#f97316;"></i>3/4&quot; Birch Plywood Torsion Deck</span>
-          <span><i class="legend-dot" style="background:#a78bfa;"></i>1x6 Stain-Grade Apron (+1&quot; Lip)</span>
-          <span><i class="legend-dot" style="background:#fb923c;"></i>Drop-In 10° Backrests (2× 40&quot;)</span>
-          <span><i class="legend-dot" style="background:#38bdf8;"></i>4&quot; Foam Cushion &amp; Pillows</span>
-          <span style="margin-left:auto;color:#fde68a;">🔍 Hover any 3D part to inspect its ID &amp; dimensions!</span>
+          <span><i class="legend-dot" style="background:#60a5fa;"></i>2-Ply 2×4 Legs (5×) &amp; Bolt-On Rollers</span>
+          <span><i class="legend-dot" style="background:#fbbf24;"></i>2×4 Frame (4 Joists) &amp; Raised Slots</span>
+          <span><i class="legend-dot" style="background:#f97316;"></i>3/4&quot; Birch Deck (24.5&quot;)</span>
+          <span><i class="legend-dot" style="background:#a78bfa;"></i>Un-Ripped 1×6 Aprons (90° Ends)</span>
+          <span><i class="legend-dot" style="background:#fb923c;"></i>Single-2×4 Backrests (10°)</span>
+          <span><i class="legend-dot" style="background:#22c55e;"></i>Table-Mode Plugs [N]</span>
+          <span style="margin-left:auto;color:#fde68a;">🔍 Tap any 3D part to inspect!</span>
         </div>
       </div>
+
+      <details class="gs-disclosure" data-desktop-open>
+        <summary>Before vs. After Simplification Scorecard (V1 vs. V2)</summary>
+        <div class="gs-disclosure-body">
+          {get_v2_comparison_card_html()}
+        </div>
+      </details>
+
+      <details class="gs-disclosure" data-desktop-open>
+        <summary>Canonical Z-Stack &amp; Elevation Specification Table</summary>
+        <div class="gs-disclosure-body">
+          <div class="edition-v2">
+          {get_v2_spec_table_html()}
+          </div>
+
+          <div class="edition-v1">
+          <h3>V1 Original Z-Stack &amp; Specification Summary (4×4 &amp; Doubled 2×6)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Parameter / Elevation Layer</th>
+                <th scope="col">Z-Elevation Range</th>
+                <th scope="col">Exact Dimension</th>
+                <th scope="col">Engineering &amp; Functional Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Overall Base Footprint</strong></td>
+                <td class="mono">X: 0..80&quot; | Y: 0..29&quot;</td>
+                <td class="mono">80.00&quot; L × 29.00&quot; D</td>
+                <td>Fits standard 78&quot;×23.5&quot; bench/crib-depth cushion inside mitered 1x6 apron; 32.13&quot; total depth at top of 10° backrest.</td>
+              </tr>
+              <tr>
+                <td><strong>Feet: Pads (Front) &amp; Rollers (Rear)</strong></td>
+                <td class="mono">Z = 0.000&quot; to 0.375&quot;</td>
+                <td class="mono">0.375&quot; (3/8&quot;)</td>
+                <td>2× Front 3.5&quot;×3.5&quot;×3/8&quot; rubber grip pads + 3× Rear mortised rollers with 3/8&quot; wheel reveal.</td>
+              </tr>
+              <tr>
+                <td><strong>Five 4x4 Notched Post Legs</strong></td>
+                <td class="mono">Z = 0.375&quot; to 19.000&quot;</td>
+                <td class="mono">18.625&quot; (18-5/8&quot;)</td>
+                <td>2 Front corner legs + 3 Rear legs (Left, Center at X=40&quot;, Right). Top notched 1.50&quot;×3.50&quot;.</td>
+              </tr>
+              <tr>
+                <td><strong>Unobstructed Front Basket Bay</strong></td>
+                <td class="mono">Z = 0.000&quot; to 15.500&quot;</td>
+                <td class="mono">71.50&quot; W × 15.50&quot; H</td>
+                <td>Clear span from X=4.25&quot; to 75.75&quot; with zero front-center leg; 15.50&quot; clear to 2x4 frame (15.25&quot; to 1x6 trim bottom).</td>
+              </tr>
+              <tr>
+                <td><strong>Coplanar 2x4 Structural Frame</strong></td>
+                <td class="mono">Z = 15.500&quot; to 19.000&quot;</td>
+                <td class="mono">3.50&quot; Tall (Zero Ripping)</td>
+                <td>Dual laminated front beam, main back rail, 5 interior joists, side rails &amp; 5 pocket spacers all flush at Z=19.00&quot;.</td>
+              </tr>
+              <tr>
+                <td><strong>3/4&quot; Birch Plywood Seat Deck</strong></td>
+                <td class="mono">Z = 19.000&quot; to 19.750&quot;</td>
+                <td class="mono">78.50&quot; L × 23.75&quot; D × 0.75&quot;</td>
+                <td>Glued &amp; screwed directly atop the 2x4 ladder frame to form a true stressed-skin torsion box.</td>
+              </tr>
+              <tr>
+                <td><strong>1x6 Stain-Grade Outer Apron Trim</strong></td>
+                <td class="mono">Z = 15.250&quot; to 20.750&quot;</td>
+                <td class="mono">0.75&quot; Thick × 5.50&quot; Tall</td>
+                <td>Hides bottom of 2x4 frame by 0.25&quot; and projects <strong>+1.00&quot; above plywood deck (Z=19.75&quot;..20.75&quot;)</strong> as cushion tray.</td>
+              </tr>
+              <tr>
+                <td><strong>Seat Cushion &amp; Modular Backrests</strong></td>
+                <td class="mono">Z = 19.750&quot; to 38.710&quot;</td>
+                <td class="mono">23.75&quot; Seat | 38.71&quot; Back</td>
+                <td>4&quot; foam seat cushion sits 1&quot; recessed (top at Z=23.75&quot;); 10° slanted backrests reach Z=38.71&quot;.</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="gs-disclosure" data-desktop-open>
+        <summary>Project Architecture Overview (3 Signature Features)</summary>
+        <div class="gs-disclosure-body">
+          <p>
+            An overbuilt, multi-functional <strong>80.00&quot; Long × 29.00&quot; Deep</strong> basement rec-room and playroom platform that converts in 10 seconds between a <strong>deep lounging sofa</strong>, a <strong>1,000+ lb capacity jump-proof bench</strong>, and a <strong>flat play/coffee table</strong>—while storing up to four large soft baskets underneath with zero center front post in the way.
+          </p>
+          <div class="grid-3">
+            <div class="feature-box">
+              <div class="feature-icon-box"><span class="material-symbols-outlined">layers</span></div>
+              <span class="feature-step-tag">Architecture // 01</span>
+              <h4>Sunken 1.00&quot; Cushion Tray</h4>
+              <p>A <code>3/4&quot;</code> Birch Plywood deck sits directly atop the coplanar <code>2x4</code> torsion frame, while an un-ripped <code>1x6</code> outer apron rises <code>+1.00&quot;</code> above it to hold the 4&quot; foam seat cushion in place without Velcro.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-icon-box"><span class="material-symbols-outlined">motion_photos_on</span></div>
+              <span class="feature-step-tag">Architecture // 02</span>
+              <h4>&ldquo;Wheelbarrow&rdquo; Hidden Mobility</h4>
+              <p>The <strong>2 front legs</strong> sit on high-friction <code>3/8&quot;</code> solid rubber grip pads. The <strong>3 rear legs</strong> house fixed-axle rollers protruding exactly <code>3/8&quot;</code> (plus a 20° clearance bevel in V2). Lift the front apron to roll across the room.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-icon-box"><span class="material-symbols-outlined">view_week</span></div>
+              <span class="feature-step-tag">Architecture // 03</span>
+              <h4>Drop-In 10° Slanted Backrests</h4>
+              <p>Two independent <code>40&quot;</code>-wide backrest modules drop vertically into four rear mortise slots and lift out cleanly for flat table mode (V2 includes 4 flush scrap <code>2×4</code> slot plugs).</p>
+            </div>
+          </div>
+        </div>
+      </details>
 
       <!-- EMBEDDED 1080p NARRATED INSTRUCTIONAL VIDEO WALKTHROUGH -->
       <div id="video-walkthrough" class="cad-wrapper no-print" style="margin-top:1.5rem; background:#090d16; border:2px solid #1e293b;">
@@ -3525,6 +4108,46 @@ def build_html_part2() -> str:
     </div>
   </footer>
 
+  <!-- MOBILE BOTTOM THUMB NAVIGATION BAR (< 960px) -->
+  <nav class="gs-bottom-nav no-print" aria-label="Mobile Shop Navigation">
+    <button type="button" class="gs-bnav-btn active" data-bnav="studio" onclick="switchSitePage('studio')">
+      <span class="material-symbols-outlined" style="font-size:21px;">view_in_ar</span>
+      <span>Studio</span>
+    </button>
+    <button type="button" class="gs-bnav-btn" data-bnav="materials" onclick="switchSitePage('materials')">
+      <span class="material-symbols-outlined" style="font-size:21px;">carpenter</span>
+      <span>Cuts</span>
+      <span class="nav-badge" id="badge-cuts"></span>
+    </button>
+    <button type="button" class="gs-bnav-btn" data-bnav="roadmap" onclick="switchSitePage('roadmap')">
+      <span class="material-symbols-outlined" style="font-size:21px;">checklist</span>
+      <span>Steps</span>
+      <span class="nav-badge" id="badge-steps"></span>
+    </button>
+    <button type="button" class="gs-bnav-btn" data-bnav="blueprints" onclick="switchSitePage('blueprints')">
+      <span class="material-symbols-outlined" style="font-size:21px;">architecture</span>
+      <span>Plans</span>
+    </button>
+    <button type="button" class="gs-bnav-btn" data-bnav="all" onclick="switchSitePage('all')">
+      <span class="material-symbols-outlined" style="font-size:21px;">menu_book</span>
+      <span>Manual</span>
+    </button>
+  </nav>
+
+  <!-- NATIVE FULL-SCREEN SVG BLUEPRINT & CUT-MAP ZOOM DIALOG -->
+  <dialog id="svg-zoom-dialog" aria-label="Zoomed Blueprint Viewer">
+    <div class="svg-dialog-bar">
+      <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+        <button type="button" data-zoom="100" class="active" onclick="setSvgZoom(100)">100%</button>
+        <button type="button" data-zoom="175" onclick="setSvgZoom(175)">175%</button>
+        <button type="button" data-zoom="250" onclick="setSvgZoom(250)">250%</button>
+      </div>
+      <span class="mono" style="font-size:0.7rem; color:#cbd5e1;">Pinch or scroll to pan</span>
+      <button type="button" onclick="closeSvgZoom()" style="background:#991b1b; border-color:#fca5a5;">✕ Close</button>
+    </div>
+    <div class="svg-dialog-viewport" id="svg-dialog-viewport"></div>
+  </dialog>
+
   <!-- ==================================================================== -->
   <!-- JAVASCRIPT: WEBSITE ROUTER, THEME TOGGLE, CHECKLISTS & THREE.JS CAD  -->
   <!-- ==================================================================== -->
@@ -3549,6 +4172,10 @@ def build_html_part2() -> str:
       document.querySelectorAll('.gs-tab-btn[data-tab]').forEach(el => {{
         el.classList.toggle('active', el.getAttribute('data-tab') === target);
       }});
+      document.querySelectorAll('.gs-bnav-btn[data-bnav]').forEach(el => {{
+        el.classList.toggle('active', el.getAttribute('data-bnav') === target);
+      }});
+      if (typeof updateCADRenderLoop === 'function') updateCADRenderLoop();
       const lbl = document.getElementById('active-view-label');
       if (lbl && GS_VIEW_TITLES[target]) lbl.textContent = GS_VIEW_TITLES[target];
 
@@ -3609,7 +4236,9 @@ def build_html_part2() -> str:
     function syncThemeIcon() {{
       const isDark = document.documentElement.classList.contains('dark');
       const icon = document.getElementById('gs-theme-icon');
+      const iconMob = document.getElementById('gs-theme-icon-mob');
       if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      if (iconMob) iconMob.textContent = isDark ? 'light_mode' : 'dark_mode';
     }}
 
     function toggleGsTheme() {{
@@ -3699,12 +4328,306 @@ def build_html_part2() -> str:
         if (activeBuildPhase > 0) {{
           setBuildPhase(activeBuildPhase, true);
         }}
+        if (renderer && camera) renderer.render(scene, camera);
+      }}
+      if (typeof updateShopProgress === 'function') updateShopProgress();
+    }}
+
+    // --- Mobile-First Shop Companion Helpers ---
+    let wakeLockSentinel = null;
+    let isWakeLockWanted = false;
+    let activeShopPhase = 1;
+    let isFocusMode = false;
+    let isCADInView = true;
+    let cadRafId = null;
+
+    async function toggleShopWakeLock() {{
+      const btn = document.getElementById('btn-wake-lock');
+      const lbl = document.getElementById('wake-lock-label');
+      if (!('wakeLock' in navigator)) return;
+      if (isWakeLockWanted) {{
+        isWakeLockWanted = false;
+        if (wakeLockSentinel) {{
+          try {{ await wakeLockSentinel.release(); }} catch (e) {{}}
+          wakeLockSentinel = null;
+        }}
+        if (btn) btn.setAttribute('aria-pressed', 'false');
+        if (lbl) lbl.textContent = 'Awake';
+      }} else {{
+        try {{
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          isWakeLockWanted = true;
+          if (btn) btn.setAttribute('aria-pressed', 'true');
+          if (lbl) lbl.textContent = 'On';
+          wakeLockSentinel.addEventListener('release', () => {{
+            if (!isWakeLockWanted && btn) btn.setAttribute('aria-pressed', 'false');
+          }});
+        }} catch (e) {{
+          isWakeLockWanted = false;
+          if (btn) btn.setAttribute('aria-pressed', 'false');
+        }}
+      }}
+    }}
+
+    function initWakeLock() {{
+      const btn = document.getElementById('btn-wake-lock');
+      if (!('wakeLock' in navigator)) {{
+        if (btn) btn.classList.add('unsupported');
+        return;
+      }}
+      document.addEventListener('visibilitychange', async () => {{
+        if (document.visibilityState === 'visible' && isWakeLockWanted && !wakeLockSentinel) {{
+          try {{ wakeLockSentinel = await navigator.wakeLock.request('screen'); }} catch (e) {{}}
+        }}
+        updateCADRenderLoop();
+      }});
+    }}
+
+    function initDesktopDisclosures() {{
+      const isDesktop = window.innerWidth >= 960;
+      document.querySelectorAll('details[data-desktop-open]').forEach(d => {{
+        d.open = isDesktop;
+      }});
+    }}
+
+    function initResponsiveTables() {{
+      document.querySelectorAll('table').forEach((tbl, tIdx) => {{
+        if (tbl.closest('.table-wrapper')) return;
+        const headers = Array.from(tbl.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        tbl.querySelectorAll('tbody tr').forEach(tr => {{
+          const cells = tr.querySelectorAll('td');
+          cells.forEach((td, i) => {{
+            if (headers[i]) td.setAttribute('data-label', headers[i]);
+          }});
+          const cb = tr.querySelector('input[type="checkbox"][data-store]');
+          if (cb) {{
+            tr.classList.add('has-row-check');
+            tr.addEventListener('click', (ev) => {{
+              if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'A' || ev.target.tagName === 'BUTTON' || ev.target.closest('label')) return;
+              cb.checked = !cb.checked;
+              cb.dispatchEvent(new Event('change', {{ bubbles: true }}));
+            }});
+          }}
+        }});
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrapper';
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('aria-label', headers[0] ? `${{headers[0]}} table` : `Data table ${{tIdx + 1}}`);
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      }});
+    }}
+
+    function initSVGZoom() {{
+      document.querySelectorAll('svg.blueprint-svg, svg.phase-svg').forEach(svg => {{
+        if (svg.closest('.svg-zoom-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'svg-zoom-wrap';
+        wrap.setAttribute('role', 'button');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('aria-label', (svg.getAttribute('aria-label') || 'Blueprint diagram') + ' — tap to zoom');
+        svg.parentNode.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        const hint = document.createElement('div');
+        hint.className = 'svg-zoom-hint no-print';
+        hint.textContent = '🔍 Tap diagram to zoom & pan';
+        wrap.appendChild(hint);
+        const open = () => openSvgZoom(svg);
+        wrap.addEventListener('click', open);
+        wrap.addEventListener('keydown', (ev) => {{
+          if (ev.key === 'Enter') open();
+          if (ev.key === ' ') ev.preventDefault();
+        }});
+        wrap.addEventListener('keyup', (ev) => {{
+          if (ev.key === ' ') open();
+        }});
+      }});
+      const dlg = document.getElementById('svg-zoom-dialog');
+      if (dlg) {{
+        dlg.addEventListener('click', (ev) => {{
+          if (ev.target === dlg) closeSvgZoom();
+        }});
+      }}
+    }}
+
+    function openSvgZoom(svgEl) {{
+      const dlg = document.getElementById('svg-zoom-dialog');
+      const vp = document.getElementById('svg-dialog-viewport');
+      if (!dlg || !vp) return;
+      vp.innerHTML = '';
+      const clone = svgEl.cloneNode(true);
+      clone.style.width = '100%';
+      clone.style.height = 'auto';
+      clone.removeAttribute('class');
+      vp.appendChild(clone);
+      setSvgZoom(175);
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', '');
+    }}
+
+    function setSvgZoom(pct) {{
+      const vp = document.getElementById('svg-dialog-viewport');
+      if (!vp) return;
+      const svg = vp.querySelector('svg');
+      if (svg) svg.style.width = pct + '%';
+      document.querySelectorAll('#svg-zoom-dialog button[data-zoom]').forEach(b => {{
+        b.classList.toggle('active', parseInt(b.getAttribute('data-zoom'), 10) === pct);
+      }});
+    }}
+
+    function closeSvgZoom() {{
+      const dlg = document.getElementById('svg-zoom-dialog');
+      if (!dlg) return;
+      if (typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
+    }}
+
+    function initFocusMode() {{
+      let saved = null;
+      try {{ saved = localStorage.getItem('gs_focus_mode'); }} catch (e) {{}}
+      isFocusMode = saved !== null ? saved === '1' : window.innerWidth < 768;
+      try {{
+        const sp = parseInt(localStorage.getItem('gs_active_shop_phase') || '1', 10);
+        if (sp >= 1 && sp <= 7) activeShopPhase = sp;
+      }} catch (e) {{}}
+      syncFocusUI();
+    }}
+
+    function syncFocusUI() {{
+      document.body.classList.toggle('focus-mode', isFocusMode);
+      const btn = document.getElementById('btn-focus-mode-v2');
+      if (btn) {{
+        btn.setAttribute('aria-pressed', isFocusMode ? 'true' : 'false');
+        btn.textContent = isFocusMode ? '📋 Show All 7 Phases' : '🎯 Focus: 1 Step at a Time';
+      }}
+      document.querySelectorAll('[data-phase-card]').forEach(card => {{
+        const p = parseInt(card.getAttribute('data-phase-card'), 10);
+        card.classList.toggle('is-active-phase', p === activeShopPhase);
+      }});
+      document.querySelectorAll('.shop-pill[data-jp]').forEach(pill => {{
+        const p = parseInt(pill.getAttribute('data-jp'), 10);
+        const doneBox = document.querySelector(`input[data-store="v2-phase-done-${{p}}"]`);
+        const isDone = doneBox && doneBox.checked;
+        pill.classList.toggle('active', p === activeShopPhase);
+        pill.classList.toggle('done', isDone);
+        pill.textContent = isDone ? `✓P${{p}}` : `P${{p}}`;
+      }});
+      for (let i = 1; i <= 7; i++) {{
+        const db = document.querySelector(`input[data-store="v2-phase-done-${{i}}"]`);
+        if (db && db.closest('.phase-done-toggle')) {{
+          db.closest('.phase-done-toggle').classList.toggle('is-done', db.checked);
+        }}
+      }}
+    }}
+
+    function toggleRoadmapFocusMode() {{
+      isFocusMode = !isFocusMode;
+      try {{ localStorage.setItem('gs_focus_mode', isFocusMode ? '1' : '0'); }} catch (e) {{}}
+      syncFocusUI();
+    }}
+
+    function selectShopPhase(p) {{
+      if (p < 1 || p > 7) return;
+      activeShopPhase = p;
+      try {{ localStorage.setItem('gs_active_shop_phase', String(p)); }} catch (e) {{}}
+      syncFocusUI();
+      const card = document.getElementById('v2-phase-card-' + p);
+      if (card) card.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    }}
+
+    function onPhaseDoneToggle(p, checked) {{
+      const doneBox = document.querySelector(`input[data-store="v2-phase-done-${{p}}"]`);
+      if (doneBox && doneBox.checked !== checked) {{
+        doneBox.checked = checked;
+        doneBox.dispatchEvent(new Event('change', {{ bubbles: true }}));
+      }}
+      syncFocusUI();
+      updateShopProgress();
+    }}
+
+    function completeAndAdvancePhase(p) {{
+      const doneBox = document.querySelector(`input[data-store="v2-phase-done-${{p}}"]`);
+      if (doneBox && !doneBox.checked) {{
+        doneBox.checked = true;
+        doneBox.dispatchEvent(new Event('change', {{ bubbles: true }}));
+      }}
+      if (p < 7) selectShopPhase(p + 1);
+      else syncFocusUI();
+      updateShopProgress();
+    }}
+
+    function resumeShopStep() {{
+      switchSitePage('roadmap', true);
+      setTimeout(() => selectShopPhase(activeShopPhase), 50);
+    }}
+
+    function stepBuildPhase(delta) {{
+      let next = (activeBuildPhase || 1) + delta;
+      if (next < 1) next = 7;
+      if (next > 7) next = 1;
+      setBuildPhase(next);
+    }}
+
+    function updateShopProgress() {{
+      const pref = currentEdition === 'v2' ? 'v2-' : '';
+      const buyBoxes = Array.from(document.querySelectorAll(`input[data-store^="${{pref}}buy-"], input[data-store^="${{pref}}hw-"]`))
+        .filter(b => currentEdition === 'v2' || !b.getAttribute('data-store').startsWith('v2-'));
+      const cutBoxes = Array.from(document.querySelectorAll(`input[data-store^="${{pref}}cut-"]`))
+        .filter(b => currentEdition === 'v2' || !b.getAttribute('data-store').startsWith('v2-'));
+      const buyDone = buyBoxes.filter(b => b.checked).length;
+      const cutDone = cutBoxes.filter(b => b.checked).length;
+      let phaseDone = 0;
+      let nextOpen = 1;
+      for (let i = 1; i <= 7; i++) {{
+        const db = document.querySelector(`input[data-store="v2-phase-done-${{i}}"]`);
+        if (db && db.checked) phaseDone++;
+        else if (nextOpen === i) nextOpen = i;
+      }}
+      const pBuy = document.getElementById('prog-buy');
+      const pCut = document.getElementById('prog-cut');
+      const pPh = document.getElementById('prog-phase');
+      const bCut = document.getElementById('badge-cuts');
+      const bStep = document.getElementById('badge-steps');
+      const rBtn = document.getElementById('btn-resume-step');
+      if (pBuy) pBuy.textContent = `🛒 Shop: ${{buyDone}}/${{buyBoxes.length}}`;
+      if (pCut) pCut.textContent = `🪚 Cuts: ${{cutDone}}/${{cutBoxes.length}}`;
+      if (pPh) pPh.textContent = `🔨 Phases: ${{phaseDone}}/7`;
+      if (bCut) bCut.textContent = cutBoxes.length ? `${{cutDone}}/${{cutBoxes.length}}` : '';
+      if (bStep) bStep.textContent = phaseDone === 7 ? '✓' : `P${{activeShopPhase}}`;
+      if (rBtn) rBtn.textContent = phaseDone === 7 ? 'All Done ✓' : `Resume P${{activeShopPhase}} →`;
+    }}
+
+    function updateCADRenderLoop() {{
+      if (typeof renderer === 'undefined' || !renderer || !scene || !camera) return;
+      const pg = document.body.getAttribute('data-page') || 'studio';
+      const shouldRun = (pg === 'studio' || pg === 'all') && isCADInView && document.visibilityState === 'visible';
+      if (shouldRun && !cadRafId) {{
+        const loop = () => {{
+          if (!((document.body.getAttribute('data-page') || 'studio') === 'studio' || (document.body.getAttribute('data-page') || 'studio') === 'all') || !isCADInView || document.visibilityState !== 'visible') {{
+            cadRafId = null;
+            return;
+          }}
+          cadRafId = requestAnimationFrame(loop);
+          controls.update();
+          renderer.render(scene, camera);
+        }};
+        cadRafId = requestAnimationFrame(loop);
+      }} else if (!shouldRun && cadRafId) {{
+        cancelAnimationFrame(cadRafId);
+        cadRafId = null;
       }}
     }}
 
     window.addEventListener('DOMContentLoaded', () => {{
       syncThemeIcon();
       initEditionPreference();
+      initDesktopDisclosures();
+      initResponsiveTables();
+      initSVGZoom();
+      initWakeLock();
+      initFocusMode();
+      updateShopProgress();
       const preset = window.__INITIAL_GS_PAGE;
       const hash = (window.location.hash || '').replace('#', '').toLowerCase();
       if (['studio', 'materials', 'blueprints', 'roadmap', 'all'].includes(hash)) {{
@@ -3722,11 +4645,17 @@ def build_html_part2() -> str:
           box.checked = true;
           const tr = box.closest('tr');
           if (tr) tr.classList.add('checked-row');
+          const st = box.closest('.shop-step-item');
+          if (st) st.classList.add('checked-step');
         }}
         box.addEventListener('change', () => {{
           localStorage.setItem(key, box.checked ? '1' : '0');
           const tr = box.closest('tr');
           if (tr) tr.classList.toggle('checked-row', box.checked);
+          const st = box.closest('.shop-step-item');
+          if (st) st.classList.toggle('checked-step', box.checked);
+          if (typeof syncFocusUI === 'function') syncFocusUI();
+          if (typeof updateShopProgress === 'function') updateShopProgress();
         }});
       }});
     }})();
@@ -4054,11 +4983,16 @@ def build_html_part2() -> str:
         renderer.setSize(nw, nh);
       }});
 
-      (function animate() {{
-        requestAnimationFrame(animate);
-        controls.update();
-        renderer.render(scene, camera);
-      }})();
+      // Pause WebGL rendering when off-screen (saves phone battery!)
+      if ('IntersectionObserver' in window) {{
+        const cadObs = new IntersectionObserver((entries) => {{
+          isCADInView = entries[0].isIntersecting;
+          updateCADRenderLoop();
+        }}, {{ rootMargin: '200px' }});
+        cadObs.observe(container);
+      }}
+      renderer.render(scene, camera);
+      updateCADRenderLoop();
     }}
 
     function syncBackPillows() {{
