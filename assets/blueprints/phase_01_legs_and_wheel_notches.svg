@@ -1,14 +1,17 @@
 <svg role="img" aria-label="V2 Phase 1 diagram: glue two 2x4 plies into L-shaped leg with bolt-on roller and 20 degree bevel" viewBox="0 0 640 205" class="phase-svg" xmlns="http://www.w3.org/2000/svg">
   <rect width="640" height="205" fill="#f8fafc" rx="8" stroke="#cbd5e1"/>
   <text x="18" y="26" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a">V2 PHASE 1: Laminated 2×4 Half-Lap Legs (Zero Chiseling!) &amp; Bolt-On Rollers</text>
+  <rect x="31" y="84" width="9" height="81" fill="#c084fc" stroke="#7e22ce" stroke-width="1.5"/>
   <rect x="40" y="55" width="42" height="110" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
   <rect x="82" y="82" width="42" height="83" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="124" y="84" width="9" height="81" fill="#c084fc" stroke="#7e22ce" stroke-width="1.5"/>
   <text x="61" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A1</text>
   <text x="103" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">A2</text>
   <text x="103" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#15803d">Instant 3.5&quot;×1.5&quot; Ledge!</text>
-  <text x="175" y="78" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">1. Cut five A1 (16-1/8&quot;) + five A2 (12-5/8&quot;) at 90°</text>
-  <text x="175" y="101" font-family="Inter, sans-serif" font-size="11" fill="#334155">2. Glue &amp; screw each pair flush at bottom (#10 × 2-1/2&quot;)</text>
-  <text x="175" y="124" font-family="Inter, sans-serif" font-size="11" fill="#334155">3. Snip a 20° bevel off bottom-back of 3 rear A2 plies</text>
-  <text x="175" y="147" font-family="Inter, sans-serif" font-size="11" fill="#dc2626" font-weight="700">4. Bolt 3 fixed rollers onto inner faces (3/8&quot; reveal)</text>
+  <text x="165" y="70" font-family="Inter, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a">1. Cut five A1 (16-1/8&quot;) + five A2 (12-5/8&quot;) at 90°</text>
+  <text x="165" y="92" font-family="Inter, sans-serif" font-size="10.4" fill="#334155">2. Glue &amp; screw each pair flush at bottom (#10 × 2-1/2&quot;)</text>
+  <text x="165" y="114" font-family="Inter, sans-serif" font-size="10.4" font-weight="700" fill="#7e22ce">3. Wrap all 4 sides w/ 4× 12-3/8&quot; [P] 1/4&quot; sleeves (20 total!)</text>
+  <text x="165" y="136" font-family="Inter, sans-serif" font-size="10.4" fill="#334155">4. Bevel bottom-back 20° on 3 rear legs (A2 + sleeves)</text>
+  <text x="165" y="158" font-family="Inter, sans-serif" font-size="10.4" fill="#dc2626" font-weight="700">5. Attach pads &amp; bolt 3 rollers over inner sleeves (3/8&quot;)</text>
   <text x="320" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">Total Height Every Leg: 16.125&quot; Wood + 0.375&quot; Pad/Roller = 16.500&quot;</text>
 </svg>

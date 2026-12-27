@@ -3103,7 +3103,7 @@ def build_html_part1() -> str:
           <span><i class="legend-dot" style="background:#fbbf24;"></i>2×4 Frame (4 Joists) &amp; Raised Slots</span>
           <span><i class="legend-dot" style="background:#f97316;"></i>3/4&quot; Birch Deck (24.5&quot;)</span>
           <span><i class="legend-dot" style="background:#a78bfa;"></i>Un-Ripped 1×6 Aprons (90° Ends)</span>
-          <span><i class="legend-dot" style="background:#c084fc;"></i>1/4&quot; Leg Sleeves [P]</span>
+          <span><i class="legend-dot" style="background:#c084fc;"></i>4-Sided 1/4&quot; Leg Sleeves [P]</span>
           <span><i class="legend-dot" style="background:#fb923c;"></i>Single-2×4 Backrests (10°)</span>
           <span><i class="legend-dot" style="background:#22c55e;"></i>Table-Mode Plugs [N]</span>
           <span style="margin-left:auto;color:#fde68a;">🔍 Tap any 3D part to inspect!</span>
@@ -4293,7 +4293,7 @@ def build_html_part2() -> str:
             + '<span><i class="legend-dot" style="background:#fbbf24;"></i>2×4 Frame (4 Joists) &amp; Raised Slots</span>'
             + '<span><i class="legend-dot" style="background:#f97316;"></i>3/4&quot; Birch Deck (24.5&quot;)</span>'
             + '<span><i class="legend-dot" style="background:#a78bfa;"></i>Un-Ripped 1×6 Aprons (90° Ends)</span>'
-            + '<span><i class="legend-dot" style="background:#c084fc;"></i>1/4&quot; Leg Sleeves [P]</span>'
+            + '<span><i class="legend-dot" style="background:#c084fc;"></i>4-Sided 1/4&quot; Leg Sleeves [P]</span>'
             + '<span><i class="legend-dot" style="background:#fb923c;"></i>Single-2×4 Backrests (10°)</span>'
             + '<span><i class="legend-dot" style="background:#22c55e;"></i>Table-Mode Plugs [N]</span>'
             + '<span style="margin-left:auto;color:#fde68a;">🔍 Hover any 3D part to inspect!</span>';
@@ -5362,12 +5362,12 @@ def build_html_part2() -> str:
       if (!d || !d.tag) return 1;
       const t = d.tag;
       const n = d.name || '';
-      if (t === 'HARDWARE' || t === 'PART A' || t === 'PART A1' || t === 'PART A2') return 1;
+      if (t === 'HARDWARE' || t === 'PART A' || t === 'PART A1' || t === 'PART A2' || t === 'PART P') return 1;
       if (t === 'PART C') return 2;
       if (t === 'PART B') return n.includes('Backer') ? 3 : 2;
       if (t === 'PART D' || t === 'PART E' || t === 'PART F') return 3;
       if (t === 'PART G' || t === 'PART M' || t === 'PART J') return 4;
-      if (t === 'PART H' || t === 'PART I' || t === 'PART P') return 5;
+      if (t === 'PART H' || t === 'PART I') return 5;
       if (t === 'PART K' || t === 'PART L') return 6;
       return 7;
     }}
