@@ -1,0 +1,121 @@
+<svg role="img" aria-label="4-step visual guide to cutting, gluing, taping, clamping, and beveling the 4-sided quarter-inch leg facade sleeves with zero screws" viewBox="0 0 960 410" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="410" fill="#f8fafc" rx="8"/>
+  <rect x="14" y="12" width="932" height="36" fill="#1c2e36" rx="5"/>
+  <text x="28" y="35" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#f8fafc">
+    4-SIDED 1/4&quot; LEG FACADE [PART P] — NO SCREWS, NO MOLDING, NO RIP CUTS (TOP-DOWN &amp; SIDE VIEWS)
+  </text>
+  <text x="932" y="35" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#a7f3d0">
+    GLUE + TAPE + CLAMPS ONLY
+  </text>
+
+  <!-- PANEL 1: GANG CUT -->
+  <rect x="16" y="62" width="222" height="330" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" rx="6"/>
+  <rect x="16" y="62" width="222" height="28" fill="#ede9fe" rx="6"/>
+  <text x="28" y="81" font-family="Inter, sans-serif" font-size="11.2" font-weight="800" fill="#5b21b6">1. GANG-CUT 20 PIECES</text>
+  <text x="28" y="106" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">Stock: 1/4&quot; × 3.50&quot; × 48&quot;</text>
+  <text x="28" y="120" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#15803d">Do NOT rip width!</text>
+  <!-- Board diagram -->
+  <rect x="28" y="138" width="198" height="44" fill="#f0abfc" stroke="#7e22ce" stroke-width="1.6" rx="2"/>
+  <line x1="80" y1="138" x2="80" y2="182" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="132" y1="138" x2="132" y2="182" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="184" y1="138" x2="184" y2="182" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="184" y="138" width="42" height="44" fill="#e2e8f0" stroke="#7e22ce" stroke-width="1"/>
+  <text x="54" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#4c1d95">12-3/8&quot;</text>
+  <text x="106" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#4c1d95">12-3/8&quot;</text>
+  <text x="158" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#4c1d95">12-3/8&quot;</text>
+  <text x="205" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#64748b">Scrap</text>
+  <!-- Stack tip -->
+  <rect x="34" y="210" width="186" height="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <rect x="34" y="203" width="186" height="7" fill="#e879f9" stroke="#7e22ce" stroke-width="1"/>
+  <rect x="34" y="196" width="186" height="7" fill="#f0abfc" stroke="#7e22ce" stroke-width="1"/>
+  <rect x="106" y="189" width="18" height="39" fill="#0f172a" fill-opacity="0.18" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="127" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">Stack 2–3 boards on scrap 2×4</text>
+  <text x="127" y="261" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" fill="#475569">+ clamp speed square as guide</text>
+  <line x1="28" y1="280" x2="226" y2="280" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="28" y="302" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#0f172a">6 boards × 3 cuts = 18</text>
+  <text x="28" y="319" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#0f172a">1 board  × 2 cuts =  2</text>
+  <text x="28" y="340" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#15803d">Total = 20 pcs (+1 spare!)</text>
+  <text x="28" y="366" font-family="Inter, sans-serif" font-size="9" fill="#64748b">Set blade depth just 1/8&quot; below</text>
+  <text x="28" y="379" font-family="Inter, sans-serif" font-size="9" fill="#64748b">stack for zero tear-out.</text>
+
+  <!-- PANEL 2: STAGE 1 FRONT & BACK FIRST -->
+  <rect x="251" y="62" width="222" height="330" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" rx="6"/>
+  <rect x="251" y="62" width="222" height="28" fill="#dbeafe" rx="6"/>
+  <text x="263" y="81" font-family="Inter, sans-serif" font-size="11.2" font-weight="800" fill="#1e3a8a">2. FRONT &amp; BACK FIRST!</text>
+  <text x="263" y="106" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#475569">TOP-DOWN CROSS-SECTION</text>
+  <!-- 2-ply 2x4 core -->
+  <rect x="307" y="158" width="110" height="44" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="307" y="202" width="110" height="44" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="307" y1="202" x2="417" y2="202" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="362" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#1e3a8a">A2 (1.50&quot;)</text>
+  <text x="362" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#1e3a8a">A1 (1.50&quot;)</text>
+  <!-- Piece 1 Front & Piece 2 Back -->
+  <rect x="307" y="142" width="110" height="16" fill="#c084fc" stroke="#7e22ce" stroke-width="1.8"/>
+  <text x="362" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="800" fill="#ffffff">#1 FRONT (0.25&quot;)</text>
+  <rect x="307" y="246" width="110" height="16" fill="#c084fc" stroke="#7e22ce" stroke-width="1.8"/>
+  <text x="362" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="800" fill="#ffffff">#2 BACK (0.25&quot;)</text>
+  <!-- Width arrows -->
+  <text x="362" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#0f172a">3.50&quot; wide (flush edges)</text>
+  <text x="424" y="206" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#15803d">3.50&quot;</text>
+  <text x="424" y="218" font-family="JetBrains Mono, monospace" font-size="8" fill="#15803d">total!</text>
+  <line x1="263" y1="280" x2="461" y2="280" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="263" y="302" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0f172a">0.25 + 3.00 + 0.25 = 3.50&quot;</text>
+  <text x="263" y="324" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1e3a8a">Align FLUSH w/ leg bottom!</text>
+  <text x="263" y="341" font-family="Inter, sans-serif" font-size="9.2" fill="#475569">Leaves exact 1/4&quot; bare wood</text>
+  <text x="263" y="355" font-family="Inter, sans-serif" font-size="9.2" fill="#475569">gap under the Z=13.00&quot; ledge</text>
+  <text x="263" y="369" font-family="Inter, sans-serif" font-size="9.2" fill="#475569">so 1×6 aprons sit tight @ 12.75&quot;.</text>
+
+  <!-- PANEL 3: STAGE 2 SIDES + TAPE + CLAMP -->
+  <rect x="486" y="62" width="222" height="330" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" rx="6"/>
+  <rect x="486" y="62" width="222" height="28" fill="#f3e8ff" rx="6"/>
+  <text x="498" y="81" font-family="Inter, sans-serif" font-size="11.2" font-weight="800" fill="#6b21a8">3. SIDES + TAPE &amp; CLAMP</text>
+  <text x="498" y="106" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#475569">COVERS SEAM &amp; #1/#2 EDGES</text>
+  <!-- Finished 4x3.5 post -->
+  <rect x="542" y="158" width="110" height="44" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="542" y="202" width="110" height="44" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="542" y="142" width="110" height="16" fill="#c084fc" stroke="#7e22ce" stroke-width="1.6"/>
+  <rect x="542" y="246" width="110" height="16" fill="#c084fc" stroke="#7e22ce" stroke-width="1.6"/>
+  <!-- Piece 3 Left & Piece 4 Right -->
+  <rect x="526" y="142" width="16" height="120" fill="#a855f7" stroke="#581c87" stroke-width="1.8"/>
+  <rect x="652" y="142" width="16" height="120" fill="#a855f7" stroke="#581c87" stroke-width="1.8"/>
+  <text x="534" y="202" text-anchor="middle" transform="rotate(-90 534 202)" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="800" fill="#ffffff">#3 LEFT</text>
+  <text x="660" y="202" text-anchor="middle" transform="rotate(90 660 202)" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="800" fill="#ffffff">#4 RIGHT</text>
+  <!-- Blue painter tape wrap band -->
+  <rect x="522" y="138" width="150" height="5" fill="#0284c7" fill-opacity="0.85"/>
+  <rect x="522" y="261" width="150" height="5" fill="#0284c7" fill-opacity="0.85"/>
+  <!-- Clamp arrows -->
+  <text x="507" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#dc2626">→</text>
+  <text x="687" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#dc2626">←</text>
+  <line x1="498" y1="280" x2="696" y2="280" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="498" y="302" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="800" fill="#6b21a8">Finished: 4.00&quot; × 3.50&quot; post!</text>
+  <text x="498" y="324" font-family="Inter, sans-serif" font-size="9.3" fill="#334155">1. Glue seam faces + #1/#2 edges</text>
+  <text x="498" y="340" font-family="Inter, sans-serif" font-size="9.3" fill="#334155">2. Wrap 3 tight painter&apos;s tape bands</text>
+  <text x="498" y="356" font-family="Inter, sans-serif" font-size="9.3" fill="#334155">3. Clamp 2 L–R + 2 F–B (30–45 min)</text>
+  <text x="498" y="372" font-family="Inter, sans-serif" font-size="9.3" font-weight="700" fill="#15803d">4. Wipe glue squeeze-out damp rag!</text>
+
+  <!-- PANEL 4: BEVEL, PADS & ROLLERS -->
+  <rect x="721" y="62" width="223" height="330" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" rx="6"/>
+  <rect x="721" y="62" width="223" height="28" fill="#dcfce7" rx="6"/>
+  <text x="733" y="81" font-family="Inter, sans-serif" font-size="11.2" font-weight="800" fill="#166534">4. BEVEL, PADS &amp; ROLLERS</text>
+  <text x="733" y="106" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#475569">SIDE VIEW AFTER GLUE DRIES</text>
+  <!-- Front leg mini -->
+  <rect x="738" y="142" width="54" height="106" fill="#c084fc" stroke="#7e22ce" stroke-width="1.6"/>
+  <rect x="742" y="120" width="25" height="22" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4"/>
+  <rect x="742" y="138" width="25" height="4" fill="#1e3a8a" fill-opacity="0.25"/>
+  <rect x="750" y="248" width="30" height="10" fill="#1e293b"/>
+  <text x="765" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.4" fill="#1e3a8a">1/4&quot; gap</text>
+  <text x="765" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#0f172a">FRONT (2&quot; pad)</text>
+  <!-- Rear leg mini w/ bevel + side roller -->
+  <polygon points="842,142 904,142 904,236 882,248 842,248" fill="#c084fc" stroke="#7e22ce" stroke-width="1.6"/>
+  <rect x="846" y="120" width="26" height="22" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4"/>
+  <rect x="832" y="198" width="12" height="42" fill="#475569" stroke="#0f172a" stroke-width="1.1"/>
+  <circle cx="838" cy="242" r="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+  <circle cx="838" cy="242" r="4" fill="#f8fafc"/>
+  <text x="875" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#dc2626">REAR (20° bevel)</text>
+  <line x1="733" y1="286" x2="932" y2="286" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="733" y="307" font-family="Inter, sans-serif" font-size="9.2" fill="#334155">• 3 rear legs: mark 3/4&quot; in × 3/8&quot; up</text>
+  <text x="733" y="322" font-family="Inter, sans-serif" font-size="9.2" fill="#334155">  &amp; cut 20° bevel in ONE pass.</text>
+  <text x="733" y="340" font-family="Inter, sans-serif" font-size="9.2" fill="#334155">• 2 front pads screw to 2×4 core</text>
+  <text x="733" y="355" font-family="Inter, sans-serif" font-size="9.2" fill="#334155">  (sleeves float 5/16&quot; off floor!).</text>
+  <text x="733" y="373" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#dc2626">• Bolt 3 rollers to inner sleeves.</text>
+</svg>

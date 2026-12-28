@@ -1,0 +1,103 @@
+<svg role="img" aria-label="V2 master screw placement map showing exact positions and drive directions for #10 x 2-1/2 structural screws and #8 x 1-3/4 wood screws" viewBox="0 0 960 460" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="460" fill="#f8fafc" rx="8"/>
+  <rect x="14" y="12" width="932" height="36" fill="#1c2e36" rx="5"/>
+  <text x="28" y="35" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#f8fafc">
+    V2 MASTER SCREW-PLACEMENT MAP — EXACT DRIVE DIRECTIONS &amp; COUNTS (#2 ROBERTSON BIT)
+  </text>
+  <text x="932" y="35" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#fde68a">
+    RED: #10×2-1/2&quot; (93/100)  |  GREEN: #8×1-3/4&quot; (92/100)
+  </text>
+
+  <!-- ZONE A: LEGS & INNER FRAME -->
+  <rect x="16" y="62" width="456" height="184" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" rx="6"/>
+  <text x="30" y="84" font-family="Inter, sans-serif" font-size="11.8" font-weight="800" fill="#1e3a8a">ZONE A: 2-PLY LEGS (PH 1) — 20× #10 × 2-1/2&quot;</text>
+  <text x="30" y="100" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#475569">Drive from A1 face into A2 (+ glue) — stops 1/2&quot; short of outer face!</text>
+  <!-- Leg side schematic -->
+  <rect x="44" y="114" width="60" height="114" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="104" y="140" width="52" height="88" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <circle cx="58" cy="158" r="4.5" fill="#dc2626"/>
+  <circle cx="90" cy="158" r="4.5" fill="#dc2626"/>
+  <circle cx="58" cy="208" r="4.5" fill="#dc2626"/>
+  <circle cx="90" cy="208" r="4.5" fill="#dc2626"/>
+  <line x1="58" y1="158" x2="140" y2="158" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="58" y1="208" x2="140" y2="208" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="174" y="138" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">4 screws / leg × 5 legs = 20</text>
+  <text x="174" y="156" font-family="JetBrains Mono, monospace" font-size="9.1" fill="#334155">• 2×2 grid @ Z = 3&quot; &amp; 10&quot;</text>
+  <text x="174" y="172" font-family="JetBrains Mono, monospace" font-size="9.1" fill="#334155">• Stay 3/4&quot; in from edges</text>
+  <text x="174" y="192" font-family="JetBrains Mono, monospace" font-size="9.1" font-weight="700" fill="#dc2626">• Upper tongue A1 → B1/B2:</text>
+  <text x="174" y="207" font-family="JetBrains Mono, monospace" font-size="9.1" fill="#334155">  3× #10 × 2-1/2&quot; / leg = 15</text>
+  <text x="174" y="224" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#15803d">  (Phase 2 — locks frame square!)</text>
+
+  <!-- ZONE B: JOIST LADDER, BEAM & REAR CHANNEL -->
+  <rect x="488" y="62" width="456" height="184" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" rx="6"/>
+  <text x="502" y="84" font-family="Inter, sans-serif" font-size="11.8" font-weight="800" fill="#b45309">ZONE B: FRAME &amp; SLOTS (PH 2–3) — 58× #10 + 8× #8</text>
+  <text x="502" y="100" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#475569">TOP PLAN: Hide all #10 heads inside C → B1 and behind B3!</text>
+  <!-- Top plan frame mini -->
+  <rect x="508" y="114" width="416" height="14" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>
+  <rect x="524" y="128" width="384" height="14" fill="#fcd34d" stroke="#b45309" stroke-width="1.4"/>
+  <rect x="508" y="142" width="14" height="48" fill="#bbf7d0" stroke="#15803d" stroke-width="1.2"/>
+  <rect x="910" y="142" width="14" height="48" fill="#bbf7d0" stroke="#15803d" stroke-width="1.2"/>
+  <rect x="596" y="142" width="12" height="48" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="680" y="142" width="12" height="48" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="764" y="142" width="12" height="48" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="848" y="142" width="12" height="48" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="508" y="190" width="416" height="14" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>
+  <rect x="508" y="204" width="416" height="12" fill="#fca5a5" stroke="#991b1b" stroke-width="1.1"/>
+  <rect x="508" y="216" width="416" height="14" fill="#fde68a" stroke="#15803d" stroke-width="1.4"/>
+  <!-- Red screw dots -->
+  <circle cx="602" cy="135" r="3" fill="#dc2626"/><circle cx="686" cy="135" r="3" fill="#dc2626"/>
+  <circle cx="770" cy="135" r="3" fill="#dc2626"/><circle cx="854" cy="135" r="3" fill="#dc2626"/>
+  <circle cx="556" cy="135" r="2.8" fill="#b91c1c"/><circle cx="644" cy="135" r="2.8" fill="#b91c1c"/>
+  <circle cx="728" cy="135" r="2.8" fill="#b91c1c"/><circle cx="812" cy="135" r="2.8" fill="#b91c1c"/>
+  <circle cx="602" cy="197" r="3" fill="#dc2626"/><circle cx="686" cy="197" r="3" fill="#dc2626"/>
+  <circle cx="770" cy="197" r="3" fill="#dc2626"/><circle cx="854" cy="197" r="3" fill="#dc2626"/>
+  <circle cx="560" cy="223" r="3" fill="#dc2626"/><circle cx="660" cy="223" r="3" fill="#dc2626"/>
+  <circle cx="716" cy="223" r="3" fill="#dc2626"/><circle cx="870" cy="223" r="3" fill="#dc2626"/>
+  <text x="508" y="242" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#dc2626">
+    16× Joists (C→E, B2→E) • 10× W-beam (C→B1) • 8× Toe-screw D • 12× F→B2 • 12× B3→F
+  </text>
+
+  <!-- ZONE C: PLYWOOD DECK & OUTER APRONS -->
+  <rect x="16" y="260" width="456" height="184" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" rx="6"/>
+  <text x="30" y="282" font-family="Inter, sans-serif" font-size="11.8" font-weight="800" fill="#166534">ZONE C: DECK &amp; 1×6 APRONS (PH 4–5) — 72× #8 × 1-3/4&quot;</text>
+  <text x="30" y="298" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#475569">Pre-drill 1/8&quot; pilot + countersink 1/8&quot; on visible 1×6 aprons &amp; fill!</text>
+  <!-- Front apron + deck visual -->
+  <rect x="44" y="316" width="212" height="58" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+  <circle cx="58" cy="326" r="3" fill="#15803d"/><circle cx="104" cy="326" r="3" fill="#15803d"/><circle cx="150" cy="326" r="3" fill="#15803d"/><circle cx="196" cy="326" r="3" fill="#15803d"/><circle cx="242" cy="326" r="3" fill="#15803d"/>
+  <circle cx="58" cy="364" r="3" fill="#15803d"/><circle cx="104" cy="364" r="3" fill="#15803d"/><circle cx="150" cy="364" r="3" fill="#15803d"/><circle cx="196" cy="364" r="3" fill="#15803d"/><circle cx="242" cy="364" r="3" fill="#15803d"/>
+  <circle cx="104" cy="345" r="3" fill="#15803d"/><circle cx="150" cy="345" r="3" fill="#15803d"/><circle cx="196" cy="345" r="3" fill="#15803d"/>
+  <text x="150" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#78350f">DECK G (36× #8)</text>
+  <!-- Apron strip below -->
+  <rect x="44" y="388" width="212" height="36" fill="#c4b5fd" stroke="#4c1d95" stroke-width="1.6"/>
+  <circle cx="56" cy="398" r="3" fill="#15803d"/><circle cx="56" cy="414" r="3" fill="#15803d"/>
+  <circle cx="98" cy="398" r="3" fill="#15803d"/><circle cx="98" cy="414" r="3" fill="#15803d"/>
+  <circle cx="150" cy="398" r="3" fill="#15803d"/><circle cx="150" cy="414" r="3" fill="#15803d"/>
+  <circle cx="202" cy="398" r="3" fill="#15803d"/><circle cx="202" cy="414" r="3" fill="#15803d"/>
+  <circle cx="244" cy="398" r="3" fill="#15803d"/><circle cx="244" cy="414" r="3" fill="#15803d"/>
+  <text x="150" y="409" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#4c1d95">H1 APRON (12× #8)</text>
+  <text x="272" y="328" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#166534">Deck G → Frame: 36 screws</text>
+  <text x="272" y="344" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#334155">9 front, 9 rear, 6 sides, 12 joists</text>
+  <text x="272" y="368" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#4c1d95">1×6 Aprons: 36 screws</text>
+  <text x="272" y="384" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#334155">• Front H1 = 12 (4 leg + 8 B1)</text>
+  <text x="272" y="399" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#334155">• Sides I  = 14 (7 each side)</text>
+  <text x="272" y="414" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#334155">• Rear H2  = 10 (5 pairs → B3)</text>
+
+  <!-- ZONE D: BACKRESTS & TABLE PLUG STOPS -->
+  <rect x="488" y="260" width="456" height="184" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" rx="6"/>
+  <text x="502" y="282" font-family="Inter, sans-serif" font-size="11.8" font-weight="800" fill="#9a3412">ZONE D: BACKRESTS &amp; SLOT STOPS — 20× #8 × 1-3/4&quot;</text>
+  <text x="502" y="298" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#475569">Pre-drill centered on each 1.50&quot; upright edge; fill black screw heads!</text>
+  <!-- Backrest panel L -->
+  <rect x="514" y="316" width="166" height="84" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8"/>
+  <rect x="540" y="316" width="14" height="84" fill="#fdba74" fill-opacity="0.6" stroke="#9a3412" stroke-dasharray="3,2"/>
+  <rect x="640" y="316" width="14" height="84" fill="#fdba74" fill-opacity="0.6" stroke="#9a3412" stroke-dasharray="3,2"/>
+  <circle cx="547" cy="328" r="3.4" fill="#15803d"/><circle cx="547" cy="358" r="3.4" fill="#15803d"/><circle cx="547" cy="388" r="3.4" fill="#15803d"/>
+  <circle cx="647" cy="328" r="3.4" fill="#15803d"/><circle cx="647" cy="358" r="3.4" fill="#15803d"/><circle cx="647" cy="388" r="3.4" fill="#15803d"/>
+  <text x="597" y="418" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#9a3412">6× #8 / panel × 2 = 12</text>
+  <!-- Slot stop screw callout -->
+  <rect x="706" y="316" width="218" height="106" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" rx="5"/>
+  <text x="720" y="338" font-family="Inter, sans-serif" font-size="10.2" font-weight="800" fill="#065f46">TABLE-PLUG STOP SCREWS (8× #8)</text>
+  <text x="720" y="357" font-family="JetBrains Mono, monospace" font-size="9" fill="#047857">• 2 per slot × 4 slots = 8</text>
+  <text x="720" y="373" font-family="JetBrains Mono, monospace" font-size="9" fill="#047857">• Measure 3-5/8&quot; down from top</text>
+  <text x="720" y="389" font-family="JetBrains Mono, monospace" font-size="9" fill="#047857">• Leave 1/4&quot; protruding inside slot!</text>
+  <text x="720" y="408" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#0f172a">Catches 3.50&quot; [N] plugs flush @ 17.25&quot;</text>
+</svg>

@@ -22,12 +22,15 @@ from v2_simplified import (
     generate_svg_v2_blueprint_top_plan,
     generate_svg_v2_blueprint_elevations,
     generate_svg_v2_blueprint_joinery_details,
+    generate_svg_v2_leg_facade_guide,
+    generate_svg_v2_master_screw_map,
     generate_v2_phase_svgs,
     get_v2_comparison_card_html,
     get_v2_spec_table_html,
     get_v2_materials_html,
     get_v2_blueprints_html,
     get_v2_roadmap_html,
+    get_v2_fastening_guide_html,
     get_v2_audit_html,
     get_v2_js_builder_snippet,
 )
@@ -3613,12 +3616,14 @@ def build_html_part2() -> str:
     audit = compute_engineering_audit()
     v2_bp_html = get_v2_blueprints_html()
     v2_rm_html = get_v2_roadmap_html()
+    v2_fastening_html = get_v2_fastening_guide_html()
     v2_au_html = get_v2_audit_html()
     v2_js_snippet = get_v2_js_builder_snippet()
 
     return f'''
     {v2_bp_html}
     {v2_rm_html}
+    {v2_fastening_html}
     {v2_au_html}
 
     <div class="edition-v1">
@@ -5613,6 +5618,8 @@ def main():
         ("phase_05_mitered_1x6_trim_apron.svg", v2_ps[5]),
         ("phase_06_slanted_backrest_modules.svg", v2_ps[6]),
         ("phase_07_finishing_pads_and_rollers.svg", v2_ps[7]),
+        ("fastening_01_leg_sleeve_glueup.svg", generate_svg_v2_leg_facade_guide()),
+        ("fastening_02_master_screw_map.svg", generate_svg_v2_master_screw_map()),
     ]
     for svg_name, svg_wrap in v2_exports:
         s_idx = svg_wrap.find("<svg")

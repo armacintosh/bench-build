@@ -62,6 +62,26 @@
 - `1/4"×4" Craft #1–#3 (96" each, or 7× 48")`: `20× Part P (12.375")` → `7 + 7 + 6` = `87.375"`, `87.375"`, `74.875"` used per `96"` board (`0.125"` kerfs)
 - `3/4" Birch Ply (48"×96")`: `G (78.50"×24.50")` + `2× L (39.25"×15.00")`
 
+### 1.4 V2 Fastening Schedule & 4-Sided Leg-Sleeve Assembly (`#2 Robertson`)
+- **4-Sided `1/4"` Leg Facade (`Part P`, 20 pcs @ `12-3/8"`, zero rips, zero screws):**
+  - Align all 4 sleeves **flush with the bottom** of each `3.50" (X) × 3.00" (Y)` 2-ply leg (leaves a `1/4"` gap below the `Z=13.00"` shoulder ledge so the `1×6` aprons seat at `Z=12.75"`).
+  - **Stage 1 — Front & Back FIRST:** Glue `0.25"` pieces onto the `3.50"` front/back faces (`0.25" + 3.00" + 0.25" = 3.50"` total depth).
+  - **Stage 2 — Left & Right SECOND:** Glue `0.25"` pieces onto the `3.00"` seam faces + Front/Back edges, wrap 3 tight bands of painter's tape, clamp `2` L–R + `2` F–B for `30–45 min`, and wipe squeeze-out immediately.
+  - Once dry, bevel the 3 rear legs `20°` across `A2` + sleeves in one pass; screw `2"` anti-skid pads into the front `2×4` cores (sleeves float `~5/16"` off floor) and bolt vertical side-mount rollers onto inner rear sleeves.
+- **Box 1 — `#10 × 2-1/2"` Flat-Head Wood Screws (`93 / 100` used, `7` spare):**
+  - P1 Legs (`A1 → A2`): `20` (`4`/leg, `2×2` grid @ `Z=3", 10"`).
+  - P2 Joists (`C → E`, `B2 → E`): `16` (`2`/end before `B1` & `F` cover heads).
+  - P2 Front Beam (`C → B1` staggered W-pattern from inside): `10`.
+  - P2 Main Rails to 5 Legs (`A1 → B1/B2`): `15` (`3`/leg).
+  - P3 Side Rails (`D → Legs`, pre-drilled `45°` toe-screws): `8` (`2`/end × `4`).
+  - P3 Raised Spacers (`F → B2`): `12` (`2+3+2+3+2`).
+  - P3 Backer Rail (`B3 → F`): `12` (`2+3+2+3+2`).
+- **Box 2 — `#8 × 1-3/4"` Black Flat-Head Wood Screws (`92 / 100` used, `8` spare):**
+  - P3 Table-Plug Slot Stops (4 slots, `3-5/8"` down, `1/4"` protruding): `8`.
+  - P4 Seat Deck (`G → Frame`): `36` (`9` front, `9` rear, `6` sides, `12` joists).
+  - P5 `1×6` Outer Aprons (pre-drill & countersink `1/8"`, fill heads): `36` (`H2=10, I=14, H1=12`).
+  - P6 Backrest Panels (`L → K`, pre-drill centered on `1.50"` edge, countersink & fill): `12` (`3`/upright × `4`).
+
 ---
 
 ## 2. Legacy V1 Original Differences (Archived in Toggle & `assets/blueprints/v1/`)
