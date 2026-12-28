@@ -4138,7 +4138,7 @@ def build_html_part2() -> str:
       studio: '3D CAD studio, video walkthrough & Z-stack spec',
       materials: 'Tool checklist, shopping list & SVG cut maps',
       blueprints: 'Orthographic architectural blueprints & structural audit',
-      ikea: 'IKEA-style 28-page swipeable cut & assembly tablet booklet',
+      ikea: 'IKEA-style 30-page swipeable cut-as-you-build tablet booklet',
       roadmap: '7-phase step-by-step assembly roadmap',
       all: 'Full manual: all 8 engineering & assembly sections'
     }};

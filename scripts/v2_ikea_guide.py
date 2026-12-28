@@ -958,126 +958,335 @@ def _svg_27_poly_wax_plugs() -> str:
     return _svg("s27", "Mask pegs, apply 3 coats poly, and wax pegs plus 4 table-mode plugs", body)
 
 
+def _svg_cut_p1_legs() -> str:
+    rows = [
+        ("#1", [("A1 · 16-1/8&quot;", 102, "#93c5fd"), ("A1 · 16-1/8&quot;", 102, "#93c5fd"), ("A1 · 16-1/8&quot;", 102, "#93c5fd"), ("A1 · 16-1/8&quot;", 102, "#93c5fd"), ("A2 · 12-5/8&quot;", 82, "#dbeafe"), ("A2 · 12-5/8&quot;", 82, "#dbeafe")]),
+        ("#2", [("A1 · 16-1/8&quot;", 108, "#93c5fd"), ("A2 · 12-5/8&quot;", 88, "#dbeafe"), ("SAVE-A  (67&quot;)", 420, "#dcfce7")]),
+        ("#3", [("A2 · 12-5/8&quot;", 88, "#dbeafe"), ("SAVE-B  (83&quot;)", 528, "#dcfce7")]),
+        ("#4", [("A2 · 12-5/8&quot;", 88, "#dbeafe"), ("SAVE-C  (83&quot;)", 528, "#dcfce7")]),
+    ]
+    parts = [
+        '<text x="380" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#92400e">GRAB 4× 2×4 (8 ft)  •  90° CUTS  •  LABEL GREEN LEFTOVERS!</text>'
+    ]
+    for i, (num, segs) in enumerate(rows):
+        y = 66 + i * 74
+        parts.append(f'<text x="26" y="{y + 32}" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">{num}</text>')
+        parts.append(f'<rect x="74" y="{y}" width="654" height="50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
+        cx = 74
+        for idx, (lbl, w, fill) in enumerate(segs):
+            stroke_c = "#15803d" if fill == "#dcfce7" else "#0f172a"
+            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="50" fill="{fill}" stroke="{stroke_c}" stroke-width="2.4"/>')
+            if idx > 0:
+                parts.append(f'<line x1="{cx}" y1="{y - 8}" x2="{cx}" y2="{y + 58}" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>')
+            fs = 15 if w >= 220 else (10.5 if w >= 85 else 9.5)
+            txt_c = "#14532d" if fill == "#dcfce7" else "#0f172a"
+            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="{txt_c}">{lbl}</text>')
+            cx += w
+    parts.append('<text x="380" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">Write SAVE-A, SAVE-B, SAVE-C on the green leftovers — used in Steps 2 &amp; 3!</text>')
+    return _svg("cp1l", "Cut 4 2x4 boards into 5 A1 and 5 A2 leg plies and label SAVE-A B C leftovers", "".join(parts))
+
+
+def _svg_cut_p1_sleeves() -> str:
+    body = (
+        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#6b21a8">GRAB 7× 1/4&quot;×4&quot;×48&quot; BASSWOOD  •  ZERO RIP CUTS!</text>'
+        '<text x="26" y="106" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#6b21a8">#1–#6</text>'
+        '<text x="26" y="126" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#64748b">(×3 ea)</text>'
+        '<rect x="108" y="76" width="540" height="62" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>'
+        '<rect x="108" y="76" width="146" height="62" fill="#f3e8ff" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="254" y="76" width="146" height="62" fill="#f3e8ff" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="400" y="76" width="146" height="62" fill="#f3e8ff" stroke="#0f172a" stroke-width="2.6"/>'
+        '<line x1="254" y1="66" x2="254" y2="148" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<line x1="400" y1="66" x2="400" y2="148" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<line x1="546" y1="66" x2="546" y2="148" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<text x="181" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#581c87">[P] 12-3/8&quot;</text>'
+        '<text x="327" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#581c87">[P] 12-3/8&quot;</text>'
+        '<text x="473" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#581c87">[P] 12-3/8&quot;</text>'
+        '<text x="598" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#64748b">SCRAP</text>'
+        '<text x="694" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#581c87">= 18</text>'
+
+        '<text x="26" y="204" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#6b21a8">#7</text>'
+        '<text x="26" y="224" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#64748b">(×2)</text>'
+        '<rect x="108" y="174" width="540" height="62" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>'
+        '<rect x="108" y="174" width="146" height="62" fill="#f3e8ff" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="254" y="174" width="146" height="62" fill="#f3e8ff" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="400" y="174" width="146" height="62" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2" stroke-dasharray="5,3"/>'
+        '<line x1="254" y1="164" x2="254" y2="246" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<line x1="400" y1="164" x2="400" y2="246" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<text x="181" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#581c87">[P] 12-3/8&quot;</text>'
+        '<text x="327" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#581c87">[P] 12-3/8&quot;</text>'
+        '<text x="473" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#15803d">SPARE</text>'
+        '<text x="694" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#15803d">= 20</text>'
+
+        '<rect x="92" y="268" width="576" height="94" rx="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="2.4"/>'
+        '<rect x="118" y="316" width="210" height="24" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>'
+        '<rect x="118" y="305" width="210" height="11" fill="#e9d5ff" stroke="#0f172a" stroke-width="1.8"/>'
+        '<rect x="118" y="294" width="210" height="11" fill="#f3e8ff" stroke="#0f172a" stroke-width="1.8"/>'
+        '<text x="492" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#0f172a">Stack 2–3 on scrap 2×4</text>'
+        '<text x="492" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#581c87">Clamp speed square guide • depth 1/8&quot; below stack</text>'
+    )
+    return _svg("cp1p", "Cut 7 Basswood boards into 20 quarter-inch leg sleeves at 12-3/8 inches", body)
+
+
+def _svg_cut_p2_frame() -> str:
+    rows = [
+        ("SAVE-B", 566, [("B2 · 78-1/2&quot;", 520, "#fef08a")]),
+        ("#5", 626, [("B1 · 78-1/2&quot;", 504, "#fef08a"), ("SAVE-D (17&quot;)", 122, "#dcfce7")]),
+        ("#6", 626, [("C · 71-1/2&quot;", 462, "#fed7aa"), ("SAVE-E (24&quot;)", 164, "#dcfce7")]),
+        ("#7", 626, [("E · 20&quot;", 128, "#bbf7d0"), ("E · 20&quot;", 128, "#bbf7d0"), ("E · 20&quot;", 128, "#bbf7d0"), ("E · 20&quot;", 128, "#bbf7d0"), ("SAVE-F (15&quot;)", 114, "#dcfce7")]),
+    ]
+    parts = [
+        '<text x="380" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#92400e">GRAB SAVE-B + 3 NEW 2×4s (#5, #6, #7)  •  90° CUTS</text>'
+    ]
+    for i, (num, bw, segs) in enumerate(rows):
+        y = 66 + i * 74
+        parts.append(f'<text x="18" y="{y + 32}" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">{num}</text>')
+        parts.append(f'<rect x="102" y="{y}" width="{bw}" height="50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
+        cx = 102
+        for idx, (lbl, w, fill) in enumerate(segs):
+            stroke_c = "#15803d" if fill == "#dcfce7" else "#0f172a"
+            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="50" fill="{fill}" stroke="{stroke_c}" stroke-width="2.4"/>')
+            if idx > 0:
+                parts.append(f'<line x1="{cx}" y1="{y - 8}" x2="{cx}" y2="{y + 58}" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>')
+            fs = 14 if w >= 160 else (11.5 if w >= 110 else 10)
+            txt_c = "#14532d" if fill == "#dcfce7" else "#0f172a"
+            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="{txt_c}">{lbl}</text>')
+            cx += w
+    parts.append('<text x="380" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">Write SAVE-D, SAVE-E, SAVE-F on the green leftovers — used next in Section 03!</text>')
+    return _svg("cp2f", "Cut frame rails B1 B2 C and 4 joists E and save offcuts D E F", "".join(parts))
+
+
+def _svg_cut_p3_slots() -> str:
+    rows = [
+        ("SAVE-C", 566, [("B3 · 78-1/2&quot;", 520, "#fef08a")]),
+        ("SAVE-A", 458, [("D · 18-1/2&quot;", 128, "#bbf7d0"), ("F · 22-3/4&quot;", 156, "#fecaca"), ("F · 22-3/4&quot;", 156, "#fecaca")]),
+        ("SAVE-E", 174, [("D · 18-1/2&quot;", 130, "#bbf7d0")]),
+        ("SAVE-F", 128, [("F · 12-1/2&quot;", 94, "#fecaca")]),
+        ("SAVE-D", 142, [("F · 7&quot;", 56, "#fecaca"), ("F · 7&quot;", 56, "#fecaca")]),
+    ]
+    parts = [
+        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#15803d">ZERO NEW BOARDS!  USE SAVED OFFCUTS: A, C, D, E, F</text>'
+    ]
+    for i, (num, bw, segs) in enumerate(rows):
+        y = 60 + i * 64
+        parts.append(f'<text x="18" y="{y + 30}" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#15803d">{num}</text>')
+        parts.append(f'<rect x="102" y="{y}" width="{bw}" height="46" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
+        cx = 102
+        for idx, (lbl, w, fill) in enumerate(segs):
+            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="46" fill="{fill}" stroke="#0f172a" stroke-width="2.4"/>')
+            if idx > 0:
+                parts.append(f'<line x1="{cx}" y1="{y - 7}" x2="{cx}" y2="{y + 53}" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/>')
+            fs = 14 if w >= 160 else (11.5 if w >= 85 else 10.5)
+            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="#0f172a">{lbl}</text>')
+            cx += w
+    parts.append('<text x="380" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Uses up 100% of your 7 framing 2×4s — only #8 remains for the backrest!</text>')
+    return _svg("cp3s", "Cut backer rail B3, side rails D, and 5 spacers F from saved offcuts", "".join(parts))
+
+
+def _svg_cut_p4_deck() -> str:
+    body = (
+        '<text x="380" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#92400e">GRAB 24-1/2&quot; × 96&quot; STORE-RIPPED PLYWOOD STRIP</text>'
+        '<rect x="64" y="106" width="556" height="162" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="64" y="106" width="454" height="162" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>'
+        '<line x1="518" y1="88" x2="518" y2="286" stroke="#b91c1c" stroke-width="3.6" stroke-dasharray="7,4"/>'
+        '<text x="291" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900" fill="#0f172a">[G] SEAT DECK</text>'
+        '<text x="291" y="212" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" fill="#92400e">78-1/2&quot; × 24-1/2&quot;</text>'
+        '<text x="569" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#64748b">SCRAP</text>'
+        + _dim("cp4d", 64, 86, 518, 86, "78-1/2&quot;", 291, 76, "#0f172a", 16)
+        + _dim("cp4d", 42, 106, 42, 268, "24-1/2&quot;", 34, 192, "#0f172a", 13, "end")
+        + '<rect x="636" y="128" width="106" height="118" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/>'
+        + _check_badge(689, 162, True, "")
+        + '<text x="689" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="900" fill="#15803d">BLADE ON</text>'
+        + '<text x="689" y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="900" fill="#15803d">WASTE SIDE</text>'
+        + '<text x="380" y="336" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Just ONE straight 90° crosscut!</text>'
+    )
+    return _svg("cp4d", "Crosscut 24-1/2 inch plywood strip to 78-1/2 inches for seat deck G", body)
+
+
+def _svg_cut_p5_aprons() -> str:
+    body = (
+        '<text x="380" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#5b21b6">GRAB 3× 1×6 (8 ft) BOARDS  •  90° CUTS, ZERO RIPS!</text>'
+        '<text x="26" y="114" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">1×6 #1</text>'
+        '<rect x="112" y="80" width="608" height="54" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="112" y="80" width="506" height="54" fill="#ede9fe" stroke="#0f172a" stroke-width="2.6"/>'
+        '<line x1="618" y1="70" x2="618" y2="144" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<text x="365" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="19" font-weight="900" fill="#4c1d95">H1 · 80&quot;  (FRONT)</text>'
+
+        '<text x="26" y="200" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">1×6 #2</text>'
+        '<rect x="112" y="166" width="608" height="54" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="112" y="166" width="496" height="54" fill="#ede9fe" stroke="#0f172a" stroke-width="2.6"/>'
+        '<line x1="608" y1="156" x2="608" y2="230" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<text x="360" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="19" font-weight="900" fill="#4c1d95">H2 · 78-1/2&quot;  (REAR)</text>'
+
+        '<text x="26" y="286" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">1×6 #3</text>'
+        '<rect x="112" y="252" width="608" height="54" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="112" y="252" width="194" height="54" fill="#ddd6fe" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="306" y="252" width="194" height="54" fill="#ddd6fe" stroke="#0f172a" stroke-width="2.6"/>'
+        '<line x1="306" y1="242" x2="306" y2="316" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<line x1="500" y1="242" x2="500" y2="316" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        '<text x="209" y="285" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#4c1d95">I · 28-1/4&quot;</text>'
+        '<text x="403" y="285" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#4c1d95">I · 28-1/4&quot;</text>'
+
+        '<text x="380" y="358" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">All 4 straight 90° cuts — pick prettiest face outward!</text>'
+    )
+    return _svg("cp5a", "Cut three 1x6 boards into front H1, rear H2, and two side aprons I", body)
+
+
+def _svg_cut_p6_back() -> str:
+    body = (
+        '<text x="380" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#9a3412">GRAB LAST 2×4 (#8)  +  15&quot; × 96&quot; PLYWOOD STRIP</text>'
+        # 2x4 #8 -> 4x K (22") + 4x N (1-9/16")
+        '<text x="22" y="126" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">2×4 #8</text>'
+        '<rect x="104" y="92" width="626" height="58" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="104" y="92" width="138" height="58" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/>'
+        '<rect x="242" y="92" width="138" height="58" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/>'
+        '<rect x="380" y="92" width="138" height="58" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/>'
+        '<rect x="518" y="92" width="138" height="58" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/>'
+        '<rect x="656" y="92" width="64" height="58" fill="#86efac" stroke="#15803d" stroke-width="2.4"/>'
+        '<text x="173" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">K · 22&quot;</text>'
+        '<text x="311" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">K · 22&quot;</text>'
+        '<text x="449" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">K · 22&quot;</text>'
+        '<text x="587" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">K · 22&quot;</text>'
+        '<text x="688" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#14532d">4×[N]</text>'
+        '<text x="688" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" fill="#15803d">1-9/16&quot; ea</text>'
+
+        # 15" plywood strip -> 2x L (39-1/4")
+        '<text x="22" y="256" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">15&quot; PLY</text>'
+        '<rect x="104" y="206" width="626" height="90" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="104" y="206" width="256" height="90" fill="#fde68a" stroke="#0f172a" stroke-width="2.8"/>'
+        '<rect x="360" y="206" width="256" height="90" fill="#fde68a" stroke="#0f172a" stroke-width="2.8"/>'
+        '<line x1="360" y1="194" x2="360" y2="308" stroke="#b91c1c" stroke-width="3.2" stroke-dasharray="6,4"/>'
+        '<line x1="616" y1="194" x2="616" y2="308" stroke="#b91c1c" stroke-width="3.2" stroke-dasharray="6,4"/>'
+        '<text x="232" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="900" fill="#0f172a">[L1]</text>'
+        '<text x="232" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#92400e">39-1/4&quot; × 15&quot;</text>'
+        '<text x="488" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="900" fill="#0f172a">[L2]</text>'
+        '<text x="488" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#92400e">39-1/4&quot; × 15&quot;</text>'
+        '<text x="673" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#64748b">SCRAP</text>'
+        '<text x="380" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Next page notches the 4× [K] blanks — keep 4× [N] plugs for Table Mode!</text>'
+    )
+    return _svg("cp6b", "Cut 2x4 board 8 into four 22-inch K blanks and four N plugs, and 15-inch plywood strip into L1 and L2", body)
+
+
 # ==============================================================================
-# SLIDE DEFINITIONS (28 TOTAL: 8 SECTION COVERS + 20 SINGLE-ACTION PAGES)
+# SLIDE DEFINITIONS (30 TOTAL: CUT-AS-YOU-BUILD INSIDE EACH SECTION 01–07)
 # ==============================================================================
 
 _IKEA_CHAPTERS = [
-    ("00 Cuts", 0),
-    ("01 Legs", 5),
-    ("02 Frame", 10),
-    ("03 Slots", 14),
-    ("04 Deck", 17),
+    ("01 Legs", 0),
+    ("02 Frame", 7),
+    ("03 Slots", 12),
+    ("04 Deck", 16),
     ("05 Aprons", 19),
-    ("06 Back", 22),
-    ("07 Finish", 25),
+    ("06 Back", 23),
+    ("07 Finish", 27),
 ]
 
 _IKEA_SLIDES = [
-    # 00 CUT ALL WOOD (Slides 1–5)
-    dict(kind="cover", code="00", sec="Cuts", title="Cut All Wood (90° Only)",
-         svg=_svg_00_cover,
-         parts=["2×4 (8') ×8", "1×6 (8') ×3", "1/4\"×4\" (4') ×7", "3/4\" Ply (4'×8') ×1"],
-         hw=["Label every piece with pencil"],
-         tools=["Circular Saw", "Speed Square", "Tape Measure", "Pencil"]),
-    dict(kind="step", code="0.1", sec="Cuts", title="Cut 2×4 Boards #1–#5",
-         svg=_svg_01_2x4_1_5,
-         line="Straight 90° cuts. Write [B1], [C], [D], [E], [F], [A2] on each piece."),
-    dict(kind="step", code="0.2", sec="Cuts", title="Cut 2×4 Boards #6–#8",
-         svg=_svg_02_2x4_6_8,
-         line="Save the 7.6\" tail of #8 — makes 4× Table-Mode plugs [N] (1-9/16\" each)."),
-    dict(kind="step", code="0.3", sec="Cuts", title="Cut 1×6 Aprons & 1/4\"×4\" Sleeves",
-         svg=_svg_03_1x6_and_p,
-         line="Zero rip cuts! Stack 2–3 Basswood boards flat on a scrap 2×4 to cut 20× [P]."),
-    dict(kind="step", code="0.4", sec="Cuts", title="Crosscut 3/4\" Plywood Strips",
-         svg=_svg_04_plywood,
-         line="Put saw blade on the waste side of your line (accounts for 1/8\" kerf)."),
-
-    # 01 BUILD 5 WRAPPED LEGS (Slides 6–10)
+    # 01 BUILD 5 WRAPPED LEGS (Pages 1–7)
     dict(kind="cover", code="01", sec="Legs", title="Build 5 Wrapped Legs",
          svg=_svg_05_legs_cover,
-         parts=["[A1] 16-1/8\" ×5", "[A2] 12-5/8\" ×5", "[P] 12-3/8\" ×20"],
+         parts=["4× 2×4 (8')", "7× 1/4\"×4\" (4')"],
          hw=["#10×2-1/2\" ×20", "Wood Glue", "2\" Pads ×4", "Side Rollers ×3"],
-         tools=["Drill (#2 Red)", "4 Clamps", "Painter's Tape", "Damp Rag", "Saw"]),
-    dict(kind="step", code="1.1", sec="Legs", title="Glue & Screw A1 + A2 (×5 Legs)",
+         tools=["Circular Saw", "Speed Square", "Drill (#2 Red)", "4 Clamps", "Painter's Tape", "Damp Rag"]),
+    dict(kind="cut", code="1.1", sec="Legs", title="CUT: 5× [A1] + 5× [A2] Leg Plies",
+         svg=_svg_cut_p1_legs,
+         line="Straight 90° cuts. Label green leftovers SAVE-A (67\"), SAVE-B (83\"), SAVE-C (83\")!"),
+    dict(kind="cut", code="1.2", sec="Legs", title="CUT: 20× [P] Leg Sleeves (12-3/8\")",
+         svg=_svg_cut_p1_sleeves,
+         line="Zero rip cuts! Stack 2–3 Basswood boards on scrap 2×4 + speed square guide."),
+    dict(kind="step", code="1.3", sec="Legs", title="Glue & Screw A1 + A2 (×5 Legs)",
          svg=_svg_06_laminate_legs,
          line="Flush at bottom. Drive 4× #10 × 2-1/2\" from A1 → A2 at 3\" & 10\" up."),
-    dict(kind="step", code="1.2", sec="Legs", title="Glue [P] Front & Back FIRST",
+    dict(kind="step", code="1.4", sec="Legs", title="Glue [P] Front & Back FIRST",
          svg=_svg_07_sleeve_stage1,
          line="NO SCREWS! Align bottom-flush (1/4\" gap under ledge) on 3-1/2\" faces."),
-    dict(kind="step", code="1.3", sec="Legs", title="Glue [P] Left & Right Over Seams",
+    dict(kind="step", code="1.5", sec="Legs", title="Glue [P] Left & Right Over Seams",
          svg=_svg_08_sleeve_stage2,
          line="Wrap 3 tape bands, clamp 2 L–R + 2 F–B (30–45 min), wipe wet glue!"),
-    dict(kind="step", code="1.4", sec="Legs", title="20° Bevel, Front Pads & Side Rollers",
+    dict(kind="step", code="1.6", sec="Legs", title="20° Bevel, Front Pads & Side Rollers",
          svg=_svg_09_bevel_pads_rollers,
          line="Front pads screw to 2×4 core. Rear rollers bolt to inner face (5/16\" reveal)."),
 
-    # 02 JOIST LADDER & FRONT BEAM (Slides 11–14)
+    # 02 JOIST LADDER & FRONT BEAM (Pages 8–12)
     dict(kind="cover", code="02", sec="Frame", title="Joist Ladder & Front Beam",
          svg=_svg_10_frame_cover,
-         parts=["[C] 71-1/2\" ×1", "[B2] 78-1/2\" ×1", "[E] 20\" ×4", "[B1] 78-1/2\" ×1", "5 Legs"],
+         parts=["SAVE-B (83\")", "3× 2×4 (#5–#7)", "5 Built Legs"],
          hw=["#10×2-1/2\" ×41", "Wood Glue"],
-         tools=["Drill (#2 Red)", "Tape Measure", "Speed Square", "4 Clamps"]),
-    dict(kind="step", code="2.1", sec="Frame", title="Screw 4 Joists [E] Into [C] & [B2]",
+         tools=["Circular Saw", "Speed Square", "Drill (#2 Red)", "Tape Measure", "4 Clamps"]),
+    dict(kind="cut", code="2.1", sec="Frame", title="CUT: Rails [B1, B2, C] + 4× [E] Joists",
+         svg=_svg_cut_p2_frame,
+         line="Save the green leftovers labeled SAVE-D (17\"), SAVE-E (24\"), SAVE-F (15\")!"),
+    dict(kind="step", code="2.2", sec="Frame", title="Screw 4 Joists [E] Into [C] & [B2]",
          svg=_svg_11_joist_marks,
          line="Mark centers from LEFT end. Drive 2× #10 straight through outer faces."),
-    dict(kind="step", code="2.2", sec="Frame", title="Set on 5 Legs & Laminate [B1]",
+    dict(kind="step", code="2.3", sec="Frame", title="Set on 5 Legs & Laminate [B1]",
          svg=_svg_12_laminate_b1,
          line="Center Leg_BC @ 39-1/4\". Drive 10× #10 from inside C → B1 zig-zag."),
-    dict(kind="step", code="2.3", sec="Frame", title="Lock All 5 Legs to [B1] & [B2]",
+    dict(kind="step", code="2.4", sec="Frame", title="Lock All 5 Legs to [B1] & [B2]",
          svg=_svg_13_lock_legs,
          line="3× #10 × 2-1/2\" through each upper A1 tongue (triangle: 1\" & 2-1/2\" down)."),
 
-    # 03 SIDE RAILS & BACKREST SLOTS (Slides 15–17)
+    # 03 SIDE RAILS & BACKREST SLOTS (Pages 13–16)
     dict(kind="cover", code="03", sec="Slots", title="Side Rails & Backrest Slots",
          svg=_svg_14_slots_cover,
-         parts=["[D] 18-1/2\" ×2", "[F] Spacers ×5", "[B3] 78-1/2\" ×1"],
+         parts=["SAVE-A, C, D, E, F (0 new boards!)"],
          hw=["#10×2-1/2\" ×32", "#8×1-3/4\" ×8", "Wood Glue"],
-         tools=["Drill (#2 Red + 1/8\")", "4 Clamps", "Scrap 3/4\" Ply"]),
-    dict(kind="step", code="3.1", sec="Slots", title="Toe-Screw Side Rails [D]",
+         tools=["Circular Saw", "Drill (#2 Red + 1/8\")", "4 Clamps", "Scrap 3/4\" Ply"]),
+    dict(kind="cut", code="3.1", sec="Slots", title="CUT: [B3], 2× [D] & 5× [F] From Offcuts",
+         svg=_svg_cut_p3_slots,
+         line="Uses all 5 saved leftovers (A, C, D, E, F). Only 2×4 #8 remains!"),
+    dict(kind="step", code="3.2", sec="Slots", title="Toe-Screw Side Rails [D]",
          svg=_svg_15_side_rails,
          line="Top flush @ 16-1/2\". Pre-drill 1/8\" @ 45°, drive 2× #10 per end + glue."),
-    dict(kind="step", code="3.2", sec="Slots", title="Raised [F] + [B3] & Slot Stops",
+    dict(kind="step", code="3.3", sec="Slots", title="Raised [F] + [B3] & Slot Stops",
          svg=_svg_16_spacers_slots,
          line="Prop +3/4\" on scrap ply. Stop-screws 3-5/8\" down, 1/4\" protruding!"),
 
-    # 04 SEAT DECK (Slides 18–19)
+    # 04 SEAT DECK (Pages 17–19)
     dict(kind="cover", code="04", sec="Deck", title="3/4\" Birch / Spruce Seat Deck",
          svg=_svg_17_deck_cover,
-         parts=["[G] 78-1/2\" × 24-1/2\" ×1"],
+         parts=["24-1/2\"×96\" Ply Strip"],
          hw=["#8×1-3/4\" ×36", "Wood Glue"],
-         tools=["Drill (#2 Red)", "Tape Measure", "Pencil"]),
-    dict(kind="step", code="4.1", sec="Deck", title="Glue & Screw Seat Deck [G]",
+         tools=["Circular Saw", "Drill (#2 Red)", "Tape Measure", "Pencil"]),
+    dict(kind="cut", code="4.1", sec="Deck", title="CUT: Crosscut Deck [G] to 78-1/2\"",
+         svg=_svg_cut_p4_deck,
+         line="One straight 90° cut — keep saw blade on the waste side (1/8\" kerf)."),
+    dict(kind="step", code="4.2", sec="Deck", title="Glue & Screw Seat Deck [G]",
          svg=_svg_18_deck_screws,
          line="Flush front, sides & back slots. 9 front · 9 back · 6 sides · 12 joists."),
 
-    # 05 1x6 OUTER APRONS (Slides 20–22)
+    # 05 1x6 OUTER APRONS (Pages 20–23)
     dict(kind="cover", code="05", sec="Aprons", title="1×6 Outer Tray Aprons",
          svg=_svg_19_aprons_cover,
-         parts=["[H2] 78-1/2\" ×1", "[I] 28-1/4\" ×2", "[H1] 80\" ×1"],
+         parts=["3× 1×6 (8')"],
          hw=["#8×1-3/4\" ×36"],
-         tools=["Drill (#2 Red + 1/8\")", "4 Clamps"]),
-    dict(kind="step", code="5.1", sec="Aprons", title="Rear [H2] Flush & Sides [I] +1\" Lip",
+         tools=["Circular Saw", "Speed Square", "Drill (#2 Red + 1/8\")", "4 Clamps"]),
+    dict(kind="cut", code="5.1", sec="Aprons", title="CUT: 3× 1×6 Boards (90°, No Rips)",
+         svg=_svg_cut_p5_aprons,
+         line="#1 → 80\" [H1] · #2 → 78-1/2\" [H2] · #3 → two 28-1/4\" [I]."),
+    dict(kind="step", code="5.2", sec="Aprons", title="Rear [H2] Flush & Sides [I] +1\" Lip",
          svg=_svg_20_h2_and_i,
          line="Pre-drill & sink 1/8\" deep. H2 top flush (0\" lip); I rests on leg sleeves."),
-    dict(kind="step", code="5.2", sec="Aprons", title="Front [H1] 80\" Overlaps Sides",
+    dict(kind="step", code="5.3", sec="Aprons", title="Front [H1] 80\" Overlaps Sides",
          svg=_svg_21_h1_front,
          line="Rest on front leg sleeves (+1\" lip). Pre-drill & sink 12× #8 × 1-3/4\"."),
 
-    # 06 BACKRESTS (Slides 23–25)
+    # 06 BACKRESTS (Pages 24–27)
     dict(kind="cover", code="06", sec="Back", title="2× Drop-In 10° Backrests",
          svg=_svg_22_backrest_cover,
-         parts=["[K] 22\" ×4", "[L] 39-1/4\" × 15\" ×2"],
+         parts=["2×4 #8 (96\")", "15\"×96\" Ply Strip"],
          hw=["#8×1-3/4\" ×12", "Wood Glue"],
-         tools=["Circular Saw", "Drill (#2 Red + 1/8\")", "Speed Square", "Scrap 2×4"]),
-    dict(kind="step", code="6.1", sec="Back", title="4-Mark Cut Template on [K] ×4",
+         tools=["Circular Saw", "Speed Square", "Drill (#2 Red + 1/8\")", "Scrap 2×4"]),
+    dict(kind="cut", code="6.1", sec="Back", title="CUT: 4× [K], 4× [N] Plugs & 2× [L]",
+         svg=_svg_cut_p6_back,
+         line="Cut 4× 22\" [K] + 4× 1-9/16\" [N] from 2×4 #8, and two 39-1/4\" panels [L]."),
+    dict(kind="cut", code="6.2", sec="Back", title="CUT: 4-Mark Notch Template on [K] ×4",
          svg=_svg_23_cut_k,
          line="From TOP end: 18-1/2\" front · 17-7/8\" back → 1-7/16\" peg × 3-1/2\"."),
-    dict(kind="step", code="6.2", sec="Back", title="Mount [L1] & [L2] Using 2×4 Spacer",
+    dict(kind="step", code="6.3", sec="Back", title="Mount [L1] & [L2] Using 2×4 Spacer",
          svg=_svg_24_mount_l,
          line="Drop [K] in slots, rest [L] on flat 2×4. Pre-drill 1/8\", 3× #8 / upright."),
 
-    # 07 FINISH (Slides 26–28)
+    # 07 FINISH (Pages 28–30)
     dict(kind="cover", code="07", sec="Finish", title="Fill, Sand, Poly & Wax",
          svg=_svg_25_finish_cover,
          parts=["[N] Plugs ×4", "78×24×4 Cushion", "Pillows ×2", "Baskets ×4"],
@@ -1235,6 +1444,16 @@ def get_v2_ikea_css() -> str:
     .ikea-slide.is-cover {
       background: #f8fafc;
       border-width: 3px;
+    }
+    .ikea-slide.is-cut {
+      background: #fffbeb;
+      border-color: #92400e;
+    }
+    .ikea-slide.is-cut .ikea-num {
+      background: #d97706;
+    }
+    .ikea-slide.is-cut .ikea-slide-kicker {
+      color: #92400e;
     }
     .ikea-slide-head {
       display: flex;
@@ -1466,8 +1685,14 @@ def get_v2_ikea_section_html() -> str:
     for idx, sl in enumerate(_IKEA_SLIDES):
         pos = idx + 1
         is_cover = sl["kind"] == "cover"
-        cls = "ikea-slide is-cover" if is_cover else "ikea-slide"
-        kicker = f'Section {sl["code"]} · {sl["sec"]} — What you are building' if is_cover else f'{sl["sec"]} · Step {sl["code"]}'
+        is_cut = sl["kind"] == "cut"
+        cls = "ikea-slide is-cover" if is_cover else ("ikea-slide is-cut" if is_cut else "ikea-slide")
+        kicker = (
+            f'Section {sl["code"]} · {sl["sec"]} — What you are building'
+            if is_cover
+            else (f'{sl["sec"]} · Cut Step {sl["code"]}' if is_cut else f'{sl["sec"]} · Step {sl["code"]}')
+        )
+        num_txt = f'🪚 {sl["code"]}' if is_cut else sl["code"]
         svg_html = sl["svg"]()
 
         if is_cover:
@@ -1490,7 +1715,7 @@ def get_v2_ikea_section_html() -> str:
             f'data-marker-name="Go to page {pos}: {sl["title"]}">'
             f'<div class="ikea-slide-head">'
             f'<div class="ikea-head-left">'
-            f'<span class="ikea-num">{sl["code"]}</span>'
+            f'<span class="ikea-num">{num_txt}</span>'
             f'<div><span class="ikea-slide-kicker">{kicker}</span>'
             f'<h3 class="ikea-slide-title">{sl["title"]}</h3></div>'
             f'</div>'
@@ -1540,18 +1765,20 @@ def get_v2_ikea_section_html() -> str:
     <div class="edition-v1">
     <section class="card" id="sec-ikea-v1" data-view="ikea">
       <h3>IKEA-Style Booklet Available for V2 Simplified</h3>
-      <p>The 28-page swipeable shop booklet matches the V2 build (4-sided leg sleeves, zero chiseling, zero miters).</p>
+      <p>The 30-page swipeable cut-as-you-build shop booklet matches the V2 build (4-sided leg sleeves, zero chiseling, zero miters).</p>
       <button type="button" class="gs-cta-btn" onclick="setDesignEdition('v2')">Switch to V2 IKEA Guide →</button>
     </section>
     </div>'''
 
 
 def get_v2_ikea_js() -> str:
-    # Plain raw string: single curly braces!
-    return r'''
+    total = len(_IKEA_SLIDES)
+    starts = [idx for _, idx in _IKEA_CHAPTERS]
+    return (
+        f"\n    const IKEA_TOTAL = {total};\n"
+        f"    const IKEA_CHAPTER_STARTS = {starts};\n"
+        + r'''
     // IKEA-Style Swipeable Tablet Carousel (Modern Web Guidance scroll-snap pattern)
-    const IKEA_TOTAL = 28;
-    const IKEA_CHAPTER_STARTS = [0, 5, 10, 14, 17, 19, 22, 25];
     let ikeaSettledIdx = 0;
     let ikeaPendingTarget = null;
     let ikeaRafId = null;
@@ -1734,3 +1961,4 @@ def get_v2_ikea_js() -> str:
       syncIkeaOnShow();
     }
 '''
+    )

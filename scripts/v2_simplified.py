@@ -1365,7 +1365,7 @@ def get_v2_roadmap_html() -> str:
         <span class="section-num">Module 04 // V2 Roadmap</span>
       </div>
       <p>7 straightforward phases with <strong>zero chiseling, zero end-grain mortising, zero pocket holes, zero long taper rips, and zero 45° miters</strong>.</p>
-      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.75rem 0 1rem;"><button type="button" class="gs-cta-btn" onclick="switchSitePage('ikea')">📘 Open Swipeable IKEA Tablet Guide (28 Pages) →</button><button type="button" class="gs-cta-btn outline" onclick="document.getElementById('sec-fastening-v2').scrollIntoView({{behavior:'smooth'}})">🔩 Jump to Screw-Placement Map &amp; Leg-Sleeve Glue-Up Guide ↓</button></div>
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.75rem 0 1rem;"><button type="button" class="gs-cta-btn" onclick="switchSitePage('ikea')">📘 Open Swipeable IKEA Tablet Guide (30 Pages) →</button><button type="button" class="gs-cta-btn outline" onclick="document.getElementById('sec-fastening-v2').scrollIntoView({{behavior:'smooth'}})">🔩 Jump to Screw-Placement Map &amp; Leg-Sleeve Glue-Up Guide ↓</button></div>
       <div class="shop-phase-bar no-print">
         <div class="shop-phase-pills" role="group" aria-label="Jump to build phase">
           <button type="button" class="shop-pill active" data-jp="1" onclick="selectShopPhase(1)">P1</button>
