@@ -100,6 +100,24 @@ def _tag(x: float, y: float, text: str, bg: str = "#fef08a", fg: str = "#0f172a"
     )
 
 
+def _xsec_badge(x: float, y: float, bw: float, bh: float, label: str, dims: str,
+                fill: str = "#fef08a", stroke: str = "#0f172a") -> str:
+    """Compact end-grain cross-section swatch showing exact board face dimensions."""
+    bx = x - 118
+    return (
+        f'<g>'
+        f'<rect x="{x - 134:.1f}" y="{y - 20:.1f}" width="166" height="40" rx="7" '
+        f'fill="#ffffff" stroke="{stroke}" stroke-width="1.8"/>'
+        f'<rect x="{bx - bw/2:.1f}" y="{y - bh/2:.1f}" width="{bw:.1f}" height="{bh:.1f}" '
+        f'fill="{fill}" stroke="#0f172a" stroke-width="1.8"/>'
+        f'<text x="{x - 90:.1f}" y="{y - 3:.1f}" font-family="JetBrains Mono, monospace" '
+        f'font-size="10.5" font-weight="900" fill="#0f172a">{label}</text>'
+        f'<text x="{x - 90:.1f}" y="{y + 12:.1f}" font-family="JetBrains Mono, monospace" '
+        f'font-size="10" font-weight="800" fill="#475569">{dims}</text>'
+        f'</g>'
+    )
+
+
 # ==============================================================================
 # 28 IKEA-STYLE SVG ILLUSTRATIONS
 # ==============================================================================
@@ -327,95 +345,147 @@ def _svg_05_legs_cover() -> str:
 
 def _svg_06_laminate_legs() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">×5 LEGS  •  4× #10 × 2-1/2&quot; + GLUE EACH</text>'
-        # Main diagram (A1 + A2 flush at bottom)
-        '<rect x="130" y="72" width="118" height="252" fill="#93c5fd" stroke="#0f172a" stroke-width="3"/>'
-        '<rect x="248" y="128" width="118" height="196" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>'
-        '<line x1="90" y1="324" x2="400" y2="324" stroke="#0f172a" stroke-width="3.6"/>'
-        '<text x="189" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">A1</text>'
-        '<text x="307" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">A2</text>'
-        # 2x2 screw grid on A1
-        '<circle cx="156" cy="176" r="7" fill="#b91c1c"/>'
-        '<circle cx="222" cy="176" r="7" fill="#b91c1c"/>'
-        '<circle cx="156" cy="276" r="7" fill="#b91c1c"/>'
-        '<circle cx="222" cy="276" r="7" fill="#b91c1c"/>'
-        '<line x1="156" y1="176" x2="340" y2="176" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="5,4"/>'
-        '<line x1="156" y1="276" x2="340" y2="276" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="5,4"/>'
-        + _dim("s06", 104, 176, 104, 324, "10&quot;", 94, 250, "#b91c1c", 14, "end")
-        + _dim("s06", 392, 276, 392, 324, "3&quot;", 404, 305, "#b91c1c", 14, "start")
-        + _dim("s06", 392, 72, 392, 128, "3-1/2&quot;", 404, 104, "#15803d", 14, "start")
-        + _dim("s06", 130, 56, 156, 56, "3/4&quot;", 143, 49, "#0f172a", 12)
-        + _screw_icon(500, 120, 0, "#10 × 2-1/2&quot;  (×4 / leg)", "#b91c1c")
-        # OK vs NO boxes
-        + '<rect x="466" y="180" width="128" height="162" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.4"/>'
-        + '<rect x="498" y="206" width="28" height="72" fill="#93c5fd" stroke="#0f172a" stroke-width="2"/>'
-        + '<rect x="526" y="226" width="28" height="52" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>'
-        + '<line x1="484" y1="278" x2="572" y2="278" stroke="#0f172a" stroke-width="3"/>'
-        + _check_badge(530, 308, True, "FLUSH")
-        + '<rect x="610" y="180" width="128" height="162" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.4"/>'
-        + '<rect x="642" y="206" width="28" height="72" fill="#93c5fd" stroke="#0f172a" stroke-width="2"/>'
-        + '<rect x="670" y="216" width="28" height="52" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>'
-        + '<line x1="628" y1="278" x2="716" y2="278" stroke="#0f172a" stroke-width="3"/>'
-        + _check_badge(674, 308, False, "NO")
-        + '<text x="248" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Drive from A1 → A2  (2-1/2&quot; stops 1/2&quot; short)</text>'
+        '<text x="380" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">×5 LEGS  •  GLUE WIDE 3-1/2&quot; FACES  •  4× #10 × 2-1/2&quot;</text>'
+        # PANEL 1: SIDE EDGE VIEW (shows 1-1/2" thickness of A1 & A2 meeting on wide 3-1/2" faces!)
+        '<rect x="18" y="44" width="234" height="332" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>'
+        + _tag(135, 64, "SIDE EDGE VIEW", "#dbeafe")
+        + '<rect x="92" y="106" width="44" height="212" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
+        + '<rect x="136" y="152" width="44" height="166" fill="#dbeafe" stroke="#0f172a" stroke-width="2.8"/>'
+        + '<line x1="60" y1="318" x2="212" y2="318" stroke="#0f172a" stroke-width="3.2"/>'
+        # Face labels inside thickness
+        + '<text x="114" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#0f172a">A1</text>'
+        + '<text x="158" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#0f172a">A2</text>'
+        + _dim("s06", 92, 336, 136, 336, "1-1/2&quot;", 114, 353, "#0f172a", 10.5)
+        + _dim("s06", 136, 336, 180, 336, "1-1/2&quot;", 158, 353, "#0f172a", 10.5)
+        + _dim("s06", 190, 106, 190, 152, "3-1/2&quot;", 196, 132, "#15803d", 10.5, "start")
+        + '<text x="196" y="145" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#15803d">LEDGE</text>'
+        # Glue line seam callout
+        + '<line x1="136" y1="152" x2="136" y2="318" stroke="#0284c7" stroke-width="3.4"/>'
+        # Red screw entry arrows from A1 outer 3-1/2" face -> A2, stopping 1/2" short
+        + '<line x1="36" y1="202" x2="162" y2="202" stroke="#b91c1c" stroke-width="3" marker-end="url(#s06rarr)"/>'
+        + '<line x1="36" y1="278" x2="162" y2="278" stroke="#b91c1c" stroke-width="3" marker-end="url(#s06rarr)"/>'
+        + '<text x="56" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#b91c1c">DRILL</text>'
+        + '<text x="56" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#b91c1c">A1→A2</text>'
+        + '<text x="56" y="267" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#b91c1c">DRILL</text>'
+        + '<text x="184" y="206" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#b91c1c">1/2&quot; short</text>'
+        + '<text x="135" y="369" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#0f172a">Total thickness = 3&quot;</text>'
+        # PANEL 2: DRILL FACE VIEW (A1's 3-1/2" wide face head-on)
+        + '<rect x="266" y="44" width="234" height="332" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>'
+        + _tag(383, 64, "DRILL FACE (A1)", "#fee2e2", "#b91c1c")
+        + '<rect x="330" y="106" width="106" height="212" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
+        + '<line x1="296" y1="318" x2="470" y2="318" stroke="#0f172a" stroke-width="3.2"/>'
+        + '<line x1="330" y1="152" x2="436" y2="152" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3"/>'
+        + '<text x="383" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#1e3a8a">A2 BEHIND ↓</text>'
+        # 2x2 screw grid
+        + '<circle cx="353" cy="202" r="7" fill="#b91c1c"/>'
+        + '<circle cx="413" cy="202" r="7" fill="#b91c1c"/>'
+        + '<circle cx="353" cy="278" r="7" fill="#b91c1c"/>'
+        + '<circle cx="413" cy="278" r="7" fill="#b91c1c"/>'
+        + _dim("s06", 330, 96, 436, 96, "3-1/2&quot; WIDE", 383, 89, "#0f172a", 10)
+        + _dim("s06", 330, 336, 353, 336, "3/4&quot;", 341, 352, "#b91c1c", 10)
+        + _dim("s06", 413, 336, 436, 336, "3/4&quot;", 425, 352, "#b91c1c", 10)
+        + _dim("s06", 312, 202, 312, 318, "10&quot;", 306, 260, "#b91c1c", 11.5, "end")
+        + _dim("s06", 452, 278, 452, 318, "3&quot;", 458, 302, "#b91c1c", 11.5, "start")
+        + '<text x="383" y="369" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#b91c1c">4× #10 × 2-1/2&quot; here</text>'
+        # PANEL 3: TOP-DOWN END-GRAIN CHECK (YES vs NO)
+        + '<rect x="514" y="44" width="228" height="332" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>'
+        + _tag(628, 64, "TOP-DOWN CHECK", "#fef08a")
+        # YES box
+        + '<rect x="530" y="86" width="196" height="126" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.4"/>'
+        + '<rect x="560" y="106" width="84" height="36" fill="#dbeafe" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<rect x="560" y="142" width="84" height="36" fill="#93c5fd" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<text x="602" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#0f172a">A2 (3-1/2&quot;)</text>'
+        + '<text x="602" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#0f172a">A1 (3-1/2&quot;)</text>'
+        + '<line x1="602" y1="194" x2="602" y2="168" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#s06rarr)"/>'
+        + _check_badge(688, 134, True, "")
+        + '<text x="628" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#15803d">3-1/2&quot; × 3&quot; POST ✓</text>'
+        # NO box
+        + '<rect x="530" y="226" width="196" height="134" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.4"/>'
+        + '<rect x="546" y="256" width="54" height="24" fill="#93c5fd" stroke="#0f172a" stroke-width="2"/>'
+        + '<rect x="600" y="256" width="54" height="24" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>'
+        + '<text x="600" y="297" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#b91c1c">1-1/2&quot; EDGES</text>'
+        + '<text x="600" y="311" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#b91c1c">≠ 7&quot; WIDE!</text>'
+        + _check_badge(688, 270, False, "")
+        + '<text x="628" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#b91c1c">Keep bottoms flush!</text>'
     )
-    return _svg("s06", "Laminating A1 and A2 flush at bottom with 4 screws", body)
+    return _svg("s06", "Three-panel lamination guide showing A1 and A2 wide 3.5 inch faces glued together with screw entry side view, drill face grid, and top-down check", body)
 
 
 def _svg_07_sleeve_stage1() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#6b21a8">STAGE 1: FRONT &amp; BACK FIRST  •  GLUE ONLY (0 SCREWS!)</text>'
+        '<text x="380" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#6b21a8">STAGE 1: #1 FRONT &amp; #2 BACK ON 3-1/2&quot; WIDE FACES (GLUE ONLY)</text>'
         # Top-down view
-        '<text x="230" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#475569">TOP-DOWN VIEW</text>'
-        '<rect x="140" y="138" width="180" height="58" fill="#dbeafe" stroke="#0f172a" stroke-width="2.8"/>'
-        '<rect x="140" y="196" width="180" height="58" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
-        '<text x="230" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">A2 (1-1/2&quot;)</text>'
-        '<text x="230" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">A1 (1-1/2&quot;)</text>'
+        '<text x="224" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#475569">TOP-DOWN END-GRAIN VIEW</text>'
+        '<rect x="132" y="140" width="184" height="58" fill="#dbeafe" stroke="#0f172a" stroke-width="2.8"/>'
+        '<rect x="132" y="198" width="184" height="58" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
+        '<text x="224" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">A2 (1-1/2&quot;)</text>'
+        '<text x="224" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#1e3a8a">3-1/2&quot; WIDE FACE</text>'
+        '<text x="224" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">A1 (1-1/2&quot;)</text>'
+        '<text x="224" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#1e3a8a">3-1/2&quot; WIDE FACE</text>'
+        # Seam edge label on left
+        + '<text x="122" y="194" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#475569">3&quot; SEAM</text>'
+        + '<text x="122" y="207" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#475569">EDGE</text>'
         # Exploded Front & Back sleeves sliding on
-        '<rect x="140" y="92" width="180" height="22" fill="#c084fc" stroke="#0f172a" stroke-width="2.6"/>'
-        '<text x="230" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#ffffff">#1 FRONT [P]</text>'
-        '<line x1="230" y1="116" x2="230" y2="134" stroke="#15803d" stroke-width="3" marker-end="url(#s07garr)"/>'
-        '<rect x="140" y="278" width="180" height="22" fill="#c084fc" stroke="#0f172a" stroke-width="2.6"/>'
-        '<text x="230" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#ffffff">#2 BACK [P]</text>'
-        '<line x1="230" y1="276" x2="230" y2="258" stroke="#15803d" stroke-width="3" marker-end="url(#s07garr)"/>'
-        + _dim("s07", 344, 138, 344, 254, "3&quot;", 358, 200, "#0f172a", 15, "start")
-        + _dim("s07", 140, 326, 320, 326, "3-1/2&quot; WIDE", 230, 348, "#0f172a", 14)
+        + '<rect x="132" y="90" width="184" height="22" fill="#c084fc" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<text x="224" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#ffffff">#2 BACK  3-1/2&quot; × 1/4&quot;</text>'
+        + '<line x1="224" y1="114" x2="224" y2="136" stroke="#15803d" stroke-width="3" marker-end="url(#s07garr)"/>'
+        + '<rect x="132" y="280" width="184" height="22" fill="#c084fc" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<text x="224" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#ffffff">#1 FRONT  3-1/2&quot; × 1/4&quot;</text>'
+        + '<line x1="224" y1="278" x2="224" y2="260" stroke="#15803d" stroke-width="3" marker-end="url(#s07garr)"/>'
+        + _dim("s07", 336, 140, 336, 256, "3&quot;", 348, 203, "#0f172a", 13, "start")
+        + _dim("s07", 386, 120, 386, 276, "3-1/2&quot;", 396, 198, "#6b21a8", 11, "start")
+        + '<text x="396" y="211" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#6b21a8">F–B</text>'
+        + _dim("s07", 132, 328, 316, 328, "3-1/2&quot; WIDE FACE", 224, 349, "#0f172a", 13)
+        + '<text x="224" y="368" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#15803d">1/4&quot; + 3&quot; + 1/4&quot; = 3-1/2&quot; EXACT!</text>'
         # Side gap callout box
-        + '<rect x="434" y="84" width="290" height="260" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
-        + '<text x="579" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">SIDE VIEW: BOTTOM-FLUSH</text>'
-        + '<rect x="514" y="144" width="38" height="162" fill="#93c5fd" stroke="#0f172a" stroke-width="2.2"/>'
-        + '<rect x="552" y="178" width="38" height="128" fill="#dbeafe" stroke="#0f172a" stroke-width="2.2"/>'
-        + '<rect x="590" y="186" width="12" height="120" fill="#c084fc" stroke="#0f172a" stroke-width="2.2"/>'
-        + '<rect x="502" y="186" width="12" height="120" fill="#c084fc" stroke="#0f172a" stroke-width="2.2"/>'
-        + '<line x1="478" y1="306" x2="626" y2="306" stroke="#0f172a" stroke-width="3.2"/>'
-        + '<line x1="602" y1="178" x2="628" y2="178" stroke="#b91c1c" stroke-width="2"/>'
-        + '<line x1="602" y1="186" x2="628" y2="186" stroke="#b91c1c" stroke-width="2"/>'
-        + '<text x="634" y="186" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#b91c1c">1/4&quot; GAP!</text>'
-        + '<text x="579" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#15803d">0.25 + 3.00 + 0.25 = 3-1/2&quot; exact!</text>'
+        + '<rect x="444" y="68" width="294" height="296" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<text x="591" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#0f172a">SIDE VIEW: BOTTOM-FLUSH</text>'
+        + '<rect x="526" y="132" width="42" height="168" fill="#93c5fd" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="568" y="168" width="42" height="132" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="610" y="178" width="12" height="122" fill="#c084fc" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<rect x="514" y="178" width="12" height="122" fill="#c084fc" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<text x="547" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">A1</text>'
+        + '<text x="589" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">A2</text>'
+        + '<text x="547" y="316" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#0f172a">1-1/2&quot;</text>'
+        + '<text x="589" y="316" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#0f172a">1-1/2&quot;</text>'
+        + '<text x="498" y="244" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#6b21a8">1/4&quot; [P]</text>'
+        + '<text x="630" y="244" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#6b21a8">1/4&quot; [P]</text>'
+        + '<line x1="478" y1="300" x2="652" y2="300" stroke="#0f172a" stroke-width="3.2"/>'
+        + '<line x1="610" y1="168" x2="646" y2="168" stroke="#b91c1c" stroke-width="2"/>'
+        + '<line x1="622" y1="178" x2="646" y2="178" stroke="#b91c1c" stroke-width="2"/>'
+        + '<text x="652" y="175" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#b91c1c">1/4&quot; GAP</text>'
+        + '<text x="652" y="189" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">under ledge</text>'
+        + '<text x="591" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#15803d">ZERO screws — wood glue + flush bottoms!</text>'
     )
-    return _svg("s07", "Glue front and back sleeves first flush with leg bottom", body)
+    return _svg("s07", "Glue front and back 3.5x1/4 inch sleeves onto wide 3.5 inch faces flush with bottom", body)
 
 
 def _svg_08_sleeve_stage2() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#6b21a8">STAGE 2: LEFT &amp; RIGHT OVER SEAMS  •  TAPE + CLAMP</text>'
+        '<text x="380" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#6b21a8">STAGE 2: #3 LEFT &amp; #4 RIGHT OVER 3&quot; SEAM EDGES</text>'
+        '<text x="290" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#475569">TOP-DOWN END-GRAIN: COVERS 3&quot; SEAM + TWO 1/4&quot; EDGES</text>'
         # Top-down completed box sleeve
-        '<rect x="200" y="126" width="180" height="58" fill="#dbeafe" stroke="#0f172a" stroke-width="2.2"/>'
-        '<rect x="200" y="184" width="180" height="58" fill="#93c5fd" stroke="#0f172a" stroke-width="2.2"/>'
-        '<rect x="200" y="106" width="180" height="20" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.4"/>'
-        '<rect x="200" y="242" width="180" height="20" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.4"/>'
+        '<rect x="198" y="126" width="184" height="58" fill="#dbeafe" stroke="#0f172a" stroke-width="2.2"/>'
+        '<rect x="198" y="184" width="184" height="58" fill="#93c5fd" stroke="#0f172a" stroke-width="2.2"/>'
+        '<text x="290" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">A2 (3-1/2&quot;×1-1/2&quot;)</text>'
+        '<text x="290" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">A1 (3-1/2&quot;×1-1/2&quot;)</text>'
+        '<rect x="198" y="106" width="184" height="20" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.4"/>'
+        '<text x="290" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#581c87">#2 BACK (1/4&quot;)</text>'
+        '<rect x="198" y="242" width="184" height="20" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.4"/>'
+        '<text x="290" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#581c87">#1 FRONT (1/4&quot;)</text>'
         # Exploded Left & Right sleeves
-        '<rect x="132" y="106" width="22" height="156" fill="#a855f7" stroke="#0f172a" stroke-width="2.6"/>'
-        '<text x="143" y="184" text-anchor="middle" transform="rotate(-90 143 184)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#ffffff">#3 LEFT [P]</text>'
-        '<line x1="158" y1="184" x2="194" y2="184" stroke="#15803d" stroke-width="3.2" marker-end="url(#s08garr)"/>'
-        '<rect x="426" y="106" width="22" height="156" fill="#a855f7" stroke="#0f172a" stroke-width="2.6"/>'
-        '<text x="437" y="184" text-anchor="middle" transform="rotate(90 437 184)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#ffffff">#4 RIGHT [P]</text>'
-        '<line x1="422" y1="184" x2="386" y2="184" stroke="#15803d" stroke-width="3.2" marker-end="url(#s08garr)"/>'
+        '<rect x="128" y="106" width="24" height="156" fill="#a855f7" stroke="#0f172a" stroke-width="2.6"/>'
+        '<text x="140" y="184" text-anchor="middle" transform="rotate(-90 140 184)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#ffffff">#3 LEFT 3-1/2&quot;×1/4&quot;</text>'
+        '<line x1="156" y1="184" x2="192" y2="184" stroke="#15803d" stroke-width="3.2" marker-end="url(#s08garr)"/>'
+        '<rect x="428" y="106" width="24" height="156" fill="#a855f7" stroke="#0f172a" stroke-width="2.6"/>'
+        '<text x="440" y="184" text-anchor="middle" transform="rotate(90 440 184)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#ffffff">#4 RIGHT 3-1/2&quot;×1/4&quot;</text>'
+        '<line x1="424" y1="184" x2="388" y2="184" stroke="#15803d" stroke-width="3.2" marker-end="url(#s08garr)"/>'
         # Blue painter's tape wrap indicators
-        '<rect x="194" y="96" width="192" height="8" rx="2" fill="#0284c7"/>'
-        '<rect x="194" y="264" width="192" height="8" rx="2" fill="#0284c7"/>'
-        + _dim("s08", 200, 304, 380, 304, "4&quot; FINISHED", 290, 326, "#6b21a8", 15)
-        + _dim("s08", 472, 106, 472, 262, "3-1/2&quot;", 486, 189, "#6b21a8", 15, "start")
+        '<rect x="190" y="92" width="200" height="8" rx="2" fill="#0284c7"/>'
+        '<rect x="190" y="268" width="200" height="8" rx="2" fill="#0284c7"/>'
+        + _dim("s08", 180, 302, 400, 302, "4&quot; (L–R): 1/4+3-1/2+1/4", 290, 324, "#6b21a8", 13)
+        + _dim("s08", 472, 106, 472, 262, "3-1/2&quot;", 482, 182, "#6b21a8", 13, "start")
+        + '<text x="482" y="198" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#6b21a8">F–B</text>'
         # Checklist card on right
         + '<rect x="556" y="88" width="182" height="238" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.6"/>'
         + '<text x="647" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#0c4a6e">CLAMP RECIPE</text>'
@@ -424,41 +494,54 @@ def _svg_08_sleeve_stage2() -> str:
         + '<text x="572" y="220" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">3. 2 L–R + 2 F–B</text>'
         + '<text x="572" y="240" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#475569">   clamps (30–45m)</text>'
         + '<text x="572" y="276" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">4. Wipe wet glue!</text>'
-        + '<text x="290" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Repeat for all 5 legs  •  Zero screws on sleeves!</text>'
+        + '<text x="290" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Finished leg = 4&quot; (L–R) × 3-1/2&quot; (F–B)  •  Zero screws on sleeves!</text>'
     )
-    return _svg("s08", "Glue left and right sleeves over seams with tape and clamps", body)
+    return _svg("s08", "Glue left and right 3.5x1/4 inch sleeves over 3 inch seam edges to finish 4x3.5 inch posts", body)
 
 
 def _svg_09_bevel_pads_rollers() -> str:
     body = (
-        # Left box: 2 Front legs -> 2" pads
-        '<rect x="28" y="54" width="332" height="316" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
-        + _tag(194, 80, "2 FRONT LEGS", "#dbeafe")
-        + '<rect x="130" y="114" width="128" height="176" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.8"/>'
-        + '<rect x="148" y="114" width="92" height="176" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>'
-        + '<rect x="158" y="304" width="72" height="16" fill="#0f172a" rx="2"/>'
-        + '<line x1="194" y1="302" x2="194" y2="288" stroke="#15803d" stroke-width="3" marker-end="url(#s09garr)"/>'
-        + '<text x="194" y="346" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">2× PADS → 2×4 CORE</text>'
-        + '<text x="194" y="363" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#15803d">Sleeves float 5/16&quot; off floor</text>'
-        # Right box: 3 Rear legs -> 20° bevel + side-mount roller
-        + '<rect x="394" y="54" width="338" height="316" rx="10" fill="#fef2f2" stroke="#0f172a" stroke-width="2.4"/>'
-        + _tag(563, 80, "3 REAR LEGS", "#fee2e2")
-        + '<polygon points="484,114 614,114 614,264 566,292 484,292" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.8"/>'
+        # Left box: 2 Front legs -> bottom end-grain view showing 4" x 3-1/2" sleeve & 3-1/2" x 3" core
+        '<rect x="24" y="42" width="336" height="332" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(192, 68, "2 FRONT LEGS — BOTTOM VIEW", "#dbeafe")
+        + '<rect x="114" y="106" width="156" height="136" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.8"/>'
+        + '<rect x="128" y="118" width="128" height="112" fill="#93c5fd" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<line x1="128" y1="174" x2="256" y2="174" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3"/>'
+        # Two 2" circular rubber pads screwed into 2x4 core
+        + '<circle cx="160" cy="174" r="24" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>'
+        + '<circle cx="160" cy="174" r="5" fill="#cbd5e1"/>'
+        + '<circle cx="224" cy="174" r="24" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>'
+        + '<circle cx="224" cy="174" r="5" fill="#cbd5e1"/>'
+        + _dim("s09", 114, 260, 270, 260, "4&quot; OUTER SLEEVE", 192, 278, "#6b21a8", 11.5)
+        + _dim("s09", 286, 106, 286, 242, "3-1/2&quot;", 294, 174, "#6b21a8", 11, "start")
+        + '<text x="192" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#1e3a8a">CORE: 3-1/2&quot; × 3&quot;</text>'
+        + '<text x="192" y="308" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#0f172a">2× 2&quot; PADS → 2×4 CORE ONLY</text>'
+        + '<text x="192" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">Do NOT screw into 1/4&quot; sleeves!</text>'
+        + '<text x="192" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Sleeves float 5/16&quot; off floor</text>'
+        # Right box: 3 Rear legs -> side view showing 3-1/2" inner seam face & 4" back face bevel
+        + '<rect x="382" y="42" width="354" height="332" rx="10" fill="#fef2f2" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(559, 68, "3 REAR LEGS — SIDE VIEW", "#fee2e2")
+        + '<polygon points="484,114 624,114 624,258 576,288 484,288" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.8"/>'
+        # Face labels
+        + '<text x="554" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#581c87">3-1/2&quot; WIDE</text>'
+        + '<text x="554" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#581c87">INNER SEAM FACE</text>'
+        + '<text x="642" y="182" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#0f172a">4&quot; BACK</text>'
+        + '<text x="642" y="195" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#475569">(A2 side)</text>'
         # Bevel dimensions
-        + '<line x1="566" y1="292" x2="614" y2="292" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
-        + '<line x1="614" y1="264" x2="614" y2="292" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
-        + '<text x="590" y="312" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#b91c1c">3/4&quot;</text>'
-        + '<text x="626" y="282" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#b91c1c">3/8&quot;</text>'
-        + '<text x="602" y="252" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#b91c1c">20°</text>'
-        # Vertical side roller on inner face
-        + '<rect x="456" y="218" width="28" height="66" rx="3" fill="#64748b" stroke="#0f172a" stroke-width="2.4"/>'
-        + '<circle cx="468" cy="292" r="24" fill="#dc2626" stroke="#0f172a" stroke-width="2.6"/>'
-        + '<circle cx="468" cy="292" r="7" fill="#ffffff"/>'
-        + '<line x1="406" y1="316" x2="660" y2="316" stroke="#0f172a" stroke-width="3"/>'
-        + '<text x="563" y="346" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#0f172a">INNER FACE: BL/BC Right · BR Left</text>'
-        + '<text x="563" y="363" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">5/16&quot; wheel reveal below leg</text>'
+        + '<line x1="576" y1="288" x2="624" y2="288" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        + '<line x1="624" y1="258" x2="624" y2="288" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        + '<text x="600" y="308" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">3/4&quot;</text>'
+        + '<text x="636" y="276" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">3/8&quot;</text>'
+        + '<text x="588" y="246" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#b91c1c">20°</text>'
+        # Vertical side roller on 3-1/2" inner face
+        + '<rect x="456" y="214" width="28" height="66" rx="3" fill="#64748b" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<circle cx="468" cy="288" r="24" fill="#dc2626" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<circle cx="468" cy="288" r="7" fill="#ffffff"/>'
+        + '<line x1="398" y1="312" x2="690" y2="312" stroke="#0f172a" stroke-width="3"/>'
+        + '<text x="559" y="336" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">BOLT TO 3-1/2&quot; INNER FACE</text>'
+        + '<text x="559" y="354" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">BL/BC: Right  •  BR: Left  •  5/16&quot; reveal</text>'
     )
-    return _svg("s09", "Attach front pads, cut 20 degree bevel, and mount rear side rollers", body)
+    return _svg("s09", "Bottom end-grain front pad placement and rear leg 20 degree bevel across 4 inch back face with side roller on 3.5 inch inner face", body)
 
 
 def _svg_10_frame_cover() -> str:
@@ -492,89 +575,140 @@ def _svg_10_frame_cover() -> str:
 
 def _svg_11_joist_marks() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">MEASURE FROM LEFT END  •  16× #10 × 2-1/2&quot; (2 / END)</text>'
-        # B2 rail
-        '<rect x="76" y="76" width="628" height="36" fill="#fef08a" stroke="#0f172a" stroke-width="2.6"/>'
-        '<text x="52" y="100" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="17" font-weight="900" fill="#0f172a">B2</text>'
+        '<text x="380" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">TOP-DOWN LAYOUT + END CROSS-SECTION  •  16× #10 × 2-1/2&quot;</text>'
+        # B2 rail (shifted left to make room for END CROSS-SECTION on right)
+        '<rect x="58" y="84" width="440" height="32" fill="#fef08a" stroke="#0f172a" stroke-width="2.6"/>'
+        '<text x="46" y="105" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">B2</text>'
         # 4 joists
-        '<rect x="196" y="112" width="18" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/>'
-        '<rect x="320" y="112" width="18" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/>'
-        '<rect x="448" y="112" width="18" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/>'
-        '<rect x="572" y="112" width="18" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/>'
+        '<rect x="142" y="116" width="14" height="122" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.2"/>'
+        '<rect x="230" y="116" width="14" height="122" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.2"/>'
+        '<rect x="320" y="116" width="14" height="122" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.2"/>'
+        '<rect x="406" y="116" width="14" height="122" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.2"/>'
         # C rail
-        '<rect x="104" y="230" width="572" height="36" fill="#fed7aa" stroke="#0f172a" stroke-width="2.6"/>'
-        '<text x="84" y="254" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="17" font-weight="900" fill="#0f172a">C</text>'
-        # Exact center tick marks & labels (B2 top)
-        '<line x1="205" y1="62" x2="205" y2="112" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/>'
-        '<line x1="329" y1="62" x2="329" y2="112" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/>'
-        '<line x1="457" y1="62" x2="457" y2="112" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/>'
-        '<line x1="581" y1="62" x2="581" y2="112" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/>'
-        '<text x="205" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">15-3/4&quot;</text>'
-        '<text x="329" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">31-1/4&quot;</text>'
-        '<text x="457" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">47-1/4&quot;</text>'
-        '<text x="581" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">62-3/4&quot;</text>'
-        # Exact center tick marks & labels (C bottom)
-        '<line x1="205" y1="230" x2="205" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/>'
-        '<line x1="329" y1="230" x2="329" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/>'
-        '<line x1="457" y1="230" x2="457" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/>'
-        '<line x1="581" y1="230" x2="581" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/>'
-        '<text x="205" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">12-1/4&quot;</text>'
-        '<text x="329" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">27-3/4&quot;</text>'
-        '<text x="457" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">43-3/4&quot;</text>'
-        '<text x="581" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">59-1/4&quot;</text>'
+        '<rect x="78" y="238" width="400" height="32" fill="#fed7aa" stroke="#0f172a" stroke-width="2.6"/>'
+        '<text x="66" y="259" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">C</text>'
+        # Exact center tick marks (B2 top)
+        '<line x1="149" y1="68" x2="149" y2="116" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        '<line x1="237" y1="68" x2="237" y2="116" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        '<line x1="327" y1="68" x2="327" y2="116" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        '<line x1="413" y1="68" x2="413" y2="116" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        '<text x="149" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">15-3/4&quot;</text>'
+        '<text x="237" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">31-1/4&quot;</text>'
+        '<text x="327" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">47-1/4&quot;</text>'
+        '<text x="413" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">62-3/4&quot;</text>'
+        # Exact center tick marks (C bottom)
+        '<line x1="149" y1="238" x2="149" y2="288" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        '<line x1="237" y1="238" x2="237" y2="288" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        '<line x1="327" y1="238" x2="327" y2="288" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        '<line x1="413" y1="238" x2="413" y2="288" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>'
+        '<text x="149" y="306" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">12-1/4&quot;</text>'
+        '<text x="237" y="306" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">27-3/4&quot;</text>'
+        '<text x="327" y="306" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">43-3/4&quot;</text>'
+        '<text x="413" y="306" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">59-1/4&quot;</text>'
         # Leg_BC gap note
-        '<text x="393" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#15803d">CLEAR FOR</text>'
-        '<text x="393" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#15803d">LEG_BC!</text>'
-        # Drive note
-        '<text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Drive straight through outer faces of [C] and [B2] (1&quot; from top &amp; bottom)</text>'
-        + _screw_icon(380, 372, 0, "", "#b91c1c")
+        '<text x="282" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#15803d">CLEAR FOR</text>'
+        '<text x="282" y="187" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#15803d">LEG_BC!</text>'
+        # RIGHT PANEL: END CROSS-SECTION (boards standing on 1-1/2" edge, 3-1/2" tall!)
+        '<rect x="520" y="54" width="218" height="272" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(629, 76, "END CROSS-SECTION", "#fee2e2", "#b91c1c")
+        # Rail on edge + joist end butting
+        + '<rect x="562" y="128" width="38" height="118" fill="#fef08a" stroke="#0f172a" stroke-width="2.8"/>'
+        + '<rect x="600" y="128" width="76" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.8"/>'
+        + '<text x="581" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">B2/C</text>'
+        + '<text x="638" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#0f172a">[E] END</text>'
+        + '<text x="638" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#14532d">1-1/2&quot;×3-1/2&quot;</text>'
+        # Arrows into outer 3-1/2" face
+        + '<line x1="528" y1="162" x2="630" y2="162" stroke="#b91c1c" stroke-width="3" marker-end="url(#s11rarr)"/>'
+        + '<line x1="528" y1="214" x2="630" y2="214" stroke="#b91c1c" stroke-width="3" marker-end="url(#s11rarr)"/>'
+        + _dim("s11", 562, 262, 600, 262, "1-1/2&quot;", 581, 278, "#0f172a", 10.5)
+        + _dim("s11", 688, 128, 688, 246, "3-1/2&quot;", 694, 190, "#0f172a", 9.5, "start")
+        + _dim("s11", 550, 128, 550, 162, "1&quot;", 542, 148, "#b91c1c", 10.5, "end")
+        + _dim("s11", 550, 214, 550, 246, "1&quot;", 542, 234, "#b91c1c", 10.5, "end")
+        + '<text x="629" y="304" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#b91c1c">DRILL OUTER 3-1/2&quot; FACE</text>'
+        + '<text x="629" y="319" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#475569">All stand on 1-1/2&quot; edge</text>'
+        # Bottom summary
+        + '<text x="380" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Drive straight through outer 3-1/2&quot; faces of [C] &amp; [B2] into [E] ends (2 screws / end)</text>'
     )
-    return _svg("s11", "Exact joist layout measurements on B2 and C rails", body)
+    return _svg("s11", "Joist layout measurements and end cross-section showing B2, C, and E standing on 1.5 inch edge", body)
 
 
 def _svg_12_laminate_b1() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">SET ON 5 LEGS  •  GLUE + 10× #10 × 2-1/2&quot; FROM INSIDE (C → B1)</text>'
-        # Front beam pair top-down
-        '<rect x="74" y="114" width="612" height="44" fill="#fef08a" stroke="#0f172a" stroke-width="2.8"/>'
-        '<rect x="108" y="158" width="544" height="44" fill="#fed7aa" stroke="#0f172a" stroke-width="2.8"/>'
-        '<text x="380" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">B1 (78-1/2&quot; — FRONT OUTER, NO SCREW HEADS!)</text>'
-        '<text x="380" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#9a3412">C (71-1/2&quot; — INSIDE)</text>'
+        '<text x="380" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">SET ON 5 LEGS  •  GLUE + 10× #10 × 2-1/2&quot; FROM INSIDE (C → B1)</text>'
+        # Left: Front beam pair top-down
+        '<rect x="34" y="96" width="444" height="44" fill="#fef08a" stroke="#0f172a" stroke-width="2.8"/>'
+        '<rect x="58" y="140" width="396" height="44" fill="#fed7aa" stroke="#0f172a" stroke-width="2.8"/>'
+        '<text x="256" y="123" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#0f172a">B1 · 78-1/2&quot; (OUTER FRONT, CLEAN)</text>'
+        '<text x="256" y="167" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#9a3412">C · 71-1/2&quot; (INSIDE FACE)</text>'
         # Staggered W-pattern screws driven UP from C into B1
         + "".join(
-            f'<line x1="{x}" y1="226" x2="{x}" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/>'
-            f'<circle cx="{x}" cy="{y}" r="5.5" fill="#b91c1c"/>'
-            for x, y in [(136, 170), (186, 190), (242, 170), (294, 190), (352, 170),
-                         (412, 190), (470, 170), (528, 190), (582, 170), (624, 190)]
+            f'<line x1="{x}" y1="210" x2="{x}" y2="122" stroke="#b91c1c" stroke-width="2.6" marker-end="url(#s12rarr)"/>'
+            f'<circle cx="{x}" cy="{y}" r="4.8" fill="#b91c1c"/>'
+            for x, y in [(78, 152), (118, 172), (158, 152), (198, 172), (238, 152),
+                         (278, 172), (318, 152), (358, 172), (398, 152), (434, 172)]
         )
-        + '<text x="380" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">↑ ZIG-ZAG ~8&quot; APART (DODGE JOISTS!) ↑</text>'
-        # Rear center leg alignment callout
-        + '<rect x="196" y="294" width="368" height="62" rx="8" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/>'
-        + '<text x="380" y="320" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#1e3a8a">CENTER LEG_BC @ 39-1/4&quot; ON [B2]</text>'
-        + '<text x="380" y="342" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Double-check all 5 legs sit flush on floor!</text>'
+        + '<text x="256" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#b91c1c">↑ ZIG-ZAG ~8&quot; APART (DODGE JOISTS!) ↑</text>'
+        + '<rect x="58" y="274" width="396" height="68" rx="8" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<text x="256" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#1e3a8a">CENTER LEG_BC @ 39-1/4&quot; ON [B2]</text>'
+        + '<text x="256" y="326" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Check all 5 wrapped legs sit flat on floor!</text>'
+        # RIGHT: SIDE (Y-Z) CROSS-SECTION showing B1 sitting on A2's 1-1/2" ledge!
+        + '<rect x="502" y="54" width="234" height="304" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(619, 76, "SIDE (Y–Z) SECTION", "#fed7aa")
+        + '<rect x="556" y="132" width="44" height="178" fill="#93c5fd" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="600" y="196" width="44" height="114" fill="#dbeafe" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="600" y="132" width="44" height="64" fill="#fef08a" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="644" y="132" width="44" height="64" fill="#fed7aa" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<text x="578" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">A1</text>'
+        + '<text x="622" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">A2</text>'
+        + '<text x="622" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">B1</text>'
+        + '<text x="666" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#9a3412">C</text>'
+        # Red drill arrow from C's inside 3-1/2" face -> B1
+        + '<line x1="726" y1="158" x2="616" y2="158" stroke="#b91c1c" stroke-width="3" marker-end="url(#s12rarr)"/>'
+        + '<text x="720" y="148" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" font-weight="900" fill="#b91c1c">DRILL C</text>'
+        + _dim("s12", 600, 118, 688, 118, "3&quot; BEAM", 644, 111, "#0f172a", 10)
+        + _dim("s12", 542, 132, 542, 196, "3-1/2&quot;", 538, 168, "#0f172a", 8.5, "end")
+        + '<text x="619" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">WIDE 3-1/2&quot; FACES TOUCH</text>'
+        + '<text x="619" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#15803d">B1 rests on A2 1-1/2&quot; ledge</text>'
     )
-    return _svg("s12", "Laminate outer front rail B1 from inside C with 10 staggered screws", body)
+    return _svg("s12", "Top-down screw zig-zag and side cross-section laminating B1 onto C wide 3.5 inch faces", body)
 
 
 def _svg_13_lock_legs() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">LOCK ALL 5 LEGS: 3× #10 × 2-1/2&quot; PER LEG (= 15 TOTAL)</text>'
-        # Enlarged inside view of 1 leg tongue behind rail
-        '<rect x="214" y="88" width="332" height="106" fill="#fef08a" stroke="#0f172a" stroke-width="3"/>'
-        '<rect x="308" y="88" width="144" height="218" fill="#93c5fd" stroke="#0f172a" stroke-width="3"/>'
-        '<rect x="296" y="194" width="168" height="112" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.8"/>'
-        # Triangle screw pattern on upper A1 tongue
-        '<circle cx="342" cy="118" r="8" fill="#b91c1c"/>'
-        '<circle cx="418" cy="118" r="8" fill="#b91c1c"/>'
-        '<circle cx="380" cy="166" r="8" fill="#b91c1c"/>'
-        + _dim("s13", 280, 88, 280, 118, "1&quot;", 266, 108, "#b91c1c", 14, "end")
-        + _dim("s13", 480, 88, 480, 166, "2-1/2&quot;", 494, 132, "#b91c1c", 14, "start")
-        + _tag(380, 70, "INSIDE VIEW (A1 → B1 / B2)", "#dbeafe")
-        + '<text x="380" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#581c87">WRAPPED POST</text>'
-        + '<text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0f172a">2 front legs → B1 (6 screws)   •   3 rear legs → B2 (9 screws)</text>'
-        + _screw_icon(380, 374, 0, "", "#b91c1c")
+        '<text x="380" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">LOCK ALL 5 LEGS: 3× #10 × 2-1/2&quot; PER LEG (= 15 TOTAL)</text>'
+        # LEFT: SIDE CROSS-SECTION (A1 tongue pressing against rail)
+        '<rect x="30" y="54" width="330" height="278" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(195, 78, "SIDE CROSS-SECTION", "#dbeafe")
+        + '<rect x="128" y="106" width="54" height="190" fill="#93c5fd" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="182" y="198" width="54" height="98" fill="#dbeafe" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="182" y="106" width="54" height="92" fill="#fef08a" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<text x="155" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">A1</text>'
+        + '<text x="209" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#0f172a">RAIL</text>'
+        + '<text x="209" y="254" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#0f172a">A2</text>'
+        # Screw entry arrow A1 -> RAIL
+        + '<line x1="68" y1="138" x2="216" y2="138" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s13rarr)"/>'
+        + '<text x="86" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#b91c1c">DRILL</text>'
+        + '<text x="86" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#b91c1c">A1→RAIL</text>'
+        + _dim("s13", 128, 308, 182, 308, "1-1/2&quot;", 155, 323, "#0f172a", 10.5)
+        + _dim("s13", 182, 308, 236, 308, "1-1/2&quot;", 209, 323, "#0f172a", 10.5)
+        + _dim("s13", 252, 106, 252, 198, "3-1/2&quot;", 260, 156, "#0f172a", 11, "start")
+        # RIGHT: INSIDE 3-1/2" x 3-1/2" FACE VIEW
+        + '<rect x="392" y="54" width="338" height="278" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(561, 78, "INSIDE 3-1/2×3-1/2", "#fee2e2", "#b91c1c")
+        + '<rect x="442" y="106" width="238" height="92" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="494" y="106" width="134" height="190" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
+        + '<rect x="482" y="198" width="158" height="98" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<circle cx="523" cy="132" r="7.5" fill="#b91c1c"/>'
+        + '<circle cx="599" cy="132" r="7.5" fill="#b91c1c"/>'
+        + '<circle cx="561" cy="172" r="7.5" fill="#b91c1c"/>'
+        + _dim("s13", 494, 306, 523, 306, "3/4&quot;", 508, 322, "#b91c1c", 10)
+        + _dim("s13", 599, 306, 628, 306, "3/4&quot;", 614, 322, "#b91c1c", 10)
+        + _dim("s13", 472, 106, 472, 132, "1&quot;", 462, 123, "#b91c1c", 11, "end")
+        + _dim("s13", 648, 106, 648, 172, "2-1/2&quot;", 654, 144, "#b91c1c", 10, "start")
+        + '<text x="561" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#581c87">WRAPPED POST</text>'
+        + '<text x="380" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">2 front legs → B1 (6 screws)   •   3 rear legs → B2 (9 screws)</text>'
     )
-    return _svg("s13", "Lock upper A1 leg tongues into B1 and B2 with 3 screws each", body)
+    return _svg("s13", "Side cross-section and inside 3.5x3.5 face view for locking A1 tongues into B1 and B2", body)
 
 
 def _svg_14_slots_cover() -> str:
@@ -608,27 +742,42 @@ def _svg_14_slots_cover() -> str:
 
 def _svg_15_side_rails() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">2× SIDE RAILS [D] (18-1/2&quot;)  •  8× #10 × 2-1/2&quot; TOE-SCREWS</text>'
-        # Front leg, Rail D, Rear leg
-        '<rect x="108" y="88" width="90" height="230" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
-        '<rect x="198" y="88" width="364" height="96" fill="#bbf7d0" stroke="#0f172a" stroke-width="3"/>'
-        '<rect x="562" y="88" width="90" height="230" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
-        '<text x="380" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="900" fill="#0f172a">[D] 18-1/2&quot;</text>'
-        # Top flush line
-        '<line x1="90" y1="88" x2="670" y2="88" stroke="#15803d" stroke-width="3" stroke-dasharray="6,4"/>'
-        '<text x="380" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#15803d">TOP FLUSH @ 16-1/2&quot;</text>'
-        # 45 degree pilot + toe-screws each end
-        '<line x1="252" y1="112" x2="178" y2="128" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s15rarr)"/>'
-        '<line x1="252" y1="162" x2="178" y2="178" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s15rarr)"/>'
-        '<line x1="508" y1="112" x2="582" y2="128" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s15rarr)"/>'
-        '<line x1="508" y1="162" x2="582" y2="178" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s15rarr)"/>'
-        + _tag(252, 224, "1/8&quot; PILOT @ 45°", "#fee2e2", "#b91c1c")
-        + _tag(508, 224, "1/8&quot; PILOT @ 45°", "#fee2e2", "#b91c1c")
-        + '<text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">2 toe-screws / end from INSIDE face + glue (4 ends = 8 screws)</text>'
-        + '<text x="153" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#0f172a">LEG</text>'
-        + '<text x="607" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#0f172a">LEG</text>'
+        '<text x="380" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">2× SIDE RAILS [D] (18-1/2&quot;)  •  8× #10 × 2-1/2&quot; TOE-SCREWS</text>'
+        # Left: INSIDE VIEW of Rail D between Front & Rear legs
+        '<rect x="74" y="88" width="72" height="222" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
+        '<rect x="146" y="88" width="282" height="92" fill="#bbf7d0" stroke="#0f172a" stroke-width="3"/>'
+        '<rect x="428" y="88" width="72" height="222" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/>'
+        '<text x="287" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">[D] 18-1/2&quot;</text>'
+        '<text x="287" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#14532d">INSIDE 3-1/2&quot; FACE</text>'
+        '<line x1="60" y1="88" x2="508" y2="88" stroke="#15803d" stroke-width="3" stroke-dasharray="6,4"/>'
+        '<text x="287" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#15803d">TOP FLUSH @ 16-1/2&quot;  (ON 1-1/2&quot; EDGE)</text>'
+        # 45 degree pilot + toe-screws entering D's inside 3-1/2" face
+        '<line x1="194" y1="112" x2="124" y2="128" stroke="#b91c1c" stroke-width="3" marker-end="url(#s15rarr)"/>'
+        '<line x1="194" y1="158" x2="124" y2="174" stroke="#b91c1c" stroke-width="3" marker-end="url(#s15rarr)"/>'
+        '<line x1="380" y1="112" x2="450" y2="128" stroke="#b91c1c" stroke-width="3" marker-end="url(#s15rarr)"/>'
+        '<line x1="380" y1="158" x2="450" y2="174" stroke="#b91c1c" stroke-width="3" marker-end="url(#s15rarr)"/>'
+        + _dim("s15", 146, 198, 194, 198, "1-1/2&quot;", 170, 214, "#b91c1c", 10.5)
+        + _dim("s15", 380, 198, 428, 198, "1-1/2&quot;", 404, 214, "#b91c1c", 10.5)
+        + _dim("s15", 56, 88, 56, 180, "3-1/2&quot;", 48, 136, "#0f172a", 10, "end")
+        + _tag(287, 246, "1/8&quot; PILOT @ 45°", "#fee2e2", "#b91c1c")
+        + '<text x="110" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">3-1/2&quot; LEG</text>'
+        + '<text x="464" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">3-1/2&quot; LEG</text>'
+        # RIGHT: TOP-DOWN END INSET showing 1/4" sleeve setback & 1-1/2"x3-1/2" end butt
+        + '<rect x="520" y="54" width="218" height="260" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(629, 78, "TOP-DOWN CORNER", "#bbf7d0")
+        + '<rect x="556" y="114" width="110" height="72" fill="#93c5fd" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="544" y="114" width="12" height="72" fill="#e9d5ff" stroke="#0f172a" stroke-width="2"/>'
+        + '<rect x="556" y="186" width="44" height="86" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<text x="612" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">3-1/2&quot; LEG</text>'
+        + '<text x="578" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">[D]</text>'
+        + '<text x="578" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#14532d">1-1/2&quot;</text>'
+        + '<line x1="628" y1="224" x2="584" y2="168" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s15rarr)"/>'
+        + '<text x="652" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">45° IN</text>'
+        + '<text x="652" y="231" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#b91c1c">3-1/2&quot; FACE</text>'
+        + '<text x="629" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#6b21a8">INSET 1/4&quot; FROM SLEEVE</text>'
+        + '<text x="380" y="358" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">1&quot; from top &amp; bottom edges  •  2 toe-screws / end from INSIDE face + glue</text>'
     )
-    return _svg("s15", "Toe-screw both side rails D between corner legs at 45 degrees", body)
+    return _svg("s15", "Inside face and top-down corner view for toe-screwing side rails D at 45 degrees inset 1/4 inch from leg sleeve", body)
 
 
 def _svg_16_spacers_slots() -> str:
@@ -645,32 +794,52 @@ def _svg_16_spacers_slots() -> str:
         ("7&quot;", 62, "#fecaca", 2),
     ]
     parts = [
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">PROP [F] &amp; [B3] ON SCRAP 3/4&quot; PLY  •  +3/4&quot; ABOVE [B2]!</text>',
-        '<rect x="51" y="76" width="658" height="32" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>',
-        '<text x="380" y="97" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#0f172a">B2 (MAIN BACK RAIL)</text>',
-        '<rect x="51" y="164" width="658" height="32" fill="#fef08a" stroke="#15803d" stroke-width="2.8"/>',
-        '<text x="380" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#15803d">B3 (78-1/2&quot; — FLUSH WITH TOP OF [F]!)</text>',
+        '<text x="380" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="900" fill="#0f172a">PROP [F] &amp; [B3] ON SCRAP 3/4&quot; PLY  •  +3/4&quot; ABOVE [B2]!</text>',
+        '<rect x="51" y="54" width="658" height="28" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>',
+        '<text x="380" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#0f172a">B2 (MAIN BACK RAIL — 3-1/2&quot; TALL × 1-1/2&quot; THICK)</text>',
+        '<rect x="51" y="132" width="658" height="28" fill="#fef08a" stroke="#15803d" stroke-width="2.8"/>',
+        '<text x="380" y="151" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#15803d">B3 (78-1/2&quot; — FLUSH WITH TOP OF [F]!)</text>',
     ]
     cx = 51
     for lbl, w, fill, cnt in segs:
-        parts.append(f'<rect x="{cx}" y="114" width="{w}" height="44" fill="{fill}" stroke="#0f172a" stroke-width="2.2"/>')
+        parts.append(f'<rect x="{cx}" y="88" width="{w}" height="38" fill="{fill}" stroke="#0f172a" stroke-width="2.2"/>')
         if lbl != "GAP":
-            parts.append(f'<text x="{cx + w/2:.1f}" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">{lbl}</text>')
-            # screw count badges above B3
-            parts.append(f'<text x="{cx + w/2:.1f}" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">×{cnt}</text>')
+            parts.append(f'<text x="{cx + w/2:.1f}" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#0f172a">{lbl}</text>')
+            parts.append(f'<text x="{cx + w/2:.1f}" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#b91c1c">×{cnt}</text>')
         cx += w
-    parts.append('<text x="380" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#b91c1c">12× #10 (F→B2)  +  12× #10 (B3→F)  •  ALL 4 GAPS = 1-5/8&quot;!</text>')
-    # Bottom zoom inset: stop screws inside slot
-    parts.append('<rect x="116" y="262" width="528" height="114" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/>')
-    parts.append('<rect x="150" y="278" width="44" height="84" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>')
-    parts.append('<rect x="194" y="278" width="48" height="84" fill="#ffffff" stroke="#15803d" stroke-width="2"/>')
-    parts.append('<rect x="242" y="278" width="44" height="84" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>')
-    parts.append('<circle cx="204" cy="348" r="5" fill="#15803d"/>')
-    parts.append('<circle cx="232" cy="348" r="5" fill="#15803d"/>')
-    parts.append('<text x="456" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#065f46">TABLE-PLUG STOP SCREWS (8× #8)</text>')
-    parts.append('<text x="456" y="328" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">3-5/8&quot; down inside each slot</text>')
-    parts.append('<text x="456" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#15803d">Leave 1/4&quot; head sticking out!</text>')
-    return _svg("s16", "Raised spacer layout, backer rail B3, and 8 slot stop screws", "".join(parts))
+    parts.append('<text x="380" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#b91c1c">12× #10 (F→B2)  +  12× #10 (B3→F)  •  ALL 4 GAPS = 1-5/8&quot;!</text>')
+    # BOTTOM LEFT: SIDE (Y-Z) CROSS-SECTION showing +3/4" raise & wide 3-1/2" faces together!
+    parts.append('<rect x="34" y="214" width="388" height="162" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>')
+    parts.append('<text x="228" y="234" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">SIDE (Y–Z) SECTION: WIDE 3-1/2&quot; FACES</text>')
+    parts.append('<rect x="114" y="268" width="40" height="82" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>')
+    parts.append('<rect x="154" y="246" width="40" height="82" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/>')
+    parts.append('<rect x="194" y="246" width="40" height="82" fill="#fef08a" stroke="#15803d" stroke-width="2.4"/>')
+    # 3/4" scrap ply shim underneath F and B3
+    parts.append('<rect x="154" y="328" width="80" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,2"/>')
+    parts.append('<text x="194" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="900" fill="#0f172a">3/4&quot; PLY</text>')
+    parts.append('<text x="134" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#0f172a">B2</text>')
+    parts.append('<text x="174" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#0f172a">F</text>')
+    parts.append('<text x="214" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#14532d">B3</text>')
+    # Screw arrows
+    parts.append('<line x1="286" y1="282" x2="128" y2="282" stroke="#b91c1c" stroke-width="2.6" marker-end="url(#s16rarr)"/>')
+    parts.append('<text x="348" y="280" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">1) F → B2</text>')
+    parts.append('<text x="348" y="293" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">2) B3 → F</text>')
+    parts.append('<text x="348" y="316" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#15803d">2-3/4&quot; overlap</text>')
+    parts.append('<text x="348" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#475569">All 1-1/2&quot; thick</text>')
+    parts.append(_dim("s16", 94, 246, 94, 268, "+3/4&quot;", 88, 260, "#15803d", 9.5, "end"))
+    # BOTTOM RIGHT: slot stop screws inset
+    parts.append('<rect x="440" y="214" width="288" height="162" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/>')
+    parts.append('<rect x="462" y="250" width="26" height="104" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>')
+    parts.append('<rect x="488" y="250" width="40" height="104" fill="#ffffff" stroke="#15803d" stroke-width="2"/>')
+    parts.append('<rect x="528" y="250" width="26" height="104" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>')
+    parts.append('<circle cx="496" cy="336" r="5" fill="#15803d"/>')
+    parts.append('<circle cx="520" cy="336" r="5" fill="#15803d"/>')
+    parts.append('<text x="584" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#065f46">STOP SCREWS (8× #8)</text>')
+    parts.append('<text x="640" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#0f172a">3-5/8&quot; DOWN</text>')
+    parts.append('<text x="640" y="304" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">on 3-1/2&quot; inner</text>')
+    parts.append('<text x="640" y="320" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">slot walls</text>')
+    parts.append('<text x="640" y="344" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d">1/4&quot; head sticks out</text>')
+    return _svg("s16", "Spacer layout, side cross-section showing F and B3 raised 3/4 inch on scrap ply against B2, and slot stop screws", "".join(parts))
 
 
 def _svg_17_deck_cover() -> str:
@@ -690,35 +859,47 @@ def _svg_17_deck_cover() -> str:
 
 def _svg_18_deck_screws() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">GLUE + 36× #8 × 1-3/4&quot; (3/4&quot; IN FROM EDGES)</text>'
-        '<rect x="74" y="74" width="612" height="236" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>'
-        # Joist lines
+        '<text x="380" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">GLUE + 36× #8 × 1-3/4&quot; DOWN INTO 1-1/2&quot; TOP EDGES</text>'
+        # Left: top-down screw layout
+        '<rect x="40" y="66" width="456" height="236" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>'
         + "".join(
-            f'<line x1="{x}" y1="74" x2="{x}" y2="310" stroke="#92400e" stroke-width="2" stroke-dasharray="6,5"/>'
-            for x in [202, 322, 442, 562]
+            f'<line x1="{x}" y1="66" x2="{x}" y2="302" stroke="#92400e" stroke-width="2" stroke-dasharray="6,5"/>'
+            for x in [136, 226, 316, 406]
         )
-        # 9 front + 9 rear
         + "".join(
-            f'<circle cx="{x}" cy="92" r="5.5" fill="#15803d"/>'
-            f'<circle cx="{x}" cy="292" r="5.5" fill="#15803d"/>'
-            for x in [98, 168, 238, 308, 380, 452, 522, 592, 662]
+            f'<circle cx="{x}" cy="84" r="5" fill="#15803d"/>'
+            f'<circle cx="{x}" cy="284" r="5" fill="#15803d"/>'
+            for x in [60, 112, 164, 216, 268, 320, 372, 424, 476]
         )
-        # 3 each side (top/bottom already drawn, add 3 inner)
         + "".join(
-            f'<circle cx="92" cy="{y}" r="5.5" fill="#15803d"/>'
-            f'<circle cx="668" cy="{y}" r="5.5" fill="#15803d"/>'
-            for y in [140, 192, 244]
+            f'<circle cx="58" cy="{y}" r="5" fill="#15803d"/>'
+            f'<circle cx="478" cy="{y}" r="5" fill="#15803d"/>'
+            for y in [134, 184, 234]
         )
-        # 3 into each of 4 joists
         + "".join(
-            f'<circle cx="{x}" cy="{y}" r="5.5" fill="#15803d"/>'
-            for x in [202, 322, 442, 562]
-            for y in [140, 192, 244]
+            f'<circle cx="{x}" cy="{y}" r="5" fill="#15803d"/>'
+            for x in [136, 226, 316, 406]
+            for y in [134, 184, 234]
         )
-        + '<text x="380" y="346" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#15803d">9 FRONT  +  9 BACK  +  6 SIDES  +  12 JOISTS  =  36</text>'
-        + '<text x="380" y="370" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#475569">Hidden under cushion — no wood filler needed!</text>'
+        + '<text x="268" y="334" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#15803d">9 FRONT + 9 BACK + 6 SIDES + 12 JOISTS = 36</text>'
+        + '<text x="268" y="358" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#475569">Hidden under cushion — no wood filler needed!</text>'
+        # RIGHT: SIDE EDGE CALLOUT
+        + '<rect x="518" y="54" width="218" height="274" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(627, 78, "SIDE EDGE CALLOUT", "#fde68a")
+        + '<rect x="546" y="138" width="162" height="24" fill="#fde68a" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="572" y="162" width="52" height="84" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="624" y="162" width="52" height="84" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<text x="655" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#0f172a">[G] 3/4&quot; PLY</text>'
+        + '<text x="598" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#0f172a">B1</text>'
+        + '<text x="650" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#9a3412">C</text>'
+        # Screw driven straight down
+        + '<line x1="598" y1="118" x2="598" y2="196" stroke="#15803d" stroke-width="3.2" marker-end="url(#s18garr)"/>'
+        + '<text x="627" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#15803d">DRILL ↓ 3/4&quot; IN</text>'
+        + _dim("s18", 572, 260, 676, 260, "3&quot; (B1+C)", 624, 276, "#0f172a", 10)
+        + '<text x="627" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#475569">D / B2 / E edges:</text>'
+        + '<text x="627" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">1-1/2&quot; wide (center!)</text>'
     )
-    return _svg("s18", "36 screw positions for gluing and screwing seat deck G", body)
+    return _svg("s18", "Seat deck G top-down 36 screw layout and side edge callout showing screws going down into 1.5 inch top edges", body)
 
 
 def _svg_19_aprons_cover() -> str:
@@ -746,57 +927,96 @@ def _svg_19_aprons_cover() -> str:
 
 def _svg_20_h2_and_i() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">PRE-DRILL 1/8&quot; + SINK 1/8&quot; DEEP  •  24× #8 × 1-3/4&quot;</text>'
-        # Left card: H2 rear flush
-        '<rect x="30" y="60" width="336" height="304" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
-        + _tag(198, 86, "1. REAR [H2]  78-1/2&quot;", "#ede9fe")
-        + '<rect x="54" y="136" width="288" height="90" fill="#ddd6fe" stroke="#0f172a" stroke-width="2.8"/>'
-        + '<line x1="48" y1="136" x2="348" y2="136" stroke="#15803d" stroke-width="3" stroke-dasharray="6,4"/>'
-        + '<text x="198" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#15803d">TOP FLUSH (0&quot; LIP!)</text>'
+        '<text x="380" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">1×6 APRONS (3/4&quot;×5-1/2&quot;)  •  DRILL OUTER 5-1/2&quot; FACE  •  24× #8</text>'
+        # Left card: H2 rear flush + mini side section
+        '<rect x="24" y="48" width="344" height="328" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(196, 72, "1. REAR [H2]  78-1/2&quot;", "#ede9fe")
+        + '<rect x="44" y="114" width="212" height="78" fill="#ddd6fe" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<line x1="38" y1="114" x2="262" y2="114" stroke="#15803d" stroke-width="3" stroke-dasharray="6,4"/>'
+        + '<text x="150" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#15803d">TOP FLUSH (0&quot; LIP)</text>'
         + "".join(
-            f'<circle cx="{x}" cy="158" r="5" fill="#15803d"/><circle cx="{x}" cy="204" r="5" fill="#15803d"/>'
-            for x in [78, 138, 198, 258, 318]
+            f'<circle cx="{x}" cy="134" r="4.5" fill="#15803d"/><circle cx="{x}" cy="166" r="4.5" fill="#15803d"/>'
+            for x in [62, 106, 150, 194, 238]
         )
-        + '<text x="198" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">5 PAIRS = 10× #8 → [B3]</text>'
-        + '<text x="198" y="294" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#475569">Between side aprons</text>'
-        # Right card: I sides +1" lip
-        + '<rect x="394" y="60" width="336" height="304" rx="10" fill="#faf5ff" stroke="#0f172a" stroke-width="2.4"/>'
-        + _tag(562, 86, "2. SIDES [I] ×2  28-1/4&quot;", "#ddd6fe")
-        + '<rect x="422" y="136" width="280" height="90" fill="#c4b5fd" stroke="#0f172a" stroke-width="2.8"/>'
-        + '<rect x="434" y="226" width="44" height="58" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.2"/>'
-        + '<rect x="646" y="226" width="44" height="58" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.2"/>'
-        + '<line x1="416" y1="156" x2="708" y2="156" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,4"/>'
-        + '<text x="562" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#b91c1c">+1&quot; LIP ABOVE DECK!</text>'
+        # Mini side cross-section for H2
+        + '<rect x="272" y="114" width="18" height="106" fill="#ddd6fe" stroke="#0f172a" stroke-width="2"/>'
+        + '<rect x="290" y="114" width="36" height="68" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>'
+        + '<text x="308" y="177" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#0f172a">B3</text>'
+        + '<text x="308" y="109" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#0f172a">3-1/2&quot;</text>'
+        + '<line x1="256" y1="132" x2="310" y2="132" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#s20rarr)"/>'
+        + '<line x1="256" y1="160" x2="310" y2="160" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#s20rarr)"/>'
+        + '<text x="332" y="135" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">1&quot;</text>'
+        + '<text x="332" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">2-1/2&quot;</text>'
+        + '<text x="281" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#475569">2&quot; hangs below</text>'
+        + '<text x="196" y="276" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#0f172a">5 PAIRS = 10× #8 → [B3]</text>'
+        + '<text x="196" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Screws 1&quot; &amp; 2-1/2&quot; down from TOP edge</text>'
+        + '<text x="196" y="324" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#15803d">Pre-drill 1/8&quot; + sink 1/8&quot; deep</text>'
+        + '<text x="196" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#581c87">H2 face: 3/4&quot; thick × 5-1/2&quot; tall</text>'
+        # Right card: I sides +1" lip + mini side section
+        + '<rect x="386" y="48" width="350" height="328" rx="10" fill="#faf5ff" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(561, 72, "2. SIDES [I] ×2  28-1/4&quot;", "#ddd6fe")
+        + '<rect x="404" y="114" width="212" height="78" fill="#c4b5fd" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="412" y="192" width="38" height="44" fill="#e9d5ff" stroke="#0f172a" stroke-width="2"/>'
+        + '<rect x="570" y="192" width="38" height="44" fill="#e9d5ff" stroke="#0f172a" stroke-width="2"/>'
+        + '<line x1="398" y1="128" x2="620" y2="128" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,4"/>'
+        + '<text x="510" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#b91c1c">+1&quot; LIP ABOVE 3/4&quot; DECK</text>'
         + "".join(
-            f'<circle cx="{x}" cy="{y}" r="5" fill="#15803d"/>'
-            for x, y in [(438, 162), (438, 206), (512, 184), (562, 184), (612, 184), (686, 162), (686, 206)]
+            f'<circle cx="{x}" cy="{y}" r="4.5" fill="#15803d"/>'
+            for x, y in [(418, 146), (418, 174), (478, 160), (510, 160), (542, 160), (602, 146), (602, 174)]
         )
-        + '<text x="562" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">7 / SIDE = 14× #8</text>'
-        + '<text x="562" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#15803d">Rest bottom on outer leg sleeves!</text>'
+        # Mini side cross-section for I
+        + '<rect x="634" y="114" width="18" height="106" fill="#c4b5fd" stroke="#0f172a" stroke-width="2"/>'
+        + '<rect x="652" y="132" width="34" height="16" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>'
+        + '<rect x="652" y="148" width="34" height="68" fill="#bbf7d0" stroke="#0f172a" stroke-width="2"/>'
+        + '<text x="669" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#0f172a">D</text>'
+        + '<line x1="618" y1="156" x2="672" y2="156" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#s20rarr)"/>'
+        + '<line x1="618" y1="184" x2="672" y2="184" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#s20rarr)"/>'
+        + '<text x="692" y="159" font-family="JetBrains Mono, monospace" font-size="9" font-weight="900" fill="#b91c1c">2-1/4&quot;</text>'
+        + '<text x="692" y="187" font-family="JetBrains Mono, monospace" font-size="9" font-weight="900" fill="#b91c1c">3-3/4&quot;</text>'
+        + '<text x="652" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#581c87">on 1/4&quot; sleeve</text>'
+        + '<text x="561" y="276" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#0f172a">7 / SIDE = 14× #8</text>'
+        + '<text x="561" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#475569">2-1/4&quot; &amp; 3-3/4&quot; down from TOP edge</text>'
+        + '<text x="561" y="324" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#15803d">Rear end: 3/4&quot; in → B3 (1-1/2&quot; end)</text>'
+        + '<text x="561" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#581c87">I face: 3/4&quot; thick × 5-1/2&quot; tall</text>'
     )
-    return _svg("s20", "Attach rear apron H2 flush and side aprons I with 1 inch lip", body)
+    return _svg("s20", "Attach rear apron H2 flush and side aprons I with side cross-sections showing exact screw heights down from top edge", body)
 
 
 def _svg_21_h1_front() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">FRONT APRON [H1] (80&quot;)  •  12× #8 × 1-3/4&quot; (PRE-DRILL &amp; SINK 1/8&quot;)</text>'
-        '<rect x="64" y="102" width="632" height="106" fill="#c4b5fd" stroke="#0f172a" stroke-width="3"/>'
-        # Front leg sleeves right underneath at Z=12.75
-        '<rect x="78" y="208" width="54" height="86" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.6"/>'
-        '<rect x="628" y="208" width="54" height="86" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.6"/>'
-        # Deck reference line (+1" lip)
-        '<line x1="56" y1="126" x2="704" y2="126" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="6,4"/>'
-        '<text x="380" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">+1&quot; CUSHION LIP  (REST ON FRONT LEG SLEEVES)</text>'
-        # 12 screws (2 per end into legs + 4 vertical pairs along B1)
+        '<text x="380" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">FRONT APRON [H1] (80&quot; × 5-1/2&quot;)  •  12× #8 × 1-3/4&quot;</text>'
+        # Left: front elevation
+        '<rect x="34" y="102" width="464" height="106" fill="#c4b5fd" stroke="#0f172a" stroke-width="3"/>'
+        '<rect x="44" y="208" width="44" height="82" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.4"/>'
+        '<rect x="444" y="208" width="44" height="82" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.4"/>'
+        '<line x1="28" y1="122" x2="504" y2="122" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="6,4"/>'
+        '<text x="266" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#b91c1c">+1&quot; LIP  •  DRILL OUTER 5-1/2&quot; FACE</text>'
         + "".join(
-            f'<circle cx="{x}" cy="138" r="6" fill="#15803d"/><circle cx="{x}" cy="186" r="6" fill="#15803d"/>'
-            for x in [92, 206, 322, 438, 554, 668]
+            f'<circle cx="{x}" cy="144" r="5.5" fill="#15803d"/><circle cx="{x}" cy="178" r="5.5" fill="#15803d"/>'
+            for x in [58, 141, 224, 307, 390, 474]
         )
-        + _dim("s21", 64, 240, 92, 240, "1-1/2&quot;", 78, 258, "#0f172a", 12)
-        + '<text x="380" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">OVERLAPS SIDES [I]  •  2×6 PAIRS = 12 SCREWS</text>'
-        + '<text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#15803d">Rest bottom edge right on top of front leg sleeves (Z = 12-3/4&quot;)</text>'
+        + _dim("s21", 34, 224, 58, 224, "1-1/2&quot;", 46, 240, "#0f172a", 10)
+        + _dim("s21", 474, 224, 498, 224, "1-1/2&quot;", 486, 240, "#0f172a", 10)
+        + '<text x="266" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#0f172a">OVERLAPS [I] 3/4&quot; ENDS  •  6 PAIRS = 12</text>'
+        + '<text x="266" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">Rest bottom on front leg sleeves (Z = 12-3/4&quot;)  •  Pre-drill &amp; sink 1/8&quot;</text>'
+        # RIGHT: SIDE (Y-Z) CROSS-SECTION
+        + '<rect x="520" y="54" width="218" height="270" rx="10" fill="#faf5ff" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(629, 78, "SIDE (Y–Z) SECTION", "#ede9fe")
+        + '<rect x="572" y="106" width="20" height="122" fill="#c4b5fd" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="592" y="128" width="44" height="16" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>'
+        + '<rect x="592" y="144" width="44" height="72" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="578" y="228" width="14" height="62" fill="#e9d5ff" stroke="#0f172a" stroke-width="2"/>'
+        + '<rect x="592" y="216" width="44" height="74" fill="#93c5fd" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<text x="614" y="207" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">B1</text>'
+        + '<text x="614" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#0f172a">LEG</text>'
+        + '<line x1="538" y1="156" x2="622" y2="156" stroke="#b91c1c" stroke-width="2.6" marker-end="url(#s21rarr)"/>'
+        + '<line x1="538" y1="188" x2="622" y2="188" stroke="#b91c1c" stroke-width="2.6" marker-end="url(#s21rarr)"/>'
+        + '<text x="646" y="159" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">2-1/4&quot; ↓</text>'
+        + '<text x="646" y="191" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">3-3/4&quot; ↓</text>'
+        + '<text x="629" y="308" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#581c87">H1: 3/4&quot; × 5-1/2&quot;</text>'
+        + '<text x="692" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#b91c1c">+1&quot; lip</text>'
     )
-    return _svg("s21", "Attach 80 inch front apron H1 overlapping sides with 12 screws", body)
+    return _svg("s21", "Front apron H1 elevation and side cross-section showing 12 screws through outer 5.5 inch face into front legs and B1", body)
 
 
 def _svg_22_backrest_cover() -> str:
@@ -836,16 +1056,19 @@ def _svg_23_cut_k() -> str:
         # Bottom edge mark 17-7/8" (Back)
         + _dim("s23", 64, 272, 472, 272, "17-7/8&quot; (BACK EDGE)", 268, 294, "#b91c1c", 14)
         # Peg thickness 1-7/16"
-        + _dim("s23", 516, 120, 516, 174, "1-7/16&quot; PEG", 528, 152, "#15803d", 13, "start")
+        + _dim("s23", 514, 120, 514, 174, "1-7/16&quot;", 480, 152, "#15803d", 9.5, "end")
         # Rear ledge 2-1/8"
-        + _dim("s23", 516, 174, 516, 246, "2-1/8&quot; LEDGE", 528, 214, "#0f172a", 13, "start")
-        # Peg length 3-1/2"
-        + _dim("s23", 494, 152, 604, 152, "3-1/2&quot;", 549, 144, "#0f172a", 12)
+        + _dim("s23", 516, 174, 516, 246, "2-1/8&quot;", 524, 214, "#0f172a", 11.5, "start")
+        + '<text x="524" y="228" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#475569">LEDGE</text>'
+        # Peg length 3-1/2" above waste box
+        + _dim("s23", 494, 106, 604, 106, "3-1/2&quot; PEG", 549, 98, "#15803d", 11.5)
         # Waste X
-        + '<rect x="528" y="122" width="74" height="50" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="1.6"/>'
-        + '<text x="565" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#b91c1c">CUT OFF</text>'
+        + '<rect x="528" y="122" width="74" height="50" fill="#fee2e2" fill-opacity="0.85" stroke="#b91c1c" stroke-width="1.8"/>'
+        + '<text x="565" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="900" fill="#b91c1c">CUT OFF</text>'
         # Square top label
-        + '<text x="86" y="188" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">TOP (0&quot;)</text>'
+        + '<text x="78" y="148" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#0f172a">TOP (0&quot;)</text>'
+        + '<text x="279" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#9a3412">2×4 FLAT FACE: 3-1/2&quot; WIDE × 22&quot; LONG</text>'
+        + '<text x="279" y="212" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#475569">(1-1/2&quot; thick  •  1-7/16&quot; + 2-1/8&quot; = 3-1/2&quot;)</text>'
         + '<rect x="116" y="318" width="528" height="52" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.4"/>'
         + '<text x="380" y="342" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#15803d">BOTH LONG 2×4 EDGES STAY UNCUT!</text>'
         + '<text x="380" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Use speed square 90° to angled line to draw the 3-1/2&quot; peg.</text>'
@@ -855,29 +1078,48 @@ def _svg_23_cut_k() -> str:
 
 def _svg_24_mount_l() -> str:
     body = (
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">DROP [K] IN SLOTS  •  SPACER 2×4  •  12× #8 × 1-3/4&quot;</text>'
-        # Rear deck line + flat 2x4 spacer
-        '<line x1="72" y1="306" x2="688" y2="306" stroke="#0f172a" stroke-width="3.6"/>'
-        '<rect x="92" y="256" width="576" height="50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6,4"/>'
-        '<text x="380" y="287" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="900" fill="#475569">SCRAP 2×4 SPACER (3-1/2&quot;)</text>'
-        # 2 panels resting on spacer
-        '<rect x="90" y="86" width="282" height="170" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>'
-        '<rect x="388" y="86" width="282" height="170" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>'
-        # Center 3/8" gap
-        + _dim("s24", 372, 72, 388, 72, "3/8&quot;", 380, 62, "#b91c1c", 13)
-        # 4 upright outlines behind panels
+        '<text x="380" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">DROP [K] IN SLOTS  •  SPACER 2×4  •  12× #8 × 1-3/4&quot;</text>'
+        # Left: Front view of L1 & L2 sitting on scrap 2x4 spacer
+        '<line x1="36" y1="302" x2="478" y2="302" stroke="#0f172a" stroke-width="3.6"/>'
+        '<rect x="44" y="254" width="426" height="48" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6,4"/>'
+        '<text x="257" y="283" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#475569">SCRAP 2×4 ON EDGE (3-1/2&quot; TALL)</text>'
+        '<rect x="44" y="88" width="206" height="166" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>'
+        '<rect x="264" y="88" width="206" height="166" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>'
+        + _dim("s24", 250, 74, 264, 74, "3/8&quot;", 257, 65, "#b91c1c", 12)
         + "".join(
-            f'<rect x="{x}" y="86" width="24" height="170" fill="#fb923c" fill-opacity="0.35" stroke="#9a3412" stroke-width="2" stroke-dasharray="5,3"/>'
-            f'<circle cx="{x + 12}" cy="112" r="5.5" fill="#15803d"/>'
-            f'<circle cx="{x + 12}" cy="171" r="5.5" fill="#15803d"/>'
-            f'<circle cx="{x + 12}" cy="230" r="5.5" fill="#15803d"/>'
-            for x in [136, 304, 430, 598]
+            f'<rect x="{x}" y="88" width="18" height="166" fill="#fb923c" fill-opacity="0.38" stroke="#9a3412" stroke-width="2" stroke-dasharray="5,3"/>'
+            f'<circle cx="{x + 9}" cy="112" r="5" fill="#15803d"/>'
+            f'<circle cx="{x + 9}" cy="171" r="5" fill="#15803d"/>'
+            f'<circle cx="{x + 9}" cy="230" r="5" fill="#15803d"/>'
+            for x in [78, 198, 298, 418]
         )
-        + _dim("s24", 72, 86, 72, 112, "2&quot;", 60, 104, "#15803d", 13, "end")
-        + _dim("s24", 72, 230, 72, 256, "2&quot;", 60, 248, "#15803d", 13, "end")
-        + '<text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Pre-drill 1/8&quot; centered on 1-1/2&quot; upright edge  •  Sink 1/8&quot; &amp; fill!</text>'
+        + _dim("s24", 30, 88, 30, 112, "2&quot;", 22, 104, "#15803d", 11.5, "end")
+        + _dim("s24", 30, 230, 30, 254, "2&quot;", 22, 246, "#15803d", 11.5, "end")
+        + '<text x="257" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Pre-drill 1/8&quot; dead-center (3/4&quot;) into [K]&apos;s 1-1/2&quot; edge  •  Sink 1/8&quot;</text>'
+        # RIGHT: SIDE (Y-Z) + TOP-DOWN INSET
+        + '<rect x="502" y="52" width="236" height="278" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(620, 74, "SIDE &amp; TOP INSET", "#fed7aa")
+        # Side section
+        + '<rect x="564" y="102" width="16" height="106" fill="#fed7aa" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<rect x="580" y="102" width="54" height="106" fill="#fb923c" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<rect x="564" y="208" width="16" height="32" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="3,2"/>'
+        + '<text x="614" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#0f172a">[K]</text>'
+        + '<text x="607" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#7c2d12">3-1/2&quot; F–B</text>'
+        + '<line x1="518" y1="122" x2="606" y2="122" stroke="#15803d" stroke-width="2.8" marker-end="url(#s24garr)"/>'
+        + '<line x1="518" y1="158" x2="606" y2="158" stroke="#15803d" stroke-width="2.8" marker-end="url(#s24garr)"/>'
+        + '<line x1="518" y1="194" x2="606" y2="194" stroke="#15803d" stroke-width="2.8" marker-end="url(#s24garr)"/>'
+        + '<text x="676" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="900" fill="#0f172a">3/4&quot; [L]</text>'
+        + '<text x="676" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#475569">front face</text>'
+        + '<text x="676" y="226" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#475569">3-1/2&quot; spacer</text>'
+        # Top-down mini badge showing 1-1/2" edge forward
+        + '<line x1="518" y1="248" x2="722" y2="248" stroke="#cbd5e1" stroke-width="1.6"/>'
+        + '<rect x="572" y="258" width="96" height="14" fill="#fed7aa" stroke="#0f172a" stroke-width="1.8"/>'
+        + '<rect x="606" y="272" width="28" height="36" fill="#fb923c" stroke="#0f172a" stroke-width="1.8"/>'
+        + '<text x="620" y="320" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#9a3412">TOP: 1-1/2&quot; EDGE FORWARD</text>'
+        + '<text x="556" y="295" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#15803d">center</text>'
+        + '<line x1="560" y1="292" x2="604" y2="274" stroke="#15803d" stroke-width="1.6"/>'
     )
-    return _svg("s24", "Mount backrest panels L onto uprights K using scrap 2x4 spacer", body)
+    return _svg("s24", "Front layout and side/top-down inset showing L panels screwed centered into K 1.5 inch narrow forward edge", body)
 
 
 def _svg_25_finish_cover() -> str:
@@ -969,20 +1211,21 @@ def _svg_cut_p1_legs() -> str:
         '<text x="380" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#92400e">GRAB 4× 2×4 (8 ft)  •  90° CUTS  •  LABEL GREEN LEFTOVERS!</text>'
     ]
     for i, (num, segs) in enumerate(rows):
-        y = 66 + i * 74
-        parts.append(f'<text x="26" y="{y + 32}" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">{num}</text>')
-        parts.append(f'<rect x="74" y="{y}" width="654" height="50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
+        y = 58 + i * 64
+        parts.append(f'<text x="26" y="{y + 28}" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">{num}</text>')
+        parts.append(f'<rect x="74" y="{y}" width="654" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
         cx = 74
         for idx, (lbl, w, fill) in enumerate(segs):
             stroke_c = "#15803d" if fill == "#dcfce7" else "#0f172a"
-            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="50" fill="{fill}" stroke="{stroke_c}" stroke-width="2.4"/>')
+            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="44" fill="{fill}" stroke="{stroke_c}" stroke-width="2.4"/>')
             if idx > 0:
-                parts.append(f'<line x1="{cx}" y1="{y - 8}" x2="{cx}" y2="{y + 58}" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>')
+                parts.append(f'<line x1="{cx}" y1="{y - 7}" x2="{cx}" y2="{y + 51}" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>')
             fs = 15 if w >= 220 else (10.5 if w >= 85 else 9.5)
             txt_c = "#14532d" if fill == "#dcfce7" else "#0f172a"
-            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="{txt_c}">{lbl}</text>')
+            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 27}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="{txt_c}">{lbl}</text>')
             cx += w
-    parts.append('<text x="380" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">Write SAVE-A, SAVE-B, SAVE-C on the green leftovers — used in Steps 2 &amp; 3!</text>')
+    parts.append('<text x="292" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#15803d">Label green leftovers SAVE-A, SAVE-B, SAVE-C (Steps 2 &amp; 3)!</text>')
+    parts.append(_xsec_badge(696, 360, 16, 28, "2×4 SECTION", "1-1/2&quot; × 3-1/2&quot;", "#93c5fd"))
     return _svg("cp1l", "Cut 4 2x4 boards into 5 A1 and 5 A2 leg plies and label SAVE-A B C leftovers", "".join(parts))
 
 
@@ -1017,12 +1260,13 @@ def _svg_cut_p1_sleeves() -> str:
         '<text x="473" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#15803d">SPARE</text>'
         '<text x="694" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#15803d">= 20</text>'
 
-        '<rect x="92" y="268" width="576" height="94" rx="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="2.4"/>'
-        '<rect x="118" y="316" width="210" height="24" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>'
-        '<rect x="118" y="305" width="210" height="11" fill="#e9d5ff" stroke="#0f172a" stroke-width="1.8"/>'
-        '<rect x="118" y="294" width="210" height="11" fill="#f3e8ff" stroke="#0f172a" stroke-width="1.8"/>'
-        '<text x="492" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#0f172a">Stack 2–3 on scrap 2×4</text>'
-        '<text x="492" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#581c87">Clamp speed square guide • depth 1/8&quot; below stack</text>'
+        '<rect x="34" y="268" width="512" height="94" rx="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="2.4"/>'
+        '<rect x="52" y="316" width="166" height="24" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>'
+        '<rect x="52" y="305" width="166" height="11" fill="#e9d5ff" stroke="#0f172a" stroke-width="1.8"/>'
+        '<rect x="52" y="294" width="166" height="11" fill="#f3e8ff" stroke="#0f172a" stroke-width="1.8"/>'
+        '<text x="382" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#0f172a">Stack 2–3 on scrap 2×4</text>'
+        '<text x="382" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#581c87">Clamp square guide • depth 1/8&quot; below</text>'
+        + _xsec_badge(696, 315, 6, 28, "BASSWOOD [P]", "1/4&quot; × 3-1/2&quot;", "#f3e8ff", "#7e22ce")
     )
     return _svg("cp1p", "Cut 7 Basswood boards into 20 quarter-inch leg sleeves at 12-3/8 inches", body)
 
@@ -1038,20 +1282,21 @@ def _svg_cut_p2_frame() -> str:
         '<text x="380" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#92400e">GRAB SAVE-B + 3 NEW 2×4s (#5, #6, #7)  •  90° CUTS</text>'
     ]
     for i, (num, bw, segs) in enumerate(rows):
-        y = 66 + i * 74
-        parts.append(f'<text x="18" y="{y + 32}" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">{num}</text>')
-        parts.append(f'<rect x="102" y="{y}" width="{bw}" height="50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
+        y = 58 + i * 64
+        parts.append(f'<text x="18" y="{y + 28}" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">{num}</text>')
+        parts.append(f'<rect x="102" y="{y}" width="{bw}" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
         cx = 102
         for idx, (lbl, w, fill) in enumerate(segs):
             stroke_c = "#15803d" if fill == "#dcfce7" else "#0f172a"
-            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="50" fill="{fill}" stroke="{stroke_c}" stroke-width="2.4"/>')
+            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="44" fill="{fill}" stroke="{stroke_c}" stroke-width="2.4"/>')
             if idx > 0:
-                parts.append(f'<line x1="{cx}" y1="{y - 8}" x2="{cx}" y2="{y + 58}" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>')
+                parts.append(f'<line x1="{cx}" y1="{y - 7}" x2="{cx}" y2="{y + 51}" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>')
             fs = 14 if w >= 160 else (11.5 if w >= 110 else 10)
             txt_c = "#14532d" if fill == "#dcfce7" else "#0f172a"
-            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="{txt_c}">{lbl}</text>')
+            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 27}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="{txt_c}">{lbl}</text>')
             cx += w
-    parts.append('<text x="380" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">Write SAVE-D, SAVE-E, SAVE-F on the green leftovers — used next in Section 03!</text>')
+    parts.append('<text x="292" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#15803d">Label green leftovers SAVE-D, SAVE-E, SAVE-F (Section 03)!</text>')
+    parts.append(_xsec_badge(696, 360, 16, 28, "2×4 SECTION", "1-1/2&quot; × 3-1/2&quot;", "#fef08a"))
     return _svg("cp2f", "Cut frame rails B1 B2 C and 4 joists E and save offcuts D E F", "".join(parts))
 
 
@@ -1079,25 +1324,27 @@ def _svg_cut_p3_slots() -> str:
             parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="#0f172a">{lbl}</text>')
             cx += w
     parts.append('<text x="380" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Uses up 100% of your 7 framing 2×4s — only #8 remains for the backrest!</text>')
+    parts.append(_xsec_badge(696, 340, 16, 28, "2×4 SECTION", "1-1/2&quot; × 3-1/2&quot;", "#bbf7d0"))
     return _svg("cp3s", "Cut backer rail B3, side rails D, and 5 spacers F from saved offcuts", "".join(parts))
 
 
 def _svg_cut_p4_deck() -> str:
     body = (
         '<text x="380" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#92400e">GRAB 24-1/2&quot; × 96&quot; STORE-RIPPED PLYWOOD STRIP</text>'
-        '<rect x="64" y="106" width="556" height="162" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
-        '<rect x="64" y="106" width="454" height="162" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>'
-        '<line x1="518" y1="88" x2="518" y2="286" stroke="#b91c1c" stroke-width="3.6" stroke-dasharray="7,4"/>'
-        '<text x="291" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900" fill="#0f172a">[G] SEAT DECK</text>'
-        '<text x="291" y="212" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" fill="#92400e">78-1/2&quot; × 24-1/2&quot;</text>'
-        '<text x="569" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#64748b">SCRAP</text>'
-        + _dim("cp4d", 64, 86, 518, 86, "78-1/2&quot;", 291, 76, "#0f172a", 16)
-        + _dim("cp4d", 42, 106, 42, 268, "24-1/2&quot;", 34, 192, "#0f172a", 13, "end")
+        '<rect x="96" y="106" width="524" height="162" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
+        '<rect x="96" y="106" width="424" height="162" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>'
+        '<line x1="520" y1="88" x2="520" y2="286" stroke="#b91c1c" stroke-width="3.6" stroke-dasharray="7,4"/>'
+        '<text x="308" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900" fill="#0f172a">[G] SEAT DECK</text>'
+        '<text x="308" y="212" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" fill="#92400e">78-1/2&quot; × 24-1/2&quot;</text>'
+        '<text x="570" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#64748b">SCRAP</text>'
+        + _dim("cp4d", 96, 86, 520, 86, "78-1/2&quot;", 308, 76, "#0f172a", 16)
+        + _dim("cp4d", 78, 106, 78, 268, "24-1/2&quot;", 70, 192, "#0f172a", 13, "end")
         + '<rect x="636" y="128" width="106" height="118" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/>'
         + _check_badge(689, 162, True, "")
         + '<text x="689" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="900" fill="#15803d">BLADE ON</text>'
         + '<text x="689" y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="900" fill="#15803d">WASTE SIDE</text>'
         + '<text x="380" y="336" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Just ONE straight 90° crosscut!</text>'
+        + _xsec_badge(696, 348, 28, 10, "PLYWOOD [G]", "3/4&quot; THICK", "#fde68a", "#92400e")
     )
     return _svg("cp4d", "Crosscut 24-1/2 inch plywood strip to 78-1/2 inches for seat deck G", body)
 
@@ -1126,7 +1373,8 @@ def _svg_cut_p5_aprons() -> str:
         '<text x="209" y="285" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#4c1d95">I · 28-1/4&quot;</text>'
         '<text x="403" y="285" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#4c1d95">I · 28-1/4&quot;</text>'
 
-        '<text x="380" y="358" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">All 4 straight 90° cuts — pick prettiest face outward!</text>'
+        '<text x="290" y="356" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">All 4 straight 90° cuts — pick prettiest face outward!</text>'
+        + _xsec_badge(696, 352, 9, 30, "1×6 APRONS", "3/4&quot; × 5-1/2&quot;", "#ddd6fe", "#5b21b6")
     )
     return _svg("cp5a", "Cut three 1x6 boards into front H1, rear H2, and two side aprons I", body)
 
@@ -1161,7 +1409,8 @@ def _svg_cut_p6_back() -> str:
         '<text x="488" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="900" fill="#0f172a">[L2]</text>'
         '<text x="488" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#92400e">39-1/4&quot; × 15&quot;</text>'
         '<text x="673" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#64748b">SCRAP</text>'
-        '<text x="380" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Next page notches the 4× [K] blanks — keep 4× [N] plugs for Table Mode!</text>'
+        '<text x="288" y="356" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Next page notches [K] ×4 — keep [N] plugs for Table Mode!</text>'
+        + _xsec_badge(696, 352, 16, 28, "2×4 / PLY", "1-1/2×3-1/2 | 3/4&quot;", "#fed7aa", "#9a3412")
     )
     return _svg("cp6b", "Cut 2x4 board 8 into four 22-inch K blanks and four N plugs, and 15-inch plywood strip into L1 and L2", body)
 
