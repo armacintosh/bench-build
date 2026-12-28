@@ -34,6 +34,11 @@ from v2_simplified import (
     get_v2_audit_html,
     get_v2_js_builder_snippet,
 )
+from v2_ikea_guide import (
+    get_v2_ikea_css,
+    get_v2_ikea_section_html,
+    get_v2_ikea_js,
+)
 
 # ==============================================================================
 # STAGE 1: CANONICAL ENGINEERING LOCK-IN (COPLANAR TORSION-BOX Z-STACK)
@@ -1536,6 +1541,7 @@ def build_html_part1() -> str:
     body[data-page="materials"] section.card:not([data-view*="materials"]) {{ display: none; }}
     body[data-page="blueprints"] section.card:not([data-view*="blueprints"]) {{ display: none; }}
     body[data-page="roadmap"] section.card:not([data-view*="roadmap"]) {{ display: none; }}
+    body[data-page="ikea"] section.card:not([data-view*="ikea"]) {{ display: none; }}
     body[data-page="materials"] .gs-hero,
     body[data-page="blueprints"] .gs-hero,
     body[data-page="roadmap"] .gs-hero {{
@@ -1548,10 +1554,12 @@ def build_html_part1() -> str:
     body[data-page="materials"] .edition-v2 section.card:not([data-view*="materials"]),
     body[data-page="blueprints"] .edition-v2 section.card:not([data-view*="blueprints"]),
     body[data-page="roadmap"] .edition-v2 section.card:not([data-view*="roadmap"]),
+    body[data-page="ikea"] .edition-v2 section.card:not([data-view*="ikea"]),
     body[data-page="studio"] .edition-v2 section.card:not([data-view*="studio"]),
     body[data-page="materials"] .edition-v1 section.card:not([data-view*="materials"]),
     body[data-page="blueprints"] .edition-v1 section.card:not([data-view*="blueprints"]),
     body[data-page="roadmap"] .edition-v1 section.card:not([data-view*="roadmap"]),
+    body[data-page="ikea"] .edition-v1 section.card:not([data-view*="ikea"]),
     body[data-page="studio"] .edition-v1 section.card:not([data-view*="studio"]) {{
       display: none !important;
     }}
@@ -2835,6 +2843,7 @@ def build_html_part1() -> str:
       }}
       th {{ background: #e2e8f0 !important; color: #000 !important; }}
     }}
+    {get_v2_ikea_css()}
   </style>
 </head>
 <body data-page="studio" data-edition="v2">
@@ -2871,6 +2880,7 @@ def build_html_part1() -> str:
           <a href="index.html" class="gs-nav-link active" aria-current="page" data-nav="studio" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('studio');}}">Studio &amp; 3D</a>
           <a href="materials.html" class="gs-nav-link" data-nav="materials" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('materials');}}">Materials &amp; cuts</a>
           <a href="blueprints.html" class="gs-nav-link" data-nav="blueprints" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('blueprints');}}">Blueprints</a>
+          <a href="ikea.html" class="gs-nav-link" data-nav="ikea" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('ikea');}}">IKEA guide</a>
           <a href="roadmap.html" class="gs-nav-link" data-nav="roadmap" onclick="if(window.switchSitePage){{event.preventDefault();switchSitePage('roadmap');}}">Build roadmap</a>
         </nav>
 
@@ -2916,6 +2926,9 @@ def build_html_part1() -> str:
         <button type="button" class="gs-cta-btn outline" onclick="switchSitePage('studio'); document.getElementById('video-walkthrough').scrollIntoView({{behavior:'smooth'}});">
           <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
           Watch video guide
+        </button>
+        <button type="button" class="gs-cta-btn" style="background:var(--sage); color:#fff; border-color:var(--sage);" onclick="switchSitePage('ikea')">
+          📘 IKEA tablet guide
         </button>
         <button type="button" class="gs-cta-btn outline" onclick="switchSitePage('roadmap')">
           <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
@@ -2965,6 +2978,7 @@ def build_html_part1() -> str:
           <button type="button" class="gs-tab-btn active" data-tab="studio" onclick="switchSitePage('studio')">Studio</button>
           <button type="button" class="gs-tab-btn" data-tab="materials" onclick="switchSitePage('materials')">Materials</button>
           <button type="button" class="gs-tab-btn" data-tab="blueprints" onclick="switchSitePage('blueprints')">Blueprints</button>
+          <button type="button" class="gs-tab-btn" data-tab="ikea" onclick="switchSitePage('ikea')">📘 IKEA guide</button>
           <button type="button" class="gs-tab-btn" data-tab="roadmap" onclick="switchSitePage('roadmap')">Roadmap</button>
           <button type="button" class="gs-tab-btn" data-tab="all" onclick="switchSitePage('all')">All sections</button>
         </div>
@@ -3617,10 +3631,13 @@ def build_html_part2() -> str:
     v2_bp_html = get_v2_blueprints_html()
     v2_rm_html = get_v2_roadmap_html()
     v2_fastening_html = get_v2_fastening_guide_html()
+    v2_ikea_html = get_v2_ikea_section_html()
+    v2_ikea_js = get_v2_ikea_js()
     v2_au_html = get_v2_audit_html()
     v2_js_snippet = get_v2_js_builder_snippet()
 
     return f'''
+    {v2_ikea_html}
     {v2_bp_html}
     {v2_rm_html}
     {v2_fastening_html}
@@ -4083,6 +4100,10 @@ def build_html_part2() -> str:
       <span>Cuts</span>
       <span class="nav-badge" id="badge-cuts"></span>
     </button>
+    <button type="button" class="gs-bnav-btn" data-bnav="ikea" onclick="switchSitePage('ikea')">
+      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>IKEA</span>
+    </button>
     <button type="button" class="gs-bnav-btn" data-bnav="roadmap" onclick="switchSitePage('roadmap')">
       <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
       <span>Steps</span>
@@ -4091,10 +4112,6 @@ def build_html_part2() -> str:
     <button type="button" class="gs-bnav-btn" data-bnav="blueprints" onclick="switchSitePage('blueprints')">
       <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
       <span>Plans</span>
-    </button>
-    <button type="button" class="gs-bnav-btn" data-bnav="all" onclick="switchSitePage('all')">
-      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Manual</span>
     </button>
   </nav>
 
@@ -4121,14 +4138,16 @@ def build_html_part2() -> str:
       studio: '3D CAD studio, video walkthrough & Z-stack spec',
       materials: 'Tool checklist, shopping list & SVG cut maps',
       blueprints: 'Orthographic architectural blueprints & structural audit',
+      ikea: 'IKEA-style 28-page swipeable cut & assembly tablet booklet',
       roadmap: '7-phase step-by-step assembly roadmap',
       all: 'Full manual: all 8 engineering & assembly sections'
     }};
 
     function switchSitePage(page, skipScroll = false) {{
-      const valid = ['studio', 'materials', 'blueprints', 'roadmap', 'all'];
+      const valid = ['studio', 'materials', 'blueprints', 'ikea', 'roadmap', 'all'];
       const target = valid.includes(page) ? page : 'studio';
       document.body.setAttribute('data-page', target);
+      if (target !== 'ikea') document.body.classList.remove('ikea-fullscreen');
 
       document.querySelectorAll('[data-nav]').forEach(el => {{
         const active = el.getAttribute('data-nav') === target;
@@ -4143,6 +4162,7 @@ def build_html_part2() -> str:
         el.classList.toggle('active', el.getAttribute('data-bnav') === target);
       }});
       if (typeof updateCADRenderLoop === 'function') updateCADRenderLoop();
+      if (target === 'ikea' && typeof syncIkeaOnShow === 'function') syncIkeaOnShow();
       const lbl = document.getElementById('active-view-label');
       if (lbl && GS_VIEW_TITLES[target]) lbl.textContent = GS_VIEW_TITLES[target];
 
@@ -4625,10 +4645,11 @@ def build_html_part2() -> str:
       initSVGZoom();
       initWakeLock();
       initFocusMode();
+      if (typeof initIkeaBooklet === 'function') initIkeaBooklet();
       updateShopProgress();
       const preset = window.__INITIAL_GS_PAGE;
       const hash = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (['studio', 'materials', 'blueprints', 'roadmap', 'all'].includes(hash)) {{
+      if (['studio', 'materials', 'blueprints', 'ikea', 'roadmap', 'all'].includes(hash)) {{
         switchSitePage(hash, true);
       }} else if (preset) {{
         switchSitePage(preset, true);
@@ -5570,6 +5591,7 @@ def build_html_part2() -> str:
       setBuildPhase(phaseNum);
     }}
 
+    {v2_ikea_js}
     window.addEventListener('DOMContentLoaded', initCAD);
   </script>
 </body>
@@ -5584,6 +5606,7 @@ def main():
 
     pages = [
         ("index.html", "studio"),
+        ("ikea.html", "ikea"),
         ("materials.html", "materials"),
         ("blueprints.html", "blueprints"),
         ("roadmap.html", "roadmap"),

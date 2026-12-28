@@ -511,6 +511,7 @@
     body[data-page="materials"] section.card:not([data-view*="materials"]) { display: none; }
     body[data-page="blueprints"] section.card:not([data-view*="blueprints"]) { display: none; }
     body[data-page="roadmap"] section.card:not([data-view*="roadmap"]) { display: none; }
+    body[data-page="ikea"] section.card:not([data-view*="ikea"]) { display: none; }
     body[data-page="materials"] .gs-hero,
     body[data-page="blueprints"] .gs-hero,
     body[data-page="roadmap"] .gs-hero {
@@ -523,10 +524,12 @@
     body[data-page="materials"] .edition-v2 section.card:not([data-view*="materials"]),
     body[data-page="blueprints"] .edition-v2 section.card:not([data-view*="blueprints"]),
     body[data-page="roadmap"] .edition-v2 section.card:not([data-view*="roadmap"]),
+    body[data-page="ikea"] .edition-v2 section.card:not([data-view*="ikea"]),
     body[data-page="studio"] .edition-v2 section.card:not([data-view*="studio"]),
     body[data-page="materials"] .edition-v1 section.card:not([data-view*="materials"]),
     body[data-page="blueprints"] .edition-v1 section.card:not([data-view*="blueprints"]),
     body[data-page="roadmap"] .edition-v1 section.card:not([data-view*="roadmap"]),
+    body[data-page="ikea"] .edition-v1 section.card:not([data-view*="ikea"]),
     body[data-page="studio"] .edition-v1 section.card:not([data-view*="studio"]) {
       display: none !important;
     }
@@ -1810,6 +1813,359 @@
       }
       th { background: #e2e8f0 !important; color: #000 !important; }
     }
+    
+    /* IKEA-Style Tablet Step Booklet */
+    body[data-page="ikea"] .gs-hero { display: none !important; }
+    body[data-page="ikea"] main.container { padding-top: 1rem; padding-bottom: 5.5rem; max-width: 960px; }
+    body.ikea-fullscreen .gs-header,
+    body.ikea-fullscreen .gs-view-bar,
+    body.ikea-fullscreen #sec-8,
+    body.ikea-fullscreen .gs-footer { display: none !important; }
+    body.ikea-fullscreen main.container { padding-top: 0.5rem; max-width: 100%; padding-inline: 0.65rem; }
+    body.ikea-fullscreen #sec-ikea-v2 { margin-top: 0; border-radius: 8px; padding: 0.75rem; }
+
+    .ikea-booklet {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .ikea-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .ikea-chapters {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.15rem 0;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }
+    .ikea-chapters::-webkit-scrollbar { display: none; }
+    .ikea-ch-btn {
+      flex: 0 0 auto;
+      min-block-size: 38px;
+      padding: 0.35rem 0.65rem;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--foreground);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 140ms ease-out, background 140ms ease-out;
+    }
+    .ikea-ch-btn[aria-current="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--foreground);
+      outline: 2px solid var(--sage);
+      outline-offset: 1px;
+      font-weight: 800;
+    }
+    .ikea-ch-btn:active { scale: 0.96; }
+    .ikea-fs-btn {
+      flex: 0 0 auto;
+      min-block-size: 38px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--muted);
+      color: var(--foreground);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .ikea-top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .ikea-nav-btn {
+      min-block-size: 46px;
+      min-inline-size: 108px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      border: 2px solid var(--foreground);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 130ms ease-out, background 130ms ease-out;
+    }
+    .ikea-nav-btn.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .ikea-nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .ikea-nav-btn:active:not(:disabled) { scale: 0.97; }
+    .ikea-page-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--foreground);
+      text-align: center;
+    }
+    .ikea-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      touch-action: manipulation;
+      scrollbar-width: none;
+      padding: 2px 0 4px;
+    }
+    .ikea-track::-webkit-scrollbar { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .ikea-track { scroll-behavior: smooth; }
+    }
+    .ikea-slide {
+      flex: 0 0 100%;
+      min-inline-size: 0;
+      scroll-snap-align: center;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2.5px solid #0f172a;
+      border-radius: 12px;
+      padding: 0.9rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-sizing: border-box;
+    }
+    .ikea-slide.is-cover {
+      background: #f8fafc;
+      border-width: 3px;
+    }
+    .ikea-slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .ikea-head-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-inline-size: 0;
+    }
+    .ikea-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 54px;
+      height: 44px;
+      padding: 0 0.55rem;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+    .ikea-slide.is-cover .ikea-num {
+      background: #15803d;
+      font-size: 1.05rem;
+    }
+    .ikea-slide-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    .ikea-slide-kicker {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+    }
+    .ikea-zoom-btn {
+      flex: 0 0 auto;
+      min-block-size: 38px;
+      padding: 0.3rem 0.6rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .ikea-svg-frame {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .ikea-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(56svh, 460px);
+    }
+    .ikea-caption {
+      margin: 0;
+      font-size: clamp(0.92rem, 1.9vw, 1.05rem);
+      font-weight: 800;
+      color: #0f172a;
+      background: #fef9c3;
+      border: 1.5px solid #facc15;
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      line-height: 1.3;
+    }
+    .ikea-cover-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.55rem;
+    }
+    .ikea-pill-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+    }
+    .ikea-pill-box h4 {
+      margin: 0 0 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+    }
+    .ikea-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .ikea-chip {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      border: 1.5px solid #0f172a;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .ikea-chip.hw { background: #fef08a; }
+    .ikea-chip.tool { background: #dbeafe; }
+    .ikea-slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.1rem;
+    }
+    .ikea-done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-block-size: 40px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 8px;
+      border: 1.5px solid #0f172a;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ikea-done-label:has(input:checked) {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #166534;
+    }
+    .ikea-done-label input { width: 18px; height: 18px; accent-color: #15803d; }
+    .ikea-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.25rem 0;
+    }
+    .ikea-dot {
+      min-inline-size: 24px;
+      min-block-size: 24px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .ikea-dot::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: 1.5px solid #475569;
+      transition: width 140ms ease-out, background 140ms ease-out;
+    }
+    .ikea-dot.is-done::before {
+      background: #16a34a;
+      border-color: #14532d;
+    }
+    .ikea-dot[aria-current="true"]::before {
+      width: 22px;
+      height: 11px;
+      background: #0f172a;
+      border-color: #0f172a;
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .ikea-nav-btn:focus-visible,
+    .ikea-ch-btn:focus-visible,
+    .ikea-dot:focus-visible,
+    .ikea-fs-btn:focus-visible,
+    .ikea-zoom-btn:focus-visible,
+    .ikea-track:focus-visible {
+      outline: 3px solid var(--sage);
+      outline-offset: 2px;
+    }
+    @media print {
+      body[data-page="ikea"] .ikea-topbar,
+      body[data-page="ikea"] .ikea-top-controls,
+      body[data-page="ikea"] .ikea-dots,
+      body[data-page="ikea"] .ikea-zoom-btn { display: none !important; }
+      body[data-page="ikea"] .ikea-track { display: block !important; overflow: visible !important; }
+      body[data-page="ikea"] .ikea-slide { page-break-after: always; margin-bottom: 1rem; }
+    }
+    
   </style>
 </head>
 <body data-page="materials" data-edition="v2">
@@ -1847,6 +2203,7 @@
           <a href="index.html" class="gs-nav-link active" aria-current="page" data-nav="studio" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('studio');}">Studio &amp; 3D</a>
           <a href="materials.html" class="gs-nav-link" data-nav="materials" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('materials');}">Materials &amp; cuts</a>
           <a href="blueprints.html" class="gs-nav-link" data-nav="blueprints" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('blueprints');}">Blueprints</a>
+          <a href="ikea.html" class="gs-nav-link" data-nav="ikea" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('ikea');}">IKEA guide</a>
           <a href="roadmap.html" class="gs-nav-link" data-nav="roadmap" onclick="if(window.switchSitePage){event.preventDefault();switchSitePage('roadmap');}">Build roadmap</a>
         </nav>
 
@@ -1892,6 +2249,9 @@
         <button type="button" class="gs-cta-btn outline" onclick="switchSitePage('studio'); document.getElementById('video-walkthrough').scrollIntoView({behavior:'smooth'});">
           <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
           Watch video guide
+        </button>
+        <button type="button" class="gs-cta-btn" style="background:var(--sage); color:#fff; border-color:var(--sage);" onclick="switchSitePage('ikea')">
+          📘 IKEA tablet guide
         </button>
         <button type="button" class="gs-cta-btn outline" onclick="switchSitePage('roadmap')">
           <svg class="gs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
@@ -1941,6 +2301,7 @@
           <button type="button" class="gs-tab-btn active" data-tab="studio" onclick="switchSitePage('studio')">Studio</button>
           <button type="button" class="gs-tab-btn" data-tab="materials" onclick="switchSitePage('materials')">Materials</button>
           <button type="button" class="gs-tab-btn" data-tab="blueprints" onclick="switchSitePage('blueprints')">Blueprints</button>
+          <button type="button" class="gs-tab-btn" data-tab="ikea" onclick="switchSitePage('ikea')">📘 IKEA guide</button>
           <button type="button" class="gs-tab-btn" data-tab="roadmap" onclick="switchSitePage('roadmap')">Roadmap</button>
           <button type="button" class="gs-tab-btn" data-tab="all" onclick="switchSitePage('all')">All sections</button>
         </div>
@@ -3357,6 +3718,321 @@
 
     
     <div class="edition-v2">
+    <section class="card" id="sec-ikea-v2" data-view="ikea">
+      <div class="ikea-booklet" aria-roledescription="carousel" aria-label="IKEA-style bench cut and assembly manual">
+        <div class="ikea-topbar no-print">
+          <div class="ikea-chapters" role="group" aria-label="Jump to build section">
+            <button type="button" class="ikea-ch-btn" data-ikea-jump="0" aria-current="true" onclick="ikeaGoTo(0)">00 Cuts</button><button type="button" class="ikea-ch-btn" data-ikea-jump="5" onclick="ikeaGoTo(5)">01 Legs</button><button type="button" class="ikea-ch-btn" data-ikea-jump="10" onclick="ikeaGoTo(10)">02 Frame</button><button type="button" class="ikea-ch-btn" data-ikea-jump="14" onclick="ikeaGoTo(14)">03 Slots</button><button type="button" class="ikea-ch-btn" data-ikea-jump="17" onclick="ikeaGoTo(17)">04 Deck</button><button type="button" class="ikea-ch-btn" data-ikea-jump="19" onclick="ikeaGoTo(19)">05 Aprons</button><button type="button" class="ikea-ch-btn" data-ikea-jump="22" onclick="ikeaGoTo(22)">06 Back</button><button type="button" class="ikea-ch-btn" data-ikea-jump="25" onclick="ikeaGoTo(25)">07 Finish</button>
+          </div>
+          <button type="button" class="ikea-fs-btn" id="btn-ikea-fs" onclick="toggleIkeaFullscreen()">
+            ⛶ Fullscreen
+          </button>
+        </div>
+
+        <div class="ikea-top-controls no-print">
+          <button type="button" class="ikea-nav-btn" id="ikea-btn-prev" onclick="ikeaStep(-1)" disabled>◀ Prev</button>
+          <div class="ikea-page-counter" id="ikea-page-counter">Page 1 / 28</div>
+          <button type="button" class="ikea-nav-btn primary" id="ikea-btn-next" onclick="ikeaStep(1)">Next ▶</button>
+        </div>
+
+        <div class="ikea-track" id="ikea-track" tabindex="0" role="group" aria-label="Instruction pages">
+          <article class="ikea-slide is-cover" role="group" aria-roledescription="slide" aria-label="1 of 28" data-ikea-idx="0" data-marker-name="Go to page 1: Cut All Wood (90° Only)"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">00</span><div><span class="ikea-slide-kicker">Section 00 · Cuts — What you are building</span><h3 class="ikea-slide-title">Cut All Wood (90° Only)</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(0)" aria-label="Zoom diagram for page 1">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Finished labeled lumber stacks ready for assembly" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s00arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s00rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s00garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><rect x="44" y="138" width="210" height="22" fill="#f8fafc"/><rect x="52" y="118" width="210" height="22" fill="#fef08a"/><rect x="60" y="98" width="210" height="22" fill="#f8fafc"/><rect x="68" y="78" width="210" height="22" fill="#fef08a"/><rect x="44" y="166" width="160" height="20" fill="#dbeafe"/><rect x="54" y="186" width="160" height="20" fill="#dbeafe"/></g><rect x="111.0" y="39.0" width="88.0" height="26" rx="13" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><text x="155.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">2×4  ×8</text><text x="155" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">A1 · A2 · B · C · D · E · F · K · N</text><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><rect x="330" y="102" width="190" height="24" fill="#ede9fe"/><rect x="338" y="128" width="190" height="24" fill="#ede9fe"/><rect x="346" y="154" width="120" height="24" fill="#ddd6fe"/></g><rect x="384.0" y="49.0" width="88.0" height="26" rx="13" fill="#ede9fe" stroke="#0f172a" stroke-width="2"/><text x="428.0" y="67.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">1×6  ×3</text><text x="430" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">H1 · H2 · I ×2</text><g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"><rect x="336" y="264" width="150" height="16" fill="#f3e8ff"/><rect x="342" y="280" width="150" height="16" fill="#e9d5ff"/><rect x="348" y="296" width="150" height="16" fill="#f3e8ff"/><rect x="354" y="312" width="150" height="16" fill="#e9d5ff"/></g><rect x="369.0" y="227.0" width="118.0" height="26" rx="13" fill="#f3e8ff" stroke="#0f172a" stroke-width="2"/><text x="428.0" y="245.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">1/4×4  ×20</text><text x="430" y="355" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">[P] 12-3/8&quot; ×20</text><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><rect x="572" y="96" width="144" height="106" fill="#fef3c7"/><rect x="572" y="218" width="68" height="90" fill="#fde68a"/><rect x="648" y="218" width="68" height="90" fill="#fde68a"/></g><rect x="570.0" y="49.0" width="148.0" height="26" rx="13" fill="#fde68a" stroke="#0f172a" stroke-width="2"/><text x="644.0" y="67.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">3/4&quot; PLY</text><text x="644" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">[G]</text><text x="606" y="269" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">[L1]</text><text x="682" y="269" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">[L2]</text><text x="644" y="336" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">78-1/2×24-1/2 · 39-1/4×15</text><rect x="44" y="294" width="246" height="62" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/><text x="167" y="320" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#0f172a">90° STRAIGHT CUTS ONLY</text><text x="167" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#15803d">Write part letter on each piece!</text></svg></div><div class="ikea-cover-grid"><div class="ikea-pill-box"><h4>Pieces</h4><div class="ikea-chips"><span class="ikea-chip">2×4 (8') ×8</span><span class="ikea-chip">1×6 (8') ×3</span><span class="ikea-chip">1/4"×4" (4') ×7</span><span class="ikea-chip">3/4" Ply (4'×8') ×1</span></div></div><div class="ikea-pill-box"><h4>Hardware</h4><div class="ikea-chips"><span class="ikea-chip hw">Label every piece with pencil</span></div></div><div class="ikea-pill-box"><h4>Tools</h4><div class="ikea-chips"><span class="ikea-chip tool">Circular Saw</span><span class="ikea-chip tool">Speed Square</span><span class="ikea-chip tool">Tape Measure</span><span class="ikea-chip tool">Pencil</span></div></div></div><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="0" onchange="ikeaToggleDone(0, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (1/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="2 of 28" data-ikea-idx="1" data-marker-name="Go to page 2: Cut 2×4 Boards #1–#5"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">0.1</span><div><span class="ikea-slide-kicker">Cuts · Step 0.1</span><h3 class="ikea-slide-title">Cut 2×4 Boards #1–#5</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(1)" aria-label="Zoom diagram for page 2">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Cut map for 2x4 boards 1 through 5" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s01arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s01rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s01garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">96&quot; (8 ft) 2×4 BOARDS #1 – #5  •  ALL 90° CUTS</text><text x="28" y="90" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">#1</text><rect x="74" y="60" width="654" height="46" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/><rect x="74" y="60" width="458" height="46" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/><text x="303.0" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">B1 · 78-1/2&quot;</text><rect x="532" y="60" width="56" height="46" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/><line x1="532" y1="53" x2="532" y2="113" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="560.0" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#0f172a">F · 7&quot;</text><rect x="588" y="60" width="56" height="46" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/><line x1="588" y1="53" x2="588" y2="113" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="616.0" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#0f172a">F · 7&quot;</text><text x="28" y="154" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">#2</text><rect x="74" y="124" width="654" height="46" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/><rect x="74" y="124" width="458" height="46" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/><text x="303.0" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">B2 · 78-1/2&quot;</text><rect x="532" y="124" width="88" height="46" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/><line x1="532" y1="117" x2="532" y2="177" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="576.0" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" fill="#0f172a">A2 · 12-5/8&quot;</text><text x="28" y="218" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">#3</text><rect x="74" y="188" width="654" height="46" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/><rect x="74" y="188" width="458" height="46" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/><text x="303.0" y="216" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">B3 · 78-1/2&quot;</text><rect x="532" y="188" width="88" height="46" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/><line x1="532" y1="181" x2="532" y2="241" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="576.0" y="216" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" fill="#0f172a">A2 · 12-5/8&quot;</text><text x="28" y="282" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">#4</text><rect x="74" y="252" width="654" height="46" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/><rect x="74" y="252" width="422" height="46" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/><text x="285.0" y="280" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">C · 71-1/2&quot;</text><rect x="496" y="252" width="118" height="46" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><line x1="496" y1="245" x2="496" y2="305" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="555.0" y="280" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">D · 18-1/2&quot;</text><text x="28" y="346" font-family="JetBrains Mono, monospace" font-size="18" font-weight="900" fill="#0f172a">#5</text><rect x="74" y="316" width="654" height="46" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/><rect x="74" y="316" width="124" height="46" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><text x="136.0" y="344" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">E · 20&quot;</text><rect x="198" y="316" width="124" height="46" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><line x1="198" y1="309" x2="198" y2="369" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="260.0" y="344" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">E · 20&quot;</text><rect x="322" y="316" width="124" height="46" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><line x1="322" y1="309" x2="322" y2="369" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="384.0" y="344" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">E · 20&quot;</text><rect x="446" y="316" width="124" height="46" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><line x1="446" y1="309" x2="446" y2="369" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="508.0" y="344" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">E · 20&quot;</text><rect x="570" y="316" width="86" height="46" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/><line x1="570" y1="309" x2="570" y2="369" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="613.0" y="344" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" fill="#0f172a">F · 12-1/2&quot;</text><text x="728" y="388" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#64748b">Gray = spare offcut  •  Red dash = 90° saw cut</text></svg></div><p class="ikea-caption">Straight 90° cuts. Write [B1], [C], [D], [E], [F], [A2] on each piece.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="1" onchange="ikeaToggleDone(1, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (2/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="3 of 28" data-ikea-idx="2" data-marker-name="Go to page 3: Cut 2×4 Boards #6–#8"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">0.2</span><div><span class="ikea-slide-kicker">Cuts · Step 0.2</span><h3 class="ikea-slide-title">Cut 2×4 Boards #6–#8</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(2)" aria-label="Zoom diagram for page 3">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Cut map for 2x4 boards 6 through 8" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s02arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s02rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s02garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">96&quot; (8 ft) 2×4 BOARDS #6 – #8  •  ALL 90° CUTS</text><text x="28" y="108" font-family="JetBrains Mono, monospace" font-size="19" font-weight="900" fill="#0f172a">#6</text><rect x="74" y="74" width="654" height="54" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/><rect x="74" y="74" width="102" height="54" fill="#93c5fd" stroke="#0f172a" stroke-width="2.4"/><text x="125.0" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0f172a">A1 · 16-1/8&quot;</text><rect x="176" y="74" width="102" height="54" fill="#93c5fd" stroke="#0f172a" stroke-width="2.4"/><line x1="176" y1="66" x2="176" y2="136" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="227.0" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0f172a">A1 · 16-1/8&quot;</text><rect x="278" y="74" width="102" height="54" fill="#93c5fd" stroke="#0f172a" stroke-width="2.4"/><line x1="278" y1="66" x2="278" y2="136" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="329.0" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0f172a">A1 · 16-1/8&quot;</text><rect x="380" y="74" width="102" height="54" fill="#93c5fd" stroke="#0f172a" stroke-width="2.4"/><line x1="380" y1="66" x2="380" y2="136" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="431.0" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0f172a">A1 · 16-1/8&quot;</text><rect x="482" y="74" width="82" height="54" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/><line x1="482" y1="66" x2="482" y2="136" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="523.0" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0f172a">A2 · 12-5/8&quot;</text><rect x="564" y="74" width="82" height="54" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/><line x1="564" y1="66" x2="564" y2="136" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="605.0" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0f172a">A2 · 12-5/8&quot;</text><text x="28" y="198" font-family="JetBrains Mono, monospace" font-size="19" font-weight="900" fill="#0f172a">#7</text><rect x="74" y="164" width="654" height="54" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/><rect x="74" y="164" width="102" height="54" fill="#93c5fd" stroke="#0f172a" stroke-width="2.4"/><text x="125.0" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0f172a">A1 · 16-1/8&quot;</text><rect x="176" y="164" width="84" height="54" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/><line x1="176" y1="156" x2="176" y2="226" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="218.0" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0f172a">A2 · 12-5/8&quot;</text><rect x="260" y="164" width="120" height="54" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><line x1="260" y1="156" x2="260" y2="226" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="320.0" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#0f172a">D · 18-1/2&quot;</text><rect x="380" y="164" width="148" height="54" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/><line x1="380" y1="156" x2="380" y2="226" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="454.0" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#0f172a">F · 22-3/4&quot;</text><rect x="528" y="164" width="148" height="54" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/><line x1="528" y1="156" x2="528" y2="226" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="602.0" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#0f172a">F · 22-3/4&quot;</text><text x="28" y="288" font-family="JetBrains Mono, monospace" font-size="19" font-weight="900" fill="#0f172a">#8</text><rect x="74" y="254" width="654" height="54" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/><rect x="74" y="254" width="146" height="54" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/><text x="147.0" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#0f172a">K · 22&quot;</text><rect x="220" y="254" width="146" height="54" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/><line x1="220" y1="246" x2="220" y2="316" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="293.0" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#0f172a">K · 22&quot;</text><rect x="366" y="254" width="146" height="54" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/><line x1="366" y1="246" x2="366" y2="316" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="439.0" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#0f172a">K · 22&quot;</text><rect x="512" y="254" width="146" height="54" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/><line x1="512" y1="246" x2="512" y2="316" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="585.0" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#0f172a">K · 22&quot;</text><rect x="658" y="254" width="56" height="54" fill="#86efac" stroke="#0f172a" stroke-width="2.4"/><line x1="658" y1="246" x2="658" y2="316" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/><text x="686.0" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#0f172a">4×N</text><rect x="440" y="328" width="288" height="48" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.4"/><text x="584" y="350" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#15803d">4× [N] = 1-9/16&quot; EACH</text><text x="584" y="367" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#166534">From 7.6&quot; tail of Board #8 (Table Plugs!)</text></svg></div><p class="ikea-caption">Save the 7.6" tail of #8 — makes 4× Table-Mode plugs [N] (1-9/16" each).</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="2" onchange="ikeaToggleDone(2, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (3/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="4 of 28" data-ikea-idx="3" data-marker-name="Go to page 4: Cut 1×6 Aprons & 1/4"×4" Sleeves"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">0.3</span><div><span class="ikea-slide-kicker">Cuts · Step 0.3</span><h3 class="ikea-slide-title">Cut 1×6 Aprons & 1/4"×4" Sleeves</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(3)" aria-label="Zoom diagram for page 4">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="1x6 aprons and 1/4x4 Basswood leg sleeve cuts" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s03arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s03rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s03garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">1×6 APRONS (×3)  +  1/4&quot;×4&quot; SLEEVES (×7)  —  NO RIP CUTS!</text><text x="26" y="79" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">1×6 #1</text><rect x="108" y="54" width="612" height="38" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4"/><rect x="108" y="54" width="510" height="38" fill="#ede9fe" stroke="#0f172a" stroke-width="2.4"/><text x="363" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#4c1d95">H1 · 80&quot;</text><text x="26" y="129" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">1×6 #2</text><rect x="108" y="104" width="612" height="38" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4"/><rect x="108" y="104" width="500" height="38" fill="#ede9fe" stroke="#0f172a" stroke-width="2.4"/><text x="358" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#4c1d95">H2 · 78-1/2&quot;</text><text x="26" y="179" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">1×6 #3</text><rect x="108" y="154" width="612" height="38" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4"/><rect x="108" y="154" width="188" height="38" fill="#ddd6fe" stroke="#0f172a" stroke-width="2.4"/><rect x="296" y="154" width="188" height="38" fill="#ddd6fe" stroke="#0f172a" stroke-width="2.4"/><text x="202" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#4c1d95">I · 28-1/4&quot;</text><text x="390" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#4c1d95">I · 28-1/4&quot;</text><line x1="28" y1="216" x2="732" y2="216" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,6"/><text x="26" y="276" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#6b21a8">1/4&quot;×4&quot;</text><text x="26" y="294" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#64748b">×7 (48&quot;)</text><rect x="108" y="248" width="440" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4"/><rect x="108" y="248" width="118" height="44" fill="#f3e8ff" stroke="#0f172a" stroke-width="2.4"/><rect x="226" y="248" width="118" height="44" fill="#f3e8ff" stroke="#0f172a" stroke-width="2.4"/><rect x="344" y="248" width="118" height="44" fill="#f3e8ff" stroke="#0f172a" stroke-width="2.4"/><text x="167" y="275" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#581c87">P · 12-3/8&quot;</text><text x="285" y="275" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#581c87">P · 12-3/8&quot;</text><text x="403" y="275" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#581c87">P · 12-3/8&quot;</text><rect x="572" y="244" width="152" height="58" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2.4"/><text x="648" y="269" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#581c87">#1–#6: ×3 = 18</text><text x="648" y="289" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#15803d">#7: ×2 = 20 (+1)</text><rect x="108" y="330" width="220" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/><rect x="108" y="321" width="220" height="9" fill="#e9d5ff" stroke="#0f172a" stroke-width="1.8"/><rect x="108" y="312" width="220" height="9" fill="#f3e8ff" stroke="#0f172a" stroke-width="1.8"/><text x="352" y="334" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Stack 2–3 on scrap 2×4 + clamp speed square guide</text><text x="352" y="356" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#64748b">Blade depth: 1/8&quot; below stack (clean edges!)</text></svg></div><p class="ikea-caption">Zero rip cuts! Stack 2–3 Basswood boards flat on a scrap 2×4 to cut 20× [P].</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="3" onchange="ikeaToggleDone(3, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (4/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="5 of 28" data-ikea-idx="4" data-marker-name="Go to page 5: Crosscut 3/4" Plywood Strips"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">0.4</span><div><span class="ikea-slide-kicker">Cuts · Step 0.4</span><h3 class="ikea-slide-title">Crosscut 3/4" Plywood Strips</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(4)" aria-label="Zoom diagram for page 5">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Crosscutting 3/4 plywood into seat deck G and two backrest panels L" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s04arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s04rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s04garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">3/4&quot; PLYWOOD CROSSCUTS (AFTER STORE 24-1/2&quot; &amp; 15&quot; RIPS)</text><rect x="64" y="70" width="540" height="122" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/><rect x="64" y="70" width="442" height="122" fill="#fde68a" stroke="#0f172a" stroke-width="2.8"/><line x1="506" y1="58" x2="506" y2="204" stroke="#b91c1c" stroke-width="3.2" stroke-dasharray="7,4"/><text x="285" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" font-weight="900" fill="#0f172a">[G] SEAT DECK</text><text x="285" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" fill="#92400e">78-1/2&quot; × 24-1/2&quot;</text><text x="556" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#64748b">SCRAP</text><line x1="64" y1="58" x2="506" y2="58" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s04arr)" marker-end="url(#s04arr)"/><text x="285" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0f172a">78-1/2&quot;</text><line x1="44" y1="70" x2="44" y2="192" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s04arr)" marker-end="url(#s04arr)"/><text x="38" y="136" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#0f172a">24-1/2&quot;</text><rect x="64" y="238" width="540" height="82" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/><rect x="64" y="238" width="221" height="82" fill="#fed7aa" stroke="#0f172a" stroke-width="2.8"/><rect x="285" y="238" width="221" height="82" fill="#fed7aa" stroke="#0f172a" stroke-width="2.8"/><line x1="285" y1="226" x2="285" y2="332" stroke="#b91c1c" stroke-width="3.2" stroke-dasharray="7,4"/><line x1="506" y1="226" x2="506" y2="332" stroke="#b91c1c" stroke-width="3.2" stroke-dasharray="7,4"/><text x="174" y="276" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="900" fill="#0f172a">[L1]</text><text x="174" y="300" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#9a3412">39-1/4&quot; × 15&quot;</text><text x="395" y="276" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="900" fill="#0f172a">[L2]</text><text x="395" y="300" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#9a3412">39-1/4&quot; × 15&quot;</text><line x1="44" y1="238" x2="44" y2="320" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s04arr)" marker-end="url(#s04arr)"/><text x="38" y="285" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">15&quot;</text><rect x="624" y="138" width="118" height="128" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/><circle cx="683" cy="174" r="21" fill="#f0fdf4" stroke="#15803d" stroke-width="3.2"/><g transform="translate(683,174)"><path d="M -12 0 L -4 8 L 12 -9" fill="none" stroke="#15803d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="683" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#15803d">BLADE ON</text><text x="683" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#15803d">WASTE SIDE</text><text x="683" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#166534">(1/8&quot; kerf)</text><text x="334" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Save the 8&quot; strip for shims / saw guide!</text></svg></div><p class="ikea-caption">Put saw blade on the waste side of your line (accounts for 1/8" kerf).</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="4" onchange="ikeaToggleDone(4, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (5/28)</span></div></article><article class="ikea-slide is-cover" role="group" aria-roledescription="slide" aria-label="6 of 28" data-ikea-idx="5" data-marker-name="Go to page 6: Build 5 Wrapped Legs"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">01</span><div><span class="ikea-slide-kicker">Section 01 · Legs — What you are building</span><h3 class="ikea-slide-title">Build 5 Wrapped Legs</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(5)" aria-label="Zoom diagram for page 6">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Finished wrapped front and rear 4x3.5 inch legs" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s05arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s05rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s05garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><g stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"><polygon points="150,130 220,164 220,318 150,284" fill="#f3e8ff"/><polygon points="220,164 294,130 294,284 220,318" fill="#e9d5ff"/><polygon points="184,74 222,92 222,158 184,140" fill="#dbeafe"/><polygon points="222,92 290,60 290,126 222,158" fill="#93c5fd"/><polygon points="184,74 252,42 290,60 222,92" fill="#eff6ff"/><polygon points="150,130 184,114 222,132 222,164" fill="#fef08a"/><rect x="172" y="299" width="26" height="12" fill="#0f172a" transform="skewY(26)"/><ellipse cx="222" cy="332" rx="34" ry="10" fill="#0f172a"/></g><rect x="168.0" y="353.0" width="108.0" height="26" rx="13" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/><text x="222.0" y="371.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">FRONT  ×2</text><line x1="118" y1="130" x2="118" y2="326" stroke="#6b21a8" stroke-width="2.2" marker-start="url(#s05arr)" marker-end="url(#s05arr)"/><text x="108" y="232" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#6b21a8">12-3/8&quot;</text><g stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"><polygon points="480,130 550,164 550,318 498,292 480,276" fill="#f3e8ff"/><polygon points="550,164 624,130 624,284 550,318" fill="#e9d5ff"/><polygon points="514,74 552,92 552,158 514,140" fill="#dbeafe"/><polygon points="552,92 620,60 620,126 552,158" fill="#93c5fd"/><polygon points="514,74 582,42 620,60 552,92" fill="#eff6ff"/><rect x="614" y="232" width="22" height="58" rx="3" fill="#64748b"/><circle cx="628" cy="296" r="24" fill="#dc2626"/><circle cx="628" cy="296" r="7" fill="#ffffff"/></g><rect x="507.0" y="353.0" width="98.0" height="26" rx="13" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/><text x="556.0" y="371.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">REAR  ×3</text><text x="668" y="270" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#b91c1c">20°</text><text x="668" y="286" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#b91c1c">bevel</text><text x="385" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="900" fill="#6b21a8">4&quot; × 3-1/2&quot;</text><text x="385" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#475569">Clean Hardwood Posts</text></svg></div><div class="ikea-cover-grid"><div class="ikea-pill-box"><h4>Pieces</h4><div class="ikea-chips"><span class="ikea-chip">[A1] 16-1/8" ×5</span><span class="ikea-chip">[A2] 12-5/8" ×5</span><span class="ikea-chip">[P] 12-3/8" ×20</span></div></div><div class="ikea-pill-box"><h4>Hardware</h4><div class="ikea-chips"><span class="ikea-chip hw">#10×2-1/2" ×20</span><span class="ikea-chip hw">Wood Glue</span><span class="ikea-chip hw">2" Pads ×4</span><span class="ikea-chip hw">Side Rollers ×3</span></div></div><div class="ikea-pill-box"><h4>Tools</h4><div class="ikea-chips"><span class="ikea-chip tool">Drill (#2 Red)</span><span class="ikea-chip tool">4 Clamps</span><span class="ikea-chip tool">Painter's Tape</span><span class="ikea-chip tool">Damp Rag</span><span class="ikea-chip tool">Saw</span></div></div></div><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="5" onchange="ikeaToggleDone(5, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (6/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="7 of 28" data-ikea-idx="6" data-marker-name="Go to page 7: Glue & Screw A1 + A2 (×5 Legs)"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">1.1</span><div><span class="ikea-slide-kicker">Legs · Step 1.1</span><h3 class="ikea-slide-title">Glue & Screw A1 + A2 (×5 Legs)</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(6)" aria-label="Zoom diagram for page 7">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Laminating A1 and A2 flush at bottom with 4 screws" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s06arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s06rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s06garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">×5 LEGS  •  4× #10 × 2-1/2&quot; + GLUE EACH</text><rect x="130" y="72" width="118" height="252" fill="#93c5fd" stroke="#0f172a" stroke-width="3"/><rect x="248" y="128" width="118" height="196" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/><line x1="90" y1="324" x2="400" y2="324" stroke="#0f172a" stroke-width="3.6"/><text x="189" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">A1</text><text x="307" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">A2</text><circle cx="156" cy="176" r="7" fill="#b91c1c"/><circle cx="222" cy="176" r="7" fill="#b91c1c"/><circle cx="156" cy="276" r="7" fill="#b91c1c"/><circle cx="222" cy="276" r="7" fill="#b91c1c"/><line x1="156" y1="176" x2="340" y2="176" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="5,4"/><line x1="156" y1="276" x2="340" y2="276" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="5,4"/><line x1="104" y1="176" x2="104" y2="324" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#s06rarr)" marker-end="url(#s06rarr)"/><text x="94" y="250" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#b91c1c">10&quot;</text><line x1="392" y1="276" x2="392" y2="324" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#s06rarr)" marker-end="url(#s06rarr)"/><text x="404" y="305" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#b91c1c">3&quot;</text><line x1="392" y1="72" x2="392" y2="128" stroke="#15803d" stroke-width="2.2" marker-start="url(#s06garr)" marker-end="url(#s06garr)"/><text x="404" y="104" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#15803d">3-1/2&quot;</text><line x1="130" y1="56" x2="156" y2="56" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s06arr)" marker-end="url(#s06arr)"/><text x="143" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#0f172a">3/4&quot;</text><g transform="translate(500,120) rotate(0)"><rect x="-24" y="-8" width="6" height="16" rx="1" fill="#b91c1c"/><rect x="-18" y="-3" width="38" height="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/><polygon points="20,-3 29,0 20,3" fill="#b91c1c"/><line x1="-10" y1="-4" x2="-6" y2="4" stroke="#b91c1c" stroke-width="1.6"/><line x1="-1" y1="-4" x2="3" y2="4" stroke="#b91c1c" stroke-width="1.6"/><line x1="8" y1="-4" x2="12" y2="4" stroke="#b91c1c" stroke-width="1.6"/></g><text x="500" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#b91c1c">#10 × 2-1/2&quot;  (×4 / leg)</text><rect x="466" y="180" width="128" height="162" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.4"/><rect x="498" y="206" width="28" height="72" fill="#93c5fd" stroke="#0f172a" stroke-width="2"/><rect x="526" y="226" width="28" height="52" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/><line x1="484" y1="278" x2="572" y2="278" stroke="#0f172a" stroke-width="3"/><circle cx="530" cy="308" r="21" fill="#f0fdf4" stroke="#15803d" stroke-width="3.2"/><g transform="translate(530,308)"><path d="M -12 0 L -4 8 L 12 -9" fill="none" stroke="#15803d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="530" y="346" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="800" fill="#15803d">FLUSH</text><rect x="610" y="180" width="128" height="162" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.4"/><rect x="642" y="206" width="28" height="72" fill="#93c5fd" stroke="#0f172a" stroke-width="2"/><rect x="670" y="216" width="28" height="52" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/><line x1="628" y1="278" x2="716" y2="278" stroke="#0f172a" stroke-width="3"/><circle cx="674" cy="308" r="21" fill="#fef2f2" stroke="#b91c1c" stroke-width="3.2"/><g transform="translate(674,308)"><path d="M -9 -9 L 9 9 M 9 -9 L -9 9" fill="none" stroke="#b91c1c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="674" y="346" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="800" fill="#b91c1c">NO</text><text x="248" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Drive from A1 → A2  (2-1/2&quot; stops 1/2&quot; short)</text></svg></div><p class="ikea-caption">Flush at bottom. Drive 4× #10 × 2-1/2" from A1 → A2 at 3" & 10" up.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="6" onchange="ikeaToggleDone(6, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (7/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="8 of 28" data-ikea-idx="7" data-marker-name="Go to page 8: Glue [P] Front & Back FIRST"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">1.2</span><div><span class="ikea-slide-kicker">Legs · Step 1.2</span><h3 class="ikea-slide-title">Glue [P] Front & Back FIRST</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(7)" aria-label="Zoom diagram for page 8">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Glue front and back sleeves first flush with leg bottom" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s07arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s07rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s07garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#6b21a8">STAGE 1: FRONT &amp; BACK FIRST  •  GLUE ONLY (0 SCREWS!)</text><text x="230" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#475569">TOP-DOWN VIEW</text><rect x="140" y="138" width="180" height="58" fill="#dbeafe" stroke="#0f172a" stroke-width="2.8"/><rect x="140" y="196" width="180" height="58" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/><text x="230" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">A2 (1-1/2&quot;)</text><text x="230" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">A1 (1-1/2&quot;)</text><rect x="140" y="92" width="180" height="22" fill="#c084fc" stroke="#0f172a" stroke-width="2.6"/><text x="230" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#ffffff">#1 FRONT [P]</text><line x1="230" y1="116" x2="230" y2="134" stroke="#15803d" stroke-width="3" marker-end="url(#s07garr)"/><rect x="140" y="278" width="180" height="22" fill="#c084fc" stroke="#0f172a" stroke-width="2.6"/><text x="230" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#ffffff">#2 BACK [P]</text><line x1="230" y1="276" x2="230" y2="258" stroke="#15803d" stroke-width="3" marker-end="url(#s07garr)"/><line x1="344" y1="138" x2="344" y2="254" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s07arr)" marker-end="url(#s07arr)"/><text x="358" y="200" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#0f172a">3&quot;</text><line x1="140" y1="326" x2="320" y2="326" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s07arr)" marker-end="url(#s07arr)"/><text x="230" y="348" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#0f172a">3-1/2&quot; WIDE</text><rect x="434" y="84" width="290" height="260" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/><text x="579" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">SIDE VIEW: BOTTOM-FLUSH</text><rect x="514" y="144" width="38" height="162" fill="#93c5fd" stroke="#0f172a" stroke-width="2.2"/><rect x="552" y="178" width="38" height="128" fill="#dbeafe" stroke="#0f172a" stroke-width="2.2"/><rect x="590" y="186" width="12" height="120" fill="#c084fc" stroke="#0f172a" stroke-width="2.2"/><rect x="502" y="186" width="12" height="120" fill="#c084fc" stroke="#0f172a" stroke-width="2.2"/><line x1="478" y1="306" x2="626" y2="306" stroke="#0f172a" stroke-width="3.2"/><line x1="602" y1="178" x2="628" y2="178" stroke="#b91c1c" stroke-width="2"/><line x1="602" y1="186" x2="628" y2="186" stroke="#b91c1c" stroke-width="2"/><text x="634" y="186" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#b91c1c">1/4&quot; GAP!</text><text x="579" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#15803d">0.25 + 3.00 + 0.25 = 3-1/2&quot; exact!</text></svg></div><p class="ikea-caption">NO SCREWS! Align bottom-flush (1/4" gap under ledge) on 3-1/2" faces.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="7" onchange="ikeaToggleDone(7, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (8/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="9 of 28" data-ikea-idx="8" data-marker-name="Go to page 9: Glue [P] Left & Right Over Seams"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">1.3</span><div><span class="ikea-slide-kicker">Legs · Step 1.3</span><h3 class="ikea-slide-title">Glue [P] Left & Right Over Seams</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(8)" aria-label="Zoom diagram for page 9">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Glue left and right sleeves over seams with tape and clamps" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s08arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s08rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s08garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#6b21a8">STAGE 2: LEFT &amp; RIGHT OVER SEAMS  •  TAPE + CLAMP</text><rect x="200" y="126" width="180" height="58" fill="#dbeafe" stroke="#0f172a" stroke-width="2.2"/><rect x="200" y="184" width="180" height="58" fill="#93c5fd" stroke="#0f172a" stroke-width="2.2"/><rect x="200" y="106" width="180" height="20" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.4"/><rect x="200" y="242" width="180" height="20" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.4"/><rect x="132" y="106" width="22" height="156" fill="#a855f7" stroke="#0f172a" stroke-width="2.6"/><text x="143" y="184" text-anchor="middle" transform="rotate(-90 143 184)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#ffffff">#3 LEFT [P]</text><line x1="158" y1="184" x2="194" y2="184" stroke="#15803d" stroke-width="3.2" marker-end="url(#s08garr)"/><rect x="426" y="106" width="22" height="156" fill="#a855f7" stroke="#0f172a" stroke-width="2.6"/><text x="437" y="184" text-anchor="middle" transform="rotate(90 437 184)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#ffffff">#4 RIGHT [P]</text><line x1="422" y1="184" x2="386" y2="184" stroke="#15803d" stroke-width="3.2" marker-end="url(#s08garr)"/><rect x="194" y="96" width="192" height="8" rx="2" fill="#0284c7"/><rect x="194" y="264" width="192" height="8" rx="2" fill="#0284c7"/><line x1="200" y1="304" x2="380" y2="304" stroke="#6b21a8" stroke-width="2.2" marker-start="url(#s08arr)" marker-end="url(#s08arr)"/><text x="290" y="326" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#6b21a8">4&quot; FINISHED</text><line x1="472" y1="106" x2="472" y2="262" stroke="#6b21a8" stroke-width="2.2" marker-start="url(#s08arr)" marker-end="url(#s08arr)"/><text x="486" y="189" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#6b21a8">3-1/2&quot;</text><rect x="556" y="88" width="182" height="238" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.6"/><text x="647" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#0c4a6e">CLAMP RECIPE</text><text x="572" y="152" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">1. Glue seam + edges</text><text x="572" y="186" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0284c7">2. 3 tape bands</text><text x="572" y="220" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">3. 2 L–R + 2 F–B</text><text x="572" y="240" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#475569">   clamps (30–45m)</text><text x="572" y="276" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">4. Wipe wet glue!</text><text x="290" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Repeat for all 5 legs  •  Zero screws on sleeves!</text></svg></div><p class="ikea-caption">Wrap 3 tape bands, clamp 2 L–R + 2 F–B (30–45 min), wipe wet glue!</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="8" onchange="ikeaToggleDone(8, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (9/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="10 of 28" data-ikea-idx="9" data-marker-name="Go to page 10: 20° Bevel, Front Pads & Side Rollers"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">1.4</span><div><span class="ikea-slide-kicker">Legs · Step 1.4</span><h3 class="ikea-slide-title">20° Bevel, Front Pads & Side Rollers</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(9)" aria-label="Zoom diagram for page 10">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Attach front pads, cut 20 degree bevel, and mount rear side rollers" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s09arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s09rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s09garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><rect x="28" y="54" width="332" height="316" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/><rect x="125.0" y="67.0" width="138.0" height="26" rx="13" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/><text x="194.0" y="85.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">2 FRONT LEGS</text><rect x="130" y="114" width="128" height="176" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.8"/><rect x="148" y="114" width="92" height="176" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/><rect x="158" y="304" width="72" height="16" fill="#0f172a" rx="2"/><line x1="194" y1="302" x2="194" y2="288" stroke="#15803d" stroke-width="3" marker-end="url(#s09garr)"/><text x="194" y="346" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">2× PADS → 2×4 CORE</text><text x="194" y="363" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#15803d">Sleeves float 5/16&quot; off floor</text><rect x="394" y="54" width="338" height="316" rx="10" fill="#fef2f2" stroke="#0f172a" stroke-width="2.4"/><rect x="499.0" y="67.0" width="128.0" height="26" rx="13" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/><text x="563.0" y="85.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">3 REAR LEGS</text><polygon points="484,114 614,114 614,264 566,292 484,292" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.8"/><line x1="566" y1="292" x2="614" y2="292" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/><line x1="614" y1="264" x2="614" y2="292" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/><text x="590" y="312" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#b91c1c">3/4&quot;</text><text x="626" y="282" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#b91c1c">3/8&quot;</text><text x="602" y="252" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#b91c1c">20°</text><rect x="456" y="218" width="28" height="66" rx="3" fill="#64748b" stroke="#0f172a" stroke-width="2.4"/><circle cx="468" cy="292" r="24" fill="#dc2626" stroke="#0f172a" stroke-width="2.6"/><circle cx="468" cy="292" r="7" fill="#ffffff"/><line x1="406" y1="316" x2="660" y2="316" stroke="#0f172a" stroke-width="3"/><text x="563" y="346" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#0f172a">INNER FACE: BL/BC Right · BR Left</text><text x="563" y="363" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">5/16&quot; wheel reveal below leg</text></svg></div><p class="ikea-caption">Front pads screw to 2×4 core. Rear rollers bolt to inner face (5/16" reveal).</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="9" onchange="ikeaToggleDone(9, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (10/28)</span></div></article><article class="ikea-slide is-cover" role="group" aria-roledescription="slide" aria-label="11 of 28" data-ikea-idx="10" data-marker-name="Go to page 11: Joist Ladder & Front Beam"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">02</span><div><span class="ikea-slide-kicker">Section 02 · Frame — What you are building</span><h3 class="ikea-slide-title">Joist Ladder & Front Beam</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(10)" aria-label="Zoom diagram for page 11">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Finished joist ladder and laminated front beam on 5 legs" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s10arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s10rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s10garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><rect x="116" y="128" width="38" height="196" fill="#e9d5ff"/><rect x="372" y="128" width="38" height="196" fill="#e9d5ff"/><rect x="614" y="128" width="38" height="196" fill="#e9d5ff"/><rect x="86" y="170" width="42" height="192" fill="#f3e8ff"/><rect x="582" y="170" width="42" height="192" fill="#f3e8ff"/><polygon points="116,108 652,108 652,138 116,138" fill="#fef08a"/><polygon points="200,138 220,138 194,174 174,174" fill="#bbf7d0"/><polygon points="318,138 338,138 312,174 292,174" fill="#bbf7d0"/><polygon points="440,138 460,138 434,174 414,174" fill="#bbf7d0"/><polygon points="548,138 568,138 542,174 522,174" fill="#bbf7d0"/><polygon points="124,158 584,158 584,186 124,186" fill="#fed7aa"/><polygon points="86,174 624,174 624,204 86,204" fill="#fef08a"/></g><rect x="296.0" y="77.0" width="188.0" height="26" rx="13" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><text x="390.0" y="95.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">B2 · 78-1/2&quot;</text><rect x="167.0" y="211.0" width="378.0" height="26" rx="13" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/><text x="356.0" y="229.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">B1 · 78-1/2&quot; + C · 71-1/2&quot;</text><rect x="179.0" y="139.0" width="58.0" height="26" rx="13" fill="#bbf7d0" stroke="#0f172a" stroke-width="2"/><text x="208.0" y="157.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">E ×4</text><text x="380" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Goal: Standing ladder bolted to all 5 wrapped legs</text></svg></div><div class="ikea-cover-grid"><div class="ikea-pill-box"><h4>Pieces</h4><div class="ikea-chips"><span class="ikea-chip">[C] 71-1/2" ×1</span><span class="ikea-chip">[B2] 78-1/2" ×1</span><span class="ikea-chip">[E] 20" ×4</span><span class="ikea-chip">[B1] 78-1/2" ×1</span><span class="ikea-chip">5 Legs</span></div></div><div class="ikea-pill-box"><h4>Hardware</h4><div class="ikea-chips"><span class="ikea-chip hw">#10×2-1/2" ×41</span><span class="ikea-chip hw">Wood Glue</span></div></div><div class="ikea-pill-box"><h4>Tools</h4><div class="ikea-chips"><span class="ikea-chip tool">Drill (#2 Red)</span><span class="ikea-chip tool">Tape Measure</span><span class="ikea-chip tool">Speed Square</span><span class="ikea-chip tool">4 Clamps</span></div></div></div><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="10" onchange="ikeaToggleDone(10, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (11/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="12 of 28" data-ikea-idx="11" data-marker-name="Go to page 12: Screw 4 Joists [E] Into [C] & [B2]"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">2.1</span><div><span class="ikea-slide-kicker">Frame · Step 2.1</span><h3 class="ikea-slide-title">Screw 4 Joists [E] Into [C] & [B2]</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(11)" aria-label="Zoom diagram for page 12">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Exact joist layout measurements on B2 and C rails" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s11arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s11rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s11garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">MEASURE FROM LEFT END  •  16× #10 × 2-1/2&quot; (2 / END)</text><rect x="76" y="76" width="628" height="36" fill="#fef08a" stroke="#0f172a" stroke-width="2.6"/><text x="52" y="100" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="17" font-weight="900" fill="#0f172a">B2</text><rect x="196" y="112" width="18" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><rect x="320" y="112" width="18" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><rect x="448" y="112" width="18" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><rect x="572" y="112" width="18" height="118" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/><rect x="104" y="230" width="572" height="36" fill="#fed7aa" stroke="#0f172a" stroke-width="2.6"/><text x="84" y="254" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="17" font-weight="900" fill="#0f172a">C</text><line x1="205" y1="62" x2="205" y2="112" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/><line x1="329" y1="62" x2="329" y2="112" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/><line x1="457" y1="62" x2="457" y2="112" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/><line x1="581" y1="62" x2="581" y2="112" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/><text x="205" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">15-3/4&quot;</text><text x="329" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">31-1/4&quot;</text><text x="457" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">47-1/4&quot;</text><text x="581" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">62-3/4&quot;</text><line x1="205" y1="230" x2="205" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/><line x1="329" y1="230" x2="329" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/><line x1="457" y1="230" x2="457" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/><line x1="581" y1="230" x2="581" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4,3"/><text x="205" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">12-1/4&quot;</text><text x="329" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">27-3/4&quot;</text><text x="457" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">43-3/4&quot;</text><text x="581" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">59-1/4&quot;</text><text x="393" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#15803d">CLEAR FOR</text><text x="393" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#15803d">LEG_BC!</text><text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Drive straight through outer faces of [C] and [B2] (1&quot; from top &amp; bottom)</text><g transform="translate(380,372) rotate(0)"><rect x="-24" y="-8" width="6" height="16" rx="1" fill="#b91c1c"/><rect x="-18" y="-3" width="38" height="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/><polygon points="20,-3 29,0 20,3" fill="#b91c1c"/><line x1="-10" y1="-4" x2="-6" y2="4" stroke="#b91c1c" stroke-width="1.6"/><line x1="-1" y1="-4" x2="3" y2="4" stroke="#b91c1c" stroke-width="1.6"/><line x1="8" y1="-4" x2="12" y2="4" stroke="#b91c1c" stroke-width="1.6"/></g></svg></div><p class="ikea-caption">Mark centers from LEFT end. Drive 2× #10 straight through outer faces.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="11" onchange="ikeaToggleDone(11, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (12/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="13 of 28" data-ikea-idx="12" data-marker-name="Go to page 13: Set on 5 Legs & Laminate [B1]"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">2.2</span><div><span class="ikea-slide-kicker">Frame · Step 2.2</span><h3 class="ikea-slide-title">Set on 5 Legs & Laminate [B1]</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(12)" aria-label="Zoom diagram for page 13">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Laminate outer front rail B1 from inside C with 10 staggered screws" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s12arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s12rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s12garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">SET ON 5 LEGS  •  GLUE + 10× #10 × 2-1/2&quot; FROM INSIDE (C → B1)</text><rect x="74" y="114" width="612" height="44" fill="#fef08a" stroke="#0f172a" stroke-width="2.8"/><rect x="108" y="158" width="544" height="44" fill="#fed7aa" stroke="#0f172a" stroke-width="2.8"/><text x="380" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">B1 (78-1/2&quot; — FRONT OUTER, NO SCREW HEADS!)</text><text x="380" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#9a3412">C (71-1/2&quot; — INSIDE)</text><line x1="136" y1="226" x2="136" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="136" cy="170" r="5.5" fill="#b91c1c"/><line x1="186" y1="226" x2="186" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="186" cy="190" r="5.5" fill="#b91c1c"/><line x1="242" y1="226" x2="242" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="242" cy="170" r="5.5" fill="#b91c1c"/><line x1="294" y1="226" x2="294" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="294" cy="190" r="5.5" fill="#b91c1c"/><line x1="352" y1="226" x2="352" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="352" cy="170" r="5.5" fill="#b91c1c"/><line x1="412" y1="226" x2="412" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="412" cy="190" r="5.5" fill="#b91c1c"/><line x1="470" y1="226" x2="470" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="470" cy="170" r="5.5" fill="#b91c1c"/><line x1="528" y1="226" x2="528" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="528" cy="190" r="5.5" fill="#b91c1c"/><line x1="582" y1="226" x2="582" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="582" cy="170" r="5.5" fill="#b91c1c"/><line x1="624" y1="226" x2="624" y2="140" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#s12rarr)"/><circle cx="624" cy="190" r="5.5" fill="#b91c1c"/><text x="380" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">↑ ZIG-ZAG ~8&quot; APART (DODGE JOISTS!) ↑</text><rect x="196" y="294" width="368" height="62" rx="8" fill="#dbeafe" stroke="#0f172a" stroke-width="2.4"/><text x="380" y="320" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#1e3a8a">CENTER LEG_BC @ 39-1/4&quot; ON [B2]</text><text x="380" y="342" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Double-check all 5 legs sit flush on floor!</text></svg></div><p class="ikea-caption">Center Leg_BC @ 39-1/4". Drive 10× #10 from inside C → B1 zig-zag.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="12" onchange="ikeaToggleDone(12, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (13/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="14 of 28" data-ikea-idx="13" data-marker-name="Go to page 14: Lock All 5 Legs to [B1] & [B2]"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">2.3</span><div><span class="ikea-slide-kicker">Frame · Step 2.3</span><h3 class="ikea-slide-title">Lock All 5 Legs to [B1] & [B2]</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(13)" aria-label="Zoom diagram for page 14">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Lock upper A1 leg tongues into B1 and B2 with 3 screws each" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s13arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s13rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s13garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">LOCK ALL 5 LEGS: 3× #10 × 2-1/2&quot; PER LEG (= 15 TOTAL)</text><rect x="214" y="88" width="332" height="106" fill="#fef08a" stroke="#0f172a" stroke-width="3"/><rect x="308" y="88" width="144" height="218" fill="#93c5fd" stroke="#0f172a" stroke-width="3"/><rect x="296" y="194" width="168" height="112" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.8"/><circle cx="342" cy="118" r="8" fill="#b91c1c"/><circle cx="418" cy="118" r="8" fill="#b91c1c"/><circle cx="380" cy="166" r="8" fill="#b91c1c"/><line x1="280" y1="88" x2="280" y2="118" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#s13rarr)" marker-end="url(#s13rarr)"/><text x="266" y="108" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#b91c1c">1&quot;</text><line x1="480" y1="88" x2="480" y2="166" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#s13rarr)" marker-end="url(#s13rarr)"/><text x="494" y="132" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#b91c1c">2-1/2&quot;</text><rect x="241.0" y="57.0" width="278.0" height="26" rx="13" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/><text x="380.0" y="75.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">INSIDE VIEW (A1 → B1 / B2)</text><text x="380" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#581c87">WRAPPED POST</text><text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0f172a">2 front legs → B1 (6 screws)   •   3 rear legs → B2 (9 screws)</text><g transform="translate(380,374) rotate(0)"><rect x="-24" y="-8" width="6" height="16" rx="1" fill="#b91c1c"/><rect x="-18" y="-3" width="38" height="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/><polygon points="20,-3 29,0 20,3" fill="#b91c1c"/><line x1="-10" y1="-4" x2="-6" y2="4" stroke="#b91c1c" stroke-width="1.6"/><line x1="-1" y1="-4" x2="3" y2="4" stroke="#b91c1c" stroke-width="1.6"/><line x1="8" y1="-4" x2="12" y2="4" stroke="#b91c1c" stroke-width="1.6"/></g></svg></div><p class="ikea-caption">3× #10 × 2-1/2" through each upper A1 tongue (triangle: 1" & 2-1/2" down).</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="13" onchange="ikeaToggleDone(13, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (14/28)</span></div></article><article class="ikea-slide is-cover" role="group" aria-roledescription="slide" aria-label="15 of 28" data-ikea-idx="14" data-marker-name="Go to page 15: Side Rails & Backrest Slots"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">03</span><div><span class="ikea-slide-kicker">Section 03 · Slots — What you are building</span><h3 class="ikea-slide-title">Side Rails & Backrest Slots</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(14)" aria-label="Zoom diagram for page 15">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Finished perimeter frame and raised rear backrest slot channel" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s14arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s14rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s14garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><polygon points="90,174 610,174 666,118 146,118" fill="#f8fafc"/><polygon points="90,174 146,118 164,118 108,174" fill="#bbf7d0"/><polygon points="592,174 648,118 666,118 610,174" fill="#bbf7d0"/><polygon points="146,102 666,102 666,132 146,132" fill="#fecaca"/><polygon points="154,84 674,84 674,112 154,112" fill="#fef08a"/><rect x="206" y="102" width="18" height="16" fill="#15803d"/><rect x="332" y="102" width="18" height="16" fill="#15803d"/><rect x="440" y="102" width="18" height="16" fill="#15803d"/><rect x="572" y="102" width="18" height="16" fill="#15803d"/><polygon points="90,174 610,174 610,204 90,204" fill="#fef08a"/><rect x="92" y="204" width="38" height="92" fill="#e9d5ff"/><rect x="570" y="204" width="38" height="92" fill="#e9d5ff"/></g><rect x="71.0" y="121.0" width="58.0" height="26" rx="13" fill="#bbf7d0" stroke="#0f172a" stroke-width="2"/><text x="100.0" y="139.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">D ×2</text><rect x="256.0" y="49.0" width="308.0" height="26" rx="13" fill="#fecaca" stroke="#0f172a" stroke-width="2"/><text x="410.0" y="67.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">RAISED +3/4&quot;  [F] + [B3]</text><text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#15803d">Goal: Closed perimeter + 4 clean 1-5/8&quot; × 1-1/2&quot; backrest slots</text></svg></div><div class="ikea-cover-grid"><div class="ikea-pill-box"><h4>Pieces</h4><div class="ikea-chips"><span class="ikea-chip">[D] 18-1/2" ×2</span><span class="ikea-chip">[F] Spacers ×5</span><span class="ikea-chip">[B3] 78-1/2" ×1</span></div></div><div class="ikea-pill-box"><h4>Hardware</h4><div class="ikea-chips"><span class="ikea-chip hw">#10×2-1/2" ×32</span><span class="ikea-chip hw">#8×1-3/4" ×8</span><span class="ikea-chip hw">Wood Glue</span></div></div><div class="ikea-pill-box"><h4>Tools</h4><div class="ikea-chips"><span class="ikea-chip tool">Drill (#2 Red + 1/8")</span><span class="ikea-chip tool">4 Clamps</span><span class="ikea-chip tool">Scrap 3/4" Ply</span></div></div></div><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="14" onchange="ikeaToggleDone(14, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (15/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="16 of 28" data-ikea-idx="15" data-marker-name="Go to page 16: Toe-Screw Side Rails [D]"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">3.1</span><div><span class="ikea-slide-kicker">Slots · Step 3.1</span><h3 class="ikea-slide-title">Toe-Screw Side Rails [D]</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(15)" aria-label="Zoom diagram for page 16">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Toe-screw both side rails D between corner legs at 45 degrees" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s15arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s15rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s15garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">2× SIDE RAILS [D] (18-1/2&quot;)  •  8× #10 × 2-1/2&quot; TOE-SCREWS</text><rect x="108" y="88" width="90" height="230" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/><rect x="198" y="88" width="364" height="96" fill="#bbf7d0" stroke="#0f172a" stroke-width="3"/><rect x="562" y="88" width="90" height="230" fill="#93c5fd" stroke="#0f172a" stroke-width="2.8"/><text x="380" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="900" fill="#0f172a">[D] 18-1/2&quot;</text><line x1="90" y1="88" x2="670" y2="88" stroke="#15803d" stroke-width="3" stroke-dasharray="6,4"/><text x="380" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#15803d">TOP FLUSH @ 16-1/2&quot;</text><line x1="252" y1="112" x2="178" y2="128" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s15rarr)"/><line x1="252" y1="162" x2="178" y2="178" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s15rarr)"/><line x1="508" y1="112" x2="582" y2="128" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s15rarr)"/><line x1="508" y1="162" x2="582" y2="178" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s15rarr)"/><rect x="138.0" y="211.0" width="228.0" height="26" rx="13" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/><text x="252.0" y="229.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#b91c1c">1/8&quot; PILOT @ 45°</text><rect x="394.0" y="211.0" width="228.0" height="26" rx="13" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/><text x="508.0" y="229.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#b91c1c">1/8&quot; PILOT @ 45°</text><text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">2 toe-screws / end from INSIDE face + glue (4 ends = 8 screws)</text><text x="153" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#0f172a">LEG</text><text x="607" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#0f172a">LEG</text></svg></div><p class="ikea-caption">Top flush @ 16-1/2". Pre-drill 1/8" @ 45°, drive 2× #10 per end + glue.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="15" onchange="ikeaToggleDone(15, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (16/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="17 of 28" data-ikea-idx="16" data-marker-name="Go to page 17: Raised [F] + [B3] & Slot Stops"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">3.2</span><div><span class="ikea-slide-kicker">Slots · Step 3.2</span><h3 class="ikea-slide-title">Raised [F] + [B3] & Slot Stops</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(16)" aria-label="Zoom diagram for page 17">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Raised spacer layout, backer rail B3, and 8 slot stop screws" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s16arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s16rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s16garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">PROP [F] &amp; [B3] ON SCRAP 3/4&quot; PLY  •  +3/4&quot; ABOVE [B2]!</text><rect x="51" y="76" width="658" height="32" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/><text x="380" y="97" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#0f172a">B2 (MAIN BACK RAIL)</text><rect x="51" y="164" width="658" height="32" fill="#fef08a" stroke="#15803d" stroke-width="2.8"/><text x="380" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#15803d">B3 (78-1/2&quot; — FLUSH WITH TOP OF [F]!)</text><rect x="51" y="114" width="62" height="44" fill="#fecaca" stroke="#0f172a" stroke-width="2.2"/><text x="82.0" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">7&quot;</text><text x="82.0" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">×2</text><rect x="113" y="114" width="18" height="44" fill="#86efac" stroke="#0f172a" stroke-width="2.2"/><rect x="131" y="114" width="180" height="44" fill="#fecaca" stroke="#0f172a" stroke-width="2.2"/><text x="221.0" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">22-3/4&quot;</text><text x="221.0" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">×3</text><rect x="311" y="114" width="18" height="44" fill="#86efac" stroke="#0f172a" stroke-width="2.2"/><rect x="329" y="114" width="102" height="44" fill="#fecaca" stroke="#0f172a" stroke-width="2.2"/><text x="380.0" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">12-1/2&quot;</text><text x="380.0" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">×2</text><rect x="431" y="114" width="18" height="44" fill="#86efac" stroke="#0f172a" stroke-width="2.2"/><rect x="449" y="114" width="180" height="44" fill="#fecaca" stroke="#0f172a" stroke-width="2.2"/><text x="539.0" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">22-3/4&quot;</text><text x="539.0" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">×3</text><rect x="629" y="114" width="18" height="44" fill="#86efac" stroke="#0f172a" stroke-width="2.2"/><rect x="647" y="114" width="62" height="44" fill="#fecaca" stroke="#0f172a" stroke-width="2.2"/><text x="678.0" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">7&quot;</text><text x="678.0" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#b91c1c">×2</text><text x="380" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#b91c1c">12× #10 (F→B2)  +  12× #10 (B3→F)  •  ALL 4 GAPS = 1-5/8&quot;!</text><rect x="116" y="262" width="528" height="114" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/><rect x="150" y="278" width="44" height="84" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><rect x="194" y="278" width="48" height="84" fill="#ffffff" stroke="#15803d" stroke-width="2"/><rect x="242" y="278" width="44" height="84" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><circle cx="204" cy="348" r="5" fill="#15803d"/><circle cx="232" cy="348" r="5" fill="#15803d"/><text x="456" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#065f46">TABLE-PLUG STOP SCREWS (8× #8)</text><text x="456" y="328" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">3-5/8&quot; down inside each slot</text><text x="456" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#15803d">Leave 1/4&quot; head sticking out!</text></svg></div><p class="ikea-caption">Prop +3/4" on scrap ply. Stop-screws 3-5/8" down, 1/4" protruding!</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="16" onchange="ikeaToggleDone(16, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (17/28)</span></div></article><article class="ikea-slide is-cover" role="group" aria-roledescription="slide" aria-label="18 of 28" data-ikea-idx="17" data-marker-name="Go to page 18: 3/4" Birch / Spruce Seat Deck"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">04</span><div><span class="ikea-slide-kicker">Section 04 · Deck — What you are building</span><h3 class="ikea-slide-title">3/4" Birch / Spruce Seat Deck</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(17)" aria-label="Zoom diagram for page 18">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Finished bench with 3/4 inch seat deck installed" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s17arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s17rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s17garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><polygon points="90,190 612,190 668,128 146,128" fill="#fde68a"/><polygon points="90,190 612,190 612,206 90,206" fill="#f59e0b"/><polygon points="146,112 668,112 668,128 146,128" fill="#fef08a"/><rect x="92" y="206" width="38" height="104" fill="#e9d5ff"/><rect x="572" y="206" width="38" height="104" fill="#e9d5ff"/></g><rect x="209.0" y="145.0" width="338.0" height="26" rx="13" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><text x="378.0" y="163.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">[G]  78-1/2&quot; × 24-1/2&quot;</text><text x="380" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Goal: Deck flush with front, sides &amp; raised back slots</text></svg></div><div class="ikea-cover-grid"><div class="ikea-pill-box"><h4>Pieces</h4><div class="ikea-chips"><span class="ikea-chip">[G] 78-1/2" × 24-1/2" ×1</span></div></div><div class="ikea-pill-box"><h4>Hardware</h4><div class="ikea-chips"><span class="ikea-chip hw">#8×1-3/4" ×36</span><span class="ikea-chip hw">Wood Glue</span></div></div><div class="ikea-pill-box"><h4>Tools</h4><div class="ikea-chips"><span class="ikea-chip tool">Drill (#2 Red)</span><span class="ikea-chip tool">Tape Measure</span><span class="ikea-chip tool">Pencil</span></div></div></div><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="17" onchange="ikeaToggleDone(17, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (18/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="19 of 28" data-ikea-idx="18" data-marker-name="Go to page 19: Glue & Screw Seat Deck [G]"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">4.1</span><div><span class="ikea-slide-kicker">Deck · Step 4.1</span><h3 class="ikea-slide-title">Glue & Screw Seat Deck [G]</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(18)" aria-label="Zoom diagram for page 19">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="36 screw positions for gluing and screwing seat deck G" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s18arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s18rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s18garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">GLUE + 36× #8 × 1-3/4&quot; (3/4&quot; IN FROM EDGES)</text><rect x="74" y="74" width="612" height="236" fill="#fde68a" stroke="#0f172a" stroke-width="3"/><line x1="202" y1="74" x2="202" y2="310" stroke="#92400e" stroke-width="2" stroke-dasharray="6,5"/><line x1="322" y1="74" x2="322" y2="310" stroke="#92400e" stroke-width="2" stroke-dasharray="6,5"/><line x1="442" y1="74" x2="442" y2="310" stroke="#92400e" stroke-width="2" stroke-dasharray="6,5"/><line x1="562" y1="74" x2="562" y2="310" stroke="#92400e" stroke-width="2" stroke-dasharray="6,5"/><circle cx="98" cy="92" r="5.5" fill="#15803d"/><circle cx="98" cy="292" r="5.5" fill="#15803d"/><circle cx="168" cy="92" r="5.5" fill="#15803d"/><circle cx="168" cy="292" r="5.5" fill="#15803d"/><circle cx="238" cy="92" r="5.5" fill="#15803d"/><circle cx="238" cy="292" r="5.5" fill="#15803d"/><circle cx="308" cy="92" r="5.5" fill="#15803d"/><circle cx="308" cy="292" r="5.5" fill="#15803d"/><circle cx="380" cy="92" r="5.5" fill="#15803d"/><circle cx="380" cy="292" r="5.5" fill="#15803d"/><circle cx="452" cy="92" r="5.5" fill="#15803d"/><circle cx="452" cy="292" r="5.5" fill="#15803d"/><circle cx="522" cy="92" r="5.5" fill="#15803d"/><circle cx="522" cy="292" r="5.5" fill="#15803d"/><circle cx="592" cy="92" r="5.5" fill="#15803d"/><circle cx="592" cy="292" r="5.5" fill="#15803d"/><circle cx="662" cy="92" r="5.5" fill="#15803d"/><circle cx="662" cy="292" r="5.5" fill="#15803d"/><circle cx="92" cy="140" r="5.5" fill="#15803d"/><circle cx="668" cy="140" r="5.5" fill="#15803d"/><circle cx="92" cy="192" r="5.5" fill="#15803d"/><circle cx="668" cy="192" r="5.5" fill="#15803d"/><circle cx="92" cy="244" r="5.5" fill="#15803d"/><circle cx="668" cy="244" r="5.5" fill="#15803d"/><circle cx="202" cy="140" r="5.5" fill="#15803d"/><circle cx="202" cy="192" r="5.5" fill="#15803d"/><circle cx="202" cy="244" r="5.5" fill="#15803d"/><circle cx="322" cy="140" r="5.5" fill="#15803d"/><circle cx="322" cy="192" r="5.5" fill="#15803d"/><circle cx="322" cy="244" r="5.5" fill="#15803d"/><circle cx="442" cy="140" r="5.5" fill="#15803d"/><circle cx="442" cy="192" r="5.5" fill="#15803d"/><circle cx="442" cy="244" r="5.5" fill="#15803d"/><circle cx="562" cy="140" r="5.5" fill="#15803d"/><circle cx="562" cy="192" r="5.5" fill="#15803d"/><circle cx="562" cy="244" r="5.5" fill="#15803d"/><text x="380" y="346" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#15803d">9 FRONT  +  9 BACK  +  6 SIDES  +  12 JOISTS  =  36</text><text x="380" y="370" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#475569">Hidden under cushion — no wood filler needed!</text></svg></div><p class="ikea-caption">Flush front, sides & back slots. 9 front · 9 back · 6 sides · 12 joists.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="18" onchange="ikeaToggleDone(18, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (19/28)</span></div></article><article class="ikea-slide is-cover" role="group" aria-roledescription="slide" aria-label="20 of 28" data-ikea-idx="19" data-marker-name="Go to page 20: 1×6 Outer Tray Aprons"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">05</span><div><span class="ikea-slide-kicker">Section 05 · Aprons — What you are building</span><h3 class="ikea-slide-title">1×6 Outer Tray Aprons</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(19)" aria-label="Zoom diagram for page 20">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Finished bench wrapped in 1x6 outer tray aprons" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s19arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s19rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s19garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><polygon points="90,174 612,174 668,116 146,116" fill="#fde68a"/><polygon points="146,116 668,116 668,158 146,158" fill="#ddd6fe"/><polygon points="82,158 620,158 620,218 82,218" fill="#c4b5fd"/><polygon points="620,158 676,104 676,164 620,218" fill="#a78bfa"/><rect x="92" y="218" width="40" height="96" fill="#e9d5ff"/><rect x="570" y="218" width="40" height="96" fill="#e9d5ff"/></g><rect x="278.0" y="175.0" width="148.0" height="26" rx="13" fill="#ede9fe" stroke="#0f172a" stroke-width="2"/><text x="352.0" y="193.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">H1 · 80&quot;</text><rect x="639.0" y="121.0" width="58.0" height="26" rx="13" fill="#ddd6fe" stroke="#0f172a" stroke-width="2"/><text x="668.0" y="139.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">I ×2</text><rect x="266.0" y="83.0" width="248.0" height="26" rx="13" fill="#ede9fe" stroke="#0f172a" stroke-width="2"/><text x="390.0" y="101.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">H2 · 78-1/2&quot; FLUSH</text><line x1="62" y1="158" x2="62" y2="174" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#s19rarr)" marker-end="url(#s19rarr)"/><text x="54" y="169" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#b91c1c">+1&quot; LIP</text><text x="380" y="356" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Goal: Crisp 1/2&quot; reveal above 4-sided leg sleeves</text></svg></div><div class="ikea-cover-grid"><div class="ikea-pill-box"><h4>Pieces</h4><div class="ikea-chips"><span class="ikea-chip">[H2] 78-1/2" ×1</span><span class="ikea-chip">[I] 28-1/4" ×2</span><span class="ikea-chip">[H1] 80" ×1</span></div></div><div class="ikea-pill-box"><h4>Hardware</h4><div class="ikea-chips"><span class="ikea-chip hw">#8×1-3/4" ×36</span></div></div><div class="ikea-pill-box"><h4>Tools</h4><div class="ikea-chips"><span class="ikea-chip tool">Drill (#2 Red + 1/8")</span><span class="ikea-chip tool">4 Clamps</span></div></div></div><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="19" onchange="ikeaToggleDone(19, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (20/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="21 of 28" data-ikea-idx="20" data-marker-name="Go to page 21: Rear [H2] Flush & Sides [I] +1" Lip"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">5.1</span><div><span class="ikea-slide-kicker">Aprons · Step 5.1</span><h3 class="ikea-slide-title">Rear [H2] Flush & Sides [I] +1" Lip</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(20)" aria-label="Zoom diagram for page 21">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Attach rear apron H2 flush and side aprons I with 1 inch lip" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s20arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s20rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s20garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">PRE-DRILL 1/8&quot; + SINK 1/8&quot; DEEP  •  24× #8 × 1-3/4&quot;</text><rect x="30" y="60" width="336" height="304" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/><rect x="59.0" y="73.0" width="278.0" height="26" rx="13" fill="#ede9fe" stroke="#0f172a" stroke-width="2"/><text x="198.0" y="91.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">1. REAR [H2]  78-1/2&quot;</text><rect x="54" y="136" width="288" height="90" fill="#ddd6fe" stroke="#0f172a" stroke-width="2.8"/><line x1="48" y1="136" x2="348" y2="136" stroke="#15803d" stroke-width="3" stroke-dasharray="6,4"/><text x="198" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#15803d">TOP FLUSH (0&quot; LIP!)</text><circle cx="78" cy="158" r="5" fill="#15803d"/><circle cx="78" cy="204" r="5" fill="#15803d"/><circle cx="138" cy="158" r="5" fill="#15803d"/><circle cx="138" cy="204" r="5" fill="#15803d"/><circle cx="198" cy="158" r="5" fill="#15803d"/><circle cx="198" cy="204" r="5" fill="#15803d"/><circle cx="258" cy="158" r="5" fill="#15803d"/><circle cx="258" cy="204" r="5" fill="#15803d"/><circle cx="318" cy="158" r="5" fill="#15803d"/><circle cx="318" cy="204" r="5" fill="#15803d"/><text x="198" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">5 PAIRS = 10× #8 → [B3]</text><text x="198" y="294" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#475569">Between side aprons</text><rect x="394" y="60" width="336" height="304" rx="10" fill="#faf5ff" stroke="#0f172a" stroke-width="2.4"/><rect x="408.0" y="73.0" width="308.0" height="26" rx="13" fill="#ddd6fe" stroke="#0f172a" stroke-width="2"/><text x="562.0" y="91.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">2. SIDES [I] ×2  28-1/4&quot;</text><rect x="422" y="136" width="280" height="90" fill="#c4b5fd" stroke="#0f172a" stroke-width="2.8"/><rect x="434" y="226" width="44" height="58" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.2"/><rect x="646" y="226" width="44" height="58" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.2"/><line x1="416" y1="156" x2="708" y2="156" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,4"/><text x="562" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="900" fill="#b91c1c">+1&quot; LIP ABOVE DECK!</text><circle cx="438" cy="162" r="5" fill="#15803d"/><circle cx="438" cy="206" r="5" fill="#15803d"/><circle cx="512" cy="184" r="5" fill="#15803d"/><circle cx="562" cy="184" r="5" fill="#15803d"/><circle cx="612" cy="184" r="5" fill="#15803d"/><circle cx="686" cy="162" r="5" fill="#15803d"/><circle cx="686" cy="206" r="5" fill="#15803d"/><text x="562" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">7 / SIDE = 14× #8</text><text x="562" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#15803d">Rest bottom on outer leg sleeves!</text></svg></div><p class="ikea-caption">Pre-drill & sink 1/8" deep. H2 top flush (0" lip); I rests on leg sleeves.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="20" onchange="ikeaToggleDone(20, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (21/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="22 of 28" data-ikea-idx="21" data-marker-name="Go to page 22: Front [H1] 80" Overlaps Sides"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">5.2</span><div><span class="ikea-slide-kicker">Aprons · Step 5.2</span><h3 class="ikea-slide-title">Front [H1] 80" Overlaps Sides</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(21)" aria-label="Zoom diagram for page 22">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Attach 80 inch front apron H1 overlapping sides with 12 screws" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s21arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s21rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s21garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">FRONT APRON [H1] (80&quot;)  •  12× #8 × 1-3/4&quot; (PRE-DRILL &amp; SINK 1/8&quot;)</text><rect x="64" y="102" width="632" height="106" fill="#c4b5fd" stroke="#0f172a" stroke-width="3"/><rect x="78" y="208" width="54" height="86" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.6"/><rect x="628" y="208" width="54" height="86" fill="#e9d5ff" stroke="#0f172a" stroke-width="2.6"/><line x1="56" y1="126" x2="704" y2="126" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="6,4"/><text x="380" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#b91c1c">+1&quot; CUSHION LIP  (REST ON FRONT LEG SLEEVES)</text><circle cx="92" cy="138" r="6" fill="#15803d"/><circle cx="92" cy="186" r="6" fill="#15803d"/><circle cx="206" cy="138" r="6" fill="#15803d"/><circle cx="206" cy="186" r="6" fill="#15803d"/><circle cx="322" cy="138" r="6" fill="#15803d"/><circle cx="322" cy="186" r="6" fill="#15803d"/><circle cx="438" cy="138" r="6" fill="#15803d"/><circle cx="438" cy="186" r="6" fill="#15803d"/><circle cx="554" cy="138" r="6" fill="#15803d"/><circle cx="554" cy="186" r="6" fill="#15803d"/><circle cx="668" cy="138" r="6" fill="#15803d"/><circle cx="668" cy="186" r="6" fill="#15803d"/><line x1="64" y1="240" x2="92" y2="240" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s21arr)" marker-end="url(#s21arr)"/><text x="78" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#0f172a">1-1/2&quot;</text><text x="380" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">OVERLAPS SIDES [I]  •  2×6 PAIRS = 12 SCREWS</text><text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#15803d">Rest bottom edge right on top of front leg sleeves (Z = 12-3/4&quot;)</text></svg></div><p class="ikea-caption">Rest on front leg sleeves (+1" lip). Pre-drill & sink 12× #8 × 1-3/4".</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="21" onchange="ikeaToggleDone(21, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (22/28)</span></div></article><article class="ikea-slide is-cover" role="group" aria-roledescription="slide" aria-label="23 of 28" data-ikea-idx="22" data-marker-name="Go to page 23: 2× Drop-In 10° Backrests"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">06</span><div><span class="ikea-slide-kicker">Section 06 · Back — What you are building</span><h3 class="ikea-slide-title">2× Drop-In 10° Backrests</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(22)" aria-label="Zoom diagram for page 23">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Two finished drop-in 10 degree backrest modules" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s22arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s22rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s22garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><polygon points="104,132 346,132 328,284 86,284" fill="#fed7aa"/><polygon points="148,284 176,284 176,336 148,336" fill="#fb923c"/><polygon points="278,284 306,284 306,336 278,336" fill="#fb923c"/><polygon points="414,132 656,132 638,284 396,284" fill="#fed7aa"/><polygon points="458,284 486,284 486,336 458,336" fill="#fb923c"/><polygon points="588,284 616,284 616,336 588,336" fill="#fb923c"/></g><rect x="67.0" y="195.0" width="298.0" height="26" rx="13" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><text x="216.0" y="213.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">[L1] 39-1/4&quot; × 15&quot;</text><rect x="377.0" y="195.0" width="298.0" height="26" rx="13" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><text x="526.0" y="213.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">[L2] 39-1/4&quot; × 15&quot;</text><rect x="123.0" y="345.0" width="78.0" height="26" rx="13" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/><text x="162.0" y="363.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">[K] ×2</text><rect x="563.0" y="345.0" width="78.0" height="26" rx="13" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/><text x="602.0" y="363.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">[K] ×2</text><text x="380" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#0f172a">2 INDEPENDENT 10° DROP-IN BACKRESTS</text><text x="380" y="384" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#15803d">Lift straight out for flat Table Mode!</text></svg></div><div class="ikea-cover-grid"><div class="ikea-pill-box"><h4>Pieces</h4><div class="ikea-chips"><span class="ikea-chip">[K] 22" ×4</span><span class="ikea-chip">[L] 39-1/4" × 15" ×2</span></div></div><div class="ikea-pill-box"><h4>Hardware</h4><div class="ikea-chips"><span class="ikea-chip hw">#8×1-3/4" ×12</span><span class="ikea-chip hw">Wood Glue</span></div></div><div class="ikea-pill-box"><h4>Tools</h4><div class="ikea-chips"><span class="ikea-chip tool">Circular Saw</span><span class="ikea-chip tool">Drill (#2 Red + 1/8")</span><span class="ikea-chip tool">Speed Square</span><span class="ikea-chip tool">Scrap 2×4</span></div></div></div><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="22" onchange="ikeaToggleDone(22, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (23/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="24 of 28" data-ikea-idx="23" data-marker-name="Go to page 24: 4-Mark Cut Template on [K] ×4"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">6.1</span><div><span class="ikea-slide-kicker">Back · Step 6.1</span><h3 class="ikea-slide-title">4-Mark Cut Template on [K] ×4</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(23)" aria-label="Zoom diagram for page 24">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="4-mark cut template for single-ply 2x4 backrest uprights K" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s23arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s23rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s23garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">4× [K] 22&quot; BLANKS  •  MEASURE FROM SQUARE TOP END!</text><rect x="64" y="120" width="540" height="126" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6,4"/><polygon points="64,120 494,120 494,174 604,174 604,246 472,246 64,246" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/><line x1="494" y1="120" x2="472" y2="246" stroke="#b91c1c" stroke-width="3.2" stroke-dasharray="7,4"/><line x1="494" y1="174" x2="604" y2="174" stroke="#b91c1c" stroke-width="3.2"/><line x1="64" y1="96" x2="494" y2="96" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#s23rarr)" marker-end="url(#s23rarr)"/><text x="279" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#b91c1c">18-1/2&quot; (FRONT EDGE)</text><line x1="64" y1="272" x2="472" y2="272" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#s23rarr)" marker-end="url(#s23rarr)"/><text x="268" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#b91c1c">17-7/8&quot; (BACK EDGE)</text><line x1="516" y1="120" x2="516" y2="174" stroke="#15803d" stroke-width="2.2" marker-start="url(#s23garr)" marker-end="url(#s23garr)"/><text x="528" y="152" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#15803d">1-7/16&quot; PEG</text><line x1="516" y1="174" x2="516" y2="246" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s23arr)" marker-end="url(#s23arr)"/><text x="528" y="214" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#0f172a">2-1/8&quot; LEDGE</text><line x1="494" y1="152" x2="604" y2="152" stroke="#0f172a" stroke-width="2.2" marker-start="url(#s23arr)" marker-end="url(#s23arr)"/><text x="549" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#0f172a">3-1/2&quot;</text><rect x="528" y="122" width="74" height="50" fill="#fee2e2" fill-opacity="0.7" stroke="#b91c1c" stroke-width="1.6"/><text x="565" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#b91c1c">CUT OFF</text><text x="86" y="188" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#0f172a">TOP (0&quot;)</text><rect x="116" y="318" width="528" height="52" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.4"/><text x="380" y="342" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#15803d">BOTH LONG 2×4 EDGES STAY UNCUT!</text><text x="380" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Use speed square 90° to angled line to draw the 3-1/2&quot; peg.</text></svg></div><p class="ikea-caption">From TOP end: 18-1/2" front · 17-7/8" back → 1-7/16" peg × 3-1/2".</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="23" onchange="ikeaToggleDone(23, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (24/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="25 of 28" data-ikea-idx="24" data-marker-name="Go to page 25: Mount [L1] & [L2] Using 2×4 Spacer"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">6.2</span><div><span class="ikea-slide-kicker">Back · Step 6.2</span><h3 class="ikea-slide-title">Mount [L1] & [L2] Using 2×4 Spacer</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(24)" aria-label="Zoom diagram for page 25">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Mount backrest panels L onto uprights K using scrap 2x4 spacer" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s24arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s24rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s24garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#0f172a">DROP [K] IN SLOTS  •  SPACER 2×4  •  12× #8 × 1-3/4&quot;</text><line x1="72" y1="306" x2="688" y2="306" stroke="#0f172a" stroke-width="3.6"/><rect x="92" y="256" width="576" height="50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6,4"/><text x="380" y="287" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="900" fill="#475569">SCRAP 2×4 SPACER (3-1/2&quot;)</text><rect x="90" y="86" width="282" height="170" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/><rect x="388" y="86" width="282" height="170" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/><line x1="372" y1="72" x2="388" y2="72" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#s24rarr)" marker-end="url(#s24rarr)"/><text x="380" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#b91c1c">3/8&quot;</text><rect x="136" y="86" width="24" height="170" fill="#fb923c" fill-opacity="0.35" stroke="#9a3412" stroke-width="2" stroke-dasharray="5,3"/><circle cx="148" cy="112" r="5.5" fill="#15803d"/><circle cx="148" cy="171" r="5.5" fill="#15803d"/><circle cx="148" cy="230" r="5.5" fill="#15803d"/><rect x="304" y="86" width="24" height="170" fill="#fb923c" fill-opacity="0.35" stroke="#9a3412" stroke-width="2" stroke-dasharray="5,3"/><circle cx="316" cy="112" r="5.5" fill="#15803d"/><circle cx="316" cy="171" r="5.5" fill="#15803d"/><circle cx="316" cy="230" r="5.5" fill="#15803d"/><rect x="430" y="86" width="24" height="170" fill="#fb923c" fill-opacity="0.35" stroke="#9a3412" stroke-width="2" stroke-dasharray="5,3"/><circle cx="442" cy="112" r="5.5" fill="#15803d"/><circle cx="442" cy="171" r="5.5" fill="#15803d"/><circle cx="442" cy="230" r="5.5" fill="#15803d"/><rect x="598" y="86" width="24" height="170" fill="#fb923c" fill-opacity="0.35" stroke="#9a3412" stroke-width="2" stroke-dasharray="5,3"/><circle cx="610" cy="112" r="5.5" fill="#15803d"/><circle cx="610" cy="171" r="5.5" fill="#15803d"/><circle cx="610" cy="230" r="5.5" fill="#15803d"/><line x1="72" y1="86" x2="72" y2="112" stroke="#15803d" stroke-width="2.2" marker-start="url(#s24garr)" marker-end="url(#s24garr)"/><text x="60" y="104" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#15803d">2&quot;</text><line x1="72" y1="230" x2="72" y2="256" stroke="#15803d" stroke-width="2.2" marker-start="url(#s24garr)" marker-end="url(#s24garr)"/><text x="60" y="248" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#15803d">2&quot;</text><text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Pre-drill 1/8&quot; centered on 1-1/2&quot; upright edge  •  Sink 1/8&quot; &amp; fill!</text></svg></div><p class="ikea-caption">Drop [K] in slots, rest [L] on flat 2×4. Pre-drill 1/8", 3× #8 / upright.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="24" onchange="ikeaToggleDone(24, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (25/28)</span></div></article><article class="ikea-slide is-cover" role="group" aria-roledescription="slide" aria-label="26 of 28" data-ikea-idx="25" data-marker-name="Go to page 26: Fill, Sand, Poly & Wax"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">07</span><div><span class="ikea-slide-kicker">Section 07 · Finish — What you are building</span><h3 class="ikea-slide-title">Fill, Sand, Poly & Wax</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(25)" aria-label="Zoom diagram for page 26">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Finished modular bench sofa with cushion, pillows, and 4 storage baskets" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s25arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s25rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s25garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"><rect x="92" y="218" width="44" height="106" fill="#e9d5ff"/><rect x="594" y="218" width="44" height="106" fill="#e9d5ff"/><rect x="84" y="168" width="562" height="50" fill="#c4b5fd"/><rect x="104" y="138" width="522" height="36" rx="10" fill="#bae6fd"/><rect x="104" y="74" width="256" height="72" rx="10" fill="#e0f2fe"/><rect x="370" y="74" width="256" height="72" rx="10" fill="#e0f2fe"/><rect x="150" y="238" width="96" height="84" rx="6" fill="#f1f5f9"/><rect x="260" y="238" width="96" height="84" rx="6" fill="#f1f5f9"/><rect x="370" y="238" width="96" height="84" rx="6" fill="#f1f5f9"/><rect x="480" y="238" width="96" height="84" rx="6" fill="#f1f5f9"/></g><rect x="281.0" y="147.0" width="168.0" height="26" rx="13" fill="#bae6fd" stroke="#0f172a" stroke-width="2"/><text x="365.0" y="165.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">78×24×4 CUSHION</text><text x="365" y="362" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#15803d">SOFA  •  BENCH  •  PLAY TABLE (+4× [N] PLUGS)</text></svg></div><div class="ikea-cover-grid"><div class="ikea-pill-box"><h4>Pieces</h4><div class="ikea-chips"><span class="ikea-chip">[N] Plugs ×4</span><span class="ikea-chip">78×24×4 Cushion</span><span class="ikea-chip">Pillows ×2</span><span class="ikea-chip">Baskets ×4</span></div></div><div class="ikea-pill-box"><h4>Hardware</h4><div class="ikea-chips"><span class="ikea-chip hw">Wood Filler</span><span class="ikea-chip hw">80/120/180 Discs</span><span class="ikea-chip hw">Water-Based Poly</span><span class="ikea-chip hw">Household Candle</span></div></div><div class="ikea-pill-box"><h4>Tools</h4><div class="ikea-chips"><span class="ikea-chip tool">5" Sander</span><span class="ikea-chip tool">Brush</span><span class="ikea-chip tool">Painter's Tape</span></div></div></div><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="25" onchange="ikeaToggleDone(25, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (26/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="27 of 28" data-ikea-idx="26" data-marker-name="Go to page 27: Fill Heads, Sand & Soften Lip"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">7.1</span><div><span class="ikea-slide-kicker">Finish · Step 7.1</span><h3 class="ikea-slide-title">Fill Heads, Sand & Soften Lip</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(26)" aria-label="Zoom diagram for page 27">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Fill recessed screw holes, sand 80 to 120 to 180 grit, and ease top lip" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s26arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s26rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s26garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><rect x="44" y="64" width="206" height="270" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6"/><rect x="103.0" y="81.0" width="88.0" height="26" rx="13" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><text x="147.0" y="99.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">1. FILL</text><rect x="82" y="138" width="130" height="72" fill="#c4b5fd" stroke="#0f172a" stroke-width="2.2"/><circle cx="114" cy="174" r="10" fill="#fde68a" stroke="#0f172a" stroke-width="2"/><circle cx="180" cy="174" r="10" fill="#fde68a" stroke="#0f172a" stroke-width="2"/><text x="147" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#0f172a">Dab wood filler</text><text x="147" y="280" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#15803d">WAIT 30 MIN</text><rect x="277" y="64" width="206" height="270" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6"/><rect x="336.0" y="81.0" width="88.0" height="26" rx="13" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/><text x="380.0" y="99.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">2. SAND</text><circle cx="380" cy="174" r="44" fill="#fef3c7" stroke="#0f172a" stroke-width="2.8"/><text x="380" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#0f172a">80→120→180</text><text x="380" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#0f172a">Sand smooth</text><text x="380" y="280" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#475569">All flat faces</text><rect x="510" y="64" width="206" height="270" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/><rect x="549.0" y="81.0" width="128.0" height="26" rx="13" fill="#bbf7d0" stroke="#0f172a" stroke-width="2"/><text x="613.0" y="99.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">3. EASE LIP</text><path d="M 556 218 L 556 154 Q 556 132 578 132 L 664 132 L 664 218 Z" fill="#c4b5fd" stroke="#0f172a" stroke-width="2.8"/><circle cx="566" cy="142" r="14" fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="4,3"/><text x="613" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#15803d">1/8&quot; SOFT EDGE</text><text x="613" y="280" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Top +1&quot; tray lip</text></svg></div><p class="ikea-caption">Wait 30 min after filling. Sand 80 → 120 → 180; round top lip 1/8".</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="26" onchange="ikeaToggleDone(26, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (27/28)</span></div></article><article class="ikea-slide" role="group" aria-roledescription="slide" aria-label="28 of 28" data-ikea-idx="27" data-marker-name="Go to page 28: 3× Poly, Candle-Wax Pegs & Plugs"><div class="ikea-slide-head"><div class="ikea-head-left"><span class="ikea-num">7.2</span><div><span class="ikea-slide-kicker">Finish · Step 7.2</span><h3 class="ikea-slide-title">3× Poly, Candle-Wax Pegs & Plugs</h3></div></div><button type="button" class="ikea-zoom-btn no-print" onclick="ikeaZoomSlide(27)" aria-label="Zoom diagram for page 28">🔍 Zoom</button></div><div class="ikea-svg-frame"><svg role="img" aria-label="Mask pegs, apply 3 coats poly, and wax pegs plus 4 table-mode plugs" viewBox="0 0 760 400" class="ikea-svg" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="400" fill="#ffffff" rx="10"/><defs>
+    <marker id="s27arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="s27rarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="s27garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs><rect x="44" y="64" width="206" height="270" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.6"/><rect x="78.0" y="81.0" width="138.0" height="26" rx="13" fill="#bae6fd" stroke="#0f172a" stroke-width="2"/><text x="147.0" y="99.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">1. MASK PEGS</text><polygon points="108,128 164,128 158,200 102,200" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/><rect x="102" y="200" width="38" height="44" fill="#0284c7" stroke="#0f172a" stroke-width="2.4"/><text x="147" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#0c4a6e">3-1/2&quot; TAPE</text><text x="147" y="296" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Keep pegs bare!</text><rect x="277" y="64" width="206" height="270" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6"/><rect x="321.0" y="81.0" width="118.0" height="26" rx="13" fill="#fef08a" stroke="#0f172a" stroke-width="2"/><text x="380.0" y="99.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">2. 3× POLY</text><rect x="334" y="140" width="92" height="90" rx="8" fill="#fef3c7" stroke="#0f172a" stroke-width="2.8"/><text x="380" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#92400e">POLY</text><text x="380" y="274" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="900" fill="#0f172a">3 thin coats</text><text x="380" y="296" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#475569">Water-based</text><rect x="510" y="64" width="206" height="270" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/><rect x="544.0" y="81.0" width="138.0" height="26" rx="13" fill="#bbf7d0" stroke="#0f172a" stroke-width="2"/><text x="613.0" y="99.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#0f172a">3. WAX + [N]</text><rect x="556" y="146" width="32" height="72" fill="#fed7aa" stroke="#0f172a" stroke-width="2.4"/><rect x="606" y="160" width="54" height="58" fill="#86efac" stroke="#0f172a" stroke-width="2.4"/><text x="633" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="900" fill="#14532d">[N]</text><text x="613" y="274" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="900" fill="#15803d">Rub candle wax</text><text x="613" y="296" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Pegs + 4× plugs!</text></svg></div><p class="ikea-caption">Tape off bottom 3-1/2" pegs first! Rub candle wax after poly dries.</p><div class="ikea-slide-foot"><label class="ikea-done-label"><input type="checkbox" data-ikea-done="27" onchange="ikeaToggleDone(27, this.checked)"/><span>Done</span></label><span class="mono" style="font-size:0.75rem; font-weight:800; color:#475569;">Swipe or tap Next → &nbsp; (28/28)</span></div></article>
+        </div>
+
+        <p class="visually-hidden" id="ikea-status" role="status" aria-live="polite"></p>
+        <nav class="ikea-dots no-print" id="ikea-dots" aria-label="Choose an instruction page"></nav>
+      </div>
+    </section>
+    </div>
+    <div class="edition-v1">
+    <section class="card" id="sec-ikea-v1" data-view="ikea">
+      <h3>IKEA-Style Booklet Available for V2 Simplified</h3>
+      <p>The 28-page swipeable shop booklet matches the V2 build (4-sided leg sleeves, zero chiseling, zero miters).</p>
+      <button type="button" class="gs-cta-btn" onclick="setDesignEdition('v2')">Switch to V2 IKEA Guide →</button>
+    </section>
+    </div>
+    
+    <div class="edition-v2">
     <section class="card" id="sec-5-v2" data-view="blueprints all">
       <div class="section-header">
         <div>
@@ -3679,7 +4355,7 @@
         <span class="section-num">Module 04 // V2 Roadmap</span>
       </div>
       <p>7 straightforward phases with <strong>zero chiseling, zero end-grain mortising, zero pocket holes, zero long taper rips, and zero 45° miters</strong>.</p>
-      <div class="no-print" style="margin:0.75rem 0 1rem;"><button type="button" class="gs-cta-btn outline" onclick="document.getElementById('sec-fastening-v2').scrollIntoView({behavior:'smooth'})">🔩 Jump to Screw-Placement Map &amp; Leg-Sleeve Glue-Up Guide ↓</button></div>
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.75rem 0 1rem;"><button type="button" class="gs-cta-btn" onclick="switchSitePage('ikea')">📘 Open Swipeable IKEA Tablet Guide (28 Pages) →</button><button type="button" class="gs-cta-btn outline" onclick="document.getElementById('sec-fastening-v2').scrollIntoView({behavior:'smooth'})">🔩 Jump to Screw-Placement Map &amp; Leg-Sleeve Glue-Up Guide ↓</button></div>
       <div class="shop-phase-bar no-print">
         <div class="shop-phase-pills" role="group" aria-label="Jump to build phase">
           <button type="button" class="shop-pill active" data-jp="1" onclick="selectShopPhase(1)">P1</button>
@@ -5351,6 +6027,10 @@
       <span>Cuts</span>
       <span class="nav-badge" id="badge-cuts"></span>
     </button>
+    <button type="button" class="gs-bnav-btn" data-bnav="ikea" onclick="switchSitePage('ikea')">
+      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>IKEA</span>
+    </button>
     <button type="button" class="gs-bnav-btn" data-bnav="roadmap" onclick="switchSitePage('roadmap')">
       <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
       <span>Steps</span>
@@ -5359,10 +6039,6 @@
     <button type="button" class="gs-bnav-btn" data-bnav="blueprints" onclick="switchSitePage('blueprints')">
       <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
       <span>Plans</span>
-    </button>
-    <button type="button" class="gs-bnav-btn" data-bnav="all" onclick="switchSitePage('all')">
-      <svg class="gs-icon gs-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Manual</span>
     </button>
   </nav>
 
@@ -5389,14 +6065,16 @@
       studio: '3D CAD studio, video walkthrough & Z-stack spec',
       materials: 'Tool checklist, shopping list & SVG cut maps',
       blueprints: 'Orthographic architectural blueprints & structural audit',
+      ikea: 'IKEA-style 28-page swipeable cut & assembly tablet booklet',
       roadmap: '7-phase step-by-step assembly roadmap',
       all: 'Full manual: all 8 engineering & assembly sections'
     };
 
     function switchSitePage(page, skipScroll = false) {
-      const valid = ['studio', 'materials', 'blueprints', 'roadmap', 'all'];
+      const valid = ['studio', 'materials', 'blueprints', 'ikea', 'roadmap', 'all'];
       const target = valid.includes(page) ? page : 'studio';
       document.body.setAttribute('data-page', target);
+      if (target !== 'ikea') document.body.classList.remove('ikea-fullscreen');
 
       document.querySelectorAll('[data-nav]').forEach(el => {
         const active = el.getAttribute('data-nav') === target;
@@ -5411,6 +6089,7 @@
         el.classList.toggle('active', el.getAttribute('data-bnav') === target);
       });
       if (typeof updateCADRenderLoop === 'function') updateCADRenderLoop();
+      if (target === 'ikea' && typeof syncIkeaOnShow === 'function') syncIkeaOnShow();
       const lbl = document.getElementById('active-view-label');
       if (lbl && GS_VIEW_TITLES[target]) lbl.textContent = GS_VIEW_TITLES[target];
 
@@ -5893,10 +6572,11 @@
       initSVGZoom();
       initWakeLock();
       initFocusMode();
+      if (typeof initIkeaBooklet === 'function') initIkeaBooklet();
       updateShopProgress();
       const preset = window.__INITIAL_GS_PAGE;
       const hash = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (['studio', 'materials', 'blueprints', 'roadmap', 'all'].includes(hash)) {
+      if (['studio', 'materials', 'blueprints', 'ikea', 'roadmap', 'all'].includes(hash)) {
         switchSitePage(hash, true);
       } else if (preset) {
         switchSitePage(preset, true);
@@ -7186,6 +7866,192 @@
         }
       }
       setBuildPhase(phaseNum);
+    }
+
+    
+    // IKEA-Style Swipeable Tablet Carousel (Modern Web Guidance scroll-snap pattern)
+    const IKEA_TOTAL = 28;
+    const IKEA_CHAPTER_STARTS = [0, 5, 10, 14, 17, 19, 22, 25];
+    let ikeaSettledIdx = 0;
+    let ikeaPendingTarget = null;
+    let ikeaRafId = null;
+    let ikeaSettleTimer = null;
+
+    function ikeaGetTrack() { return document.getElementById('ikea-track'); }
+    function ikeaGetSlides() {
+      const t = ikeaGetTrack();
+      return t ? Array.from(t.querySelectorAll('.ikea-slide')) : [];
+    }
+
+    function ikeaNearestIndex() {
+      const track = ikeaGetTrack();
+      const slides = ikeaGetSlides();
+      if (!track || !slides.length) return 0;
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bestDist = Infinity;
+      for (let i = 0; i < slides.length; i++) {
+        const sCenter = slides[i].offsetLeft + slides[i].offsetWidth / 2;
+        const d = Math.abs(sCenter - center);
+        if (d < bestDist) { bestDist = d; best = i; }
+      }
+      return best;
+    }
+
+    function ikeaChapterFor(idx) {
+      let ch = 0;
+      for (let i = 0; i < IKEA_CHAPTER_STARTS.length; i++) {
+        if (idx >= IKEA_CHAPTER_STARTS[i]) ch = IKEA_CHAPTER_STARTS[i];
+      }
+      return ch;
+    }
+
+    function ikeaSyncMarkers(idx) {
+      const dots = document.querySelectorAll('#ikea-dots .ikea-dot');
+      dots.forEach((d, i) => {
+        if (i === idx) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+      const chStart = ikeaChapterFor(idx);
+      document.querySelectorAll('.ikea-ch-btn').forEach(b => {
+        const start = parseInt(b.getAttribute('data-ikea-jump'), 10);
+        if (start === chStart) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+      const counter = document.getElementById('ikea-page-counter');
+      if (counter) counter.textContent = `Page ${idx + 1} / ${IKEA_TOTAL}`;
+    }
+
+    function ikeaOnSettled(announce) {
+      const track = ikeaGetTrack();
+      if (!track) return;
+      const idx = ikeaNearestIndex();
+      ikeaPendingTarget = null;
+      const prevBtn = document.getElementById('ikea-btn-prev');
+      const nextBtn = document.getElementById('ikea-btn-next');
+      const activeEl = document.activeElement;
+      if (prevBtn) prevBtn.disabled = (idx <= 0);
+      if (nextBtn) nextBtn.disabled = (idx >= IKEA_TOTAL - 1);
+      // WCAG focus redirect if focused button just became disabled
+      if (prevBtn && prevBtn.disabled && activeEl === prevBtn && nextBtn) nextBtn.focus();
+      if (nextBtn && nextBtn.disabled && activeEl === nextBtn && prevBtn) prevBtn.focus();
+      ikeaSyncMarkers(idx);
+      if (announce && idx !== ikeaSettledIdx) {
+        const st = document.getElementById('ikea-status');
+        if (st) st.textContent = `Slide ${idx + 1} of ${IKEA_TOTAL}`;
+      }
+      ikeaSettledIdx = idx;
+      try { localStorage.setItem('gs_ikea_slide', String(idx)); } catch (e) {}
+    }
+
+    function ikeaGoTo(idx, instant = false) {
+      const track = ikeaGetTrack();
+      const slides = ikeaGetSlides();
+      if (!track || !slides.length) return;
+      const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+      const slide = slides[clamped];
+      const targetLeft = Math.max(0, slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ikeaPendingTarget = clamped;
+      ikeaSyncMarkers(clamped);
+      track.scrollTo({ left: targetLeft, behavior: (instant || reduced) ? 'auto' : 'smooth' });
+      if (instant || reduced || Math.abs(track.scrollLeft - targetLeft) < 2) {
+        ikeaOnSettled(false);
+      }
+    }
+
+    function ikeaStep(delta) {
+      const base = ikeaPendingTarget !== null ? ikeaPendingTarget : ikeaNearestIndex();
+      ikeaGoTo(base + delta);
+    }
+
+    function ikeaToggleDone(idx, checked) {
+      try { localStorage.setItem('gs_ikea_done_' + idx, checked ? '1' : '0'); } catch (e) {}
+      const dot = document.querySelector(`#ikea-dots .ikea-dot[data-dot-idx="${idx}"]`);
+      if (dot) dot.classList.toggle('is-done', checked);
+    }
+
+    function ikeaZoomSlide(idx) {
+      const slides = ikeaGetSlides();
+      const svg = slides[idx] && slides[idx].querySelector('svg');
+      if (svg && typeof openSvgZoom === 'function') openSvgZoom(svg);
+    }
+
+    function toggleIkeaFullscreen() {
+      const on = document.body.classList.toggle('ikea-fullscreen');
+      const btn = document.getElementById('btn-ikea-fs');
+      if (btn) btn.textContent = on ? '✕ Exit' : '⛶ Fullscreen';
+      setTimeout(() => ikeaGoTo(ikeaNearestIndex(), true), 60);
+    }
+
+    function syncIkeaOnShow() {
+      const track = ikeaGetTrack();
+      if (!track || !track.clientWidth) return;
+      let saved = 0;
+      try {
+        const s = parseInt(localStorage.getItem('gs_ikea_slide') || '0', 10);
+        if (!Number.isNaN(s) && s >= 0 && s < IKEA_TOTAL) saved = s;
+      } catch (e) {}
+      setTimeout(() => ikeaGoTo(saved, true), 40);
+    }
+
+    function initIkeaBooklet() {
+      const track = ikeaGetTrack();
+      const dotsNav = document.getElementById('ikea-dots');
+      const slides = ikeaGetSlides();
+      if (!track || !dotsNav || !slides.length) return;
+
+      // Build accessible marker dots
+      dotsNav.innerHTML = '';
+      slides.forEach((sl, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ikea-dot';
+        b.setAttribute('data-dot-idx', String(i));
+        b.setAttribute('aria-label', sl.getAttribute('data-marker-name') || `Go to page ${i + 1}`);
+        b.addEventListener('click', () => ikeaGoTo(i));
+        dotsNav.appendChild(b);
+      });
+
+      // Restore Done states
+      for (let i = 0; i < slides.length; i++) {
+        let done = false;
+        try { done = localStorage.getItem('gs_ikea_done_' + i) === '1'; } catch (e) {}
+        const cb = slides[i].querySelector(`input[data-ikea-done="${i}"]`);
+        if (cb) cb.checked = done;
+        const dot = dotsNav.querySelector(`[data-dot-idx="${i}"]`);
+        if (dot && done) dot.classList.add('is-done');
+      }
+
+      // Live rAF-throttled scroll listener (skip while click scroll pending)
+      track.addEventListener('scroll', () => {
+        if (ikeaPendingTarget !== null) return;
+        if (ikeaRafId) return;
+        ikeaRafId = requestAnimationFrame(() => {
+          ikeaRafId = null;
+          ikeaSyncMarkers(ikeaNearestIndex());
+        });
+      }, { passive: true });
+
+      // Single settle handler: scrollend if supported, else debounced scroll
+      if ('onscrollend' in window) {
+        track.addEventListener('scrollend', () => ikeaOnSettled(true), { passive: true });
+      } else {
+        track.addEventListener('scroll', () => {
+          clearTimeout(ikeaSettleTimer);
+          ikeaSettleTimer = setTimeout(() => ikeaOnSettled(true), 120);
+        }, { passive: true });
+      }
+
+      // Keyboard Left / Right when viewing IKEA page
+      window.addEventListener('keydown', (ev) => {
+        if (document.body.getAttribute('data-page') !== 'ikea') return;
+        const tag = (ev.target && ev.target.tagName) || '';
+        if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(tag)) return;
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); ikeaStep(1); }
+        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); ikeaStep(-1); }
+      });
+
+      syncIkeaOnShow();
     }
 
     window.addEventListener('DOMContentLoaded', initCAD);
