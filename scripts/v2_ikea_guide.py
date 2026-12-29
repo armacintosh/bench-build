@@ -714,30 +714,28 @@ def _svg_13_lock_legs() -> str:
 def _svg_14_slots_cover() -> str:
     body = (
         '<g stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round">'
-        # Perimeter base
-        '<polygon points="90,174 610,174 666,118 146,118" fill="#f8fafc"/>'
-        # Left & right side rails D
-        '<polygon points="90,174 146,118 164,118 108,174" fill="#bbf7d0"/>'
-        '<polygon points="592,174 648,118 666,118 610,174" fill="#bbf7d0"/>'
-        # Raised rear channel B3 + F
-        '<polygon points="146,102 666,102 666,132 146,132" fill="#fecaca"/>'
-        '<polygon points="154,84 674,84 674,112 154,112" fill="#fef08a"/>'
+        # Perimeter base with Deck [G] already installed!
+        '<polygon points="90,174 610,174 666,118 146,118" fill="#fde68a"/>'
+        '<polygon points="90,174 610,174 610,190 90,190" fill="#f59e0b"/>'
+        # Raised rear channel B3 + F behind Deck [G]
+        '<polygon points="146,102 666,102 666,120 146,120" fill="#fecaca"/>'
+        '<polygon points="154,84 674,84 674,104 154,104" fill="#fef08a"/>'
         # 4 dark green backrest slot openings
         '<rect x="206" y="102" width="18" height="16" fill="#15803d"/>'
         '<rect x="332" y="102" width="18" height="16" fill="#15803d"/>'
         '<rect x="440" y="102" width="18" height="16" fill="#15803d"/>'
         '<rect x="572" y="102" width="18" height="16" fill="#15803d"/>'
-        # Front beam
-        '<polygon points="90,174 610,174 610,204 90,204" fill="#fef08a"/>'
+        # Front beam under Deck [G]
+        '<polygon points="90,190 610,190 610,218 90,218" fill="#fef08a"/>'
         # Short legs stub
-        '<rect x="92" y="204" width="38" height="92" fill="#e9d5ff"/>'
-        '<rect x="570" y="204" width="38" height="92" fill="#e9d5ff"/>'
+        '<rect x="92" y="218" width="38" height="86" fill="#e9d5ff"/>'
+        '<rect x="570" y="218" width="38" height="86" fill="#e9d5ff"/>'
         '</g>'
-        + _tag(100, 134, "D ×2", "#bbf7d0")
-        + _tag(410, 62, "RAISED +3/4&quot;  [F] + [B3]", "#fecaca")
-        + '<text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#15803d">Goal: Closed perimeter + 4 clean 1-5/8&quot; × 1-1/2&quot; backrest slots</text>'
+        + _tag(372, 152, "[G] DECK ALREADY ON", "#fef08a")
+        + _tag(410, 62, "2-STAGE: [F] → [B2], THEN [B3] → [F]", "#fecaca")
+        + '<text x="380" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#15803d">Goal: Four 1-5/8&quot; × 1-1/2&quot; slots flush with Deck [G] + 8× plug stops</text>'
     )
-    return _svg("s14", "Finished perimeter frame and raised rear backrest slot channel", body)
+    return _svg("s14", "Raised rear backrest slot channel mounted flush behind installed seat deck G", body)
 
 
 def _svg_15_side_rails() -> str:
@@ -780,66 +778,139 @@ def _svg_15_side_rails() -> str:
     return _svg("s15", "Inside face and top-down corner view for toe-screwing side rails D at 45 degrees inset 1/4 inch from leg sleeve", body)
 
 
-def _svg_16_spacers_slots() -> str:
-    # Exact spacer sequence across 78.5"
+def _svg_16a_spacers_stage1() -> str:
     segs = [
-        ("7&quot;", 62, "#fecaca", 2),
-        ("GAP", 18, "#86efac", 0),
-        ("22-3/4&quot;", 180, "#fecaca", 3),
-        ("GAP", 18, "#86efac", 0),
-        ("12-1/2&quot;", 102, "#fecaca", 2),
-        ("GAP", 18, "#86efac", 0),
-        ("22-3/4&quot;", 180, "#fecaca", 3),
-        ("GAP", 18, "#86efac", 0),
-        ("7&quot;", 62, "#fecaca", 2),
+        ("7&quot;", 62, "#fecaca", "×2"),
+        ("GAP", 18, "#86efac", ""),
+        ("22-3/4&quot;", 180, "#fecaca", "×3"),
+        ("GAP", 18, "#86efac", ""),
+        ("12-1/2&quot;", 102, "#fecaca", "×2"),
+        ("GAP", 18, "#86efac", ""),
+        ("22-3/4&quot;", 180, "#fecaca", "×3"),
+        ("GAP", 18, "#86efac", ""),
+        ("7&quot;", 62, "#fecaca", "×2"),
     ]
     parts = [
-        '<text x="380" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="900" fill="#0f172a">PROP [F] &amp; [B3] ON SCRAP 3/4&quot; PLY  •  +3/4&quot; ABOVE [B2]!</text>',
-        '<rect x="51" y="54" width="658" height="28" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>',
-        '<text x="380" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#0f172a">B2 (MAIN BACK RAIL — 3-1/2&quot; TALL × 1-1/2&quot; THICK)</text>',
-        '<rect x="51" y="132" width="658" height="28" fill="#fef08a" stroke="#15803d" stroke-width="2.8"/>',
-        '<text x="380" y="151" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#15803d">B3 (78-1/2&quot; — FLUSH WITH TOP OF [F]!)</text>',
+        '<text x="380" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="900" fill="#0f172a">STAGE 1 OF 2: SCREW 5× [F] → [B2] ONLY  (2 BOARDS = 3&quot;, 12× #10)</text>',
+        '<text x="51" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#475569">REAR VIEW ACROSS 78-1/2&quot; [B2]:</text>',
+        '<text x="709" y="54" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#15803d">ALL 4 GREEN GAPS = 1-5/8&quot;</text>',
     ]
     cx = 51
     for lbl, w, fill, cnt in segs:
-        parts.append(f'<rect x="{cx}" y="88" width="{w}" height="38" fill="{fill}" stroke="#0f172a" stroke-width="2.2"/>')
+        parts.append(f'<rect x="{cx}" y="62" width="{w}" height="42" fill="{fill}" stroke="#0f172a" stroke-width="2.2"/>')
         if lbl != "GAP":
-            parts.append(f'<text x="{cx + w/2:.1f}" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#0f172a">{lbl}</text>')
-            parts.append(f'<text x="{cx + w/2:.1f}" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#b91c1c">×{cnt}</text>')
+            parts.append(f'<text x="{cx + w/2:.1f}" y="87" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#0f172a">{lbl}</text>')
+            parts.append(f'<text x="{cx + w/2:.1f}" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#b91c1c">{cnt}</text>')
         cx += w
-    parts.append('<text x="380" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#b91c1c">12× #10 (F→B2)  +  12× #10 (B3→F)  •  ALL 4 GAPS = 1-5/8&quot;!</text>')
-    # BOTTOM LEFT: SIDE (Y-Z) CROSS-SECTION showing +3/4" raise & wide 3-1/2" faces together!
-    parts.append('<rect x="34" y="214" width="388" height="162" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>')
-    parts.append('<text x="228" y="234" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">SIDE (Y–Z) SECTION: WIDE 3-1/2&quot; FACES</text>')
-    parts.append('<rect x="114" y="268" width="40" height="82" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>')
-    parts.append('<rect x="154" y="246" width="40" height="82" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/>')
-    parts.append('<rect x="194" y="246" width="40" height="82" fill="#fef08a" stroke="#15803d" stroke-width="2.4"/>')
-    # 3/4" scrap ply shim underneath F and B3
-    parts.append('<rect x="154" y="328" width="80" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,2"/>')
-    parts.append('<text x="194" y="343" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="900" fill="#0f172a">3/4&quot; PLY</text>')
-    parts.append('<text x="134" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#0f172a">B2</text>')
-    parts.append('<text x="174" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#0f172a">F</text>')
-    parts.append('<text x="214" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#14532d">B3</text>')
-    # Screw arrows
-    parts.append('<line x1="286" y1="282" x2="128" y2="282" stroke="#b91c1c" stroke-width="2.6" marker-end="url(#s16rarr)"/>')
-    parts.append('<text x="348" y="280" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">1) F → B2</text>')
-    parts.append('<text x="348" y="293" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#b91c1c">2) B3 → F</text>')
-    parts.append('<text x="348" y="316" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#15803d">2-3/4&quot; overlap</text>')
-    parts.append('<text x="348" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#475569">All 1-1/2&quot; thick</text>')
-    parts.append(_dim("s16", 94, 246, 94, 268, "+3/4&quot;", 88, 260, "#15803d", 9.5, "end"))
-    # BOTTOM RIGHT: slot stop screws inset
-    parts.append('<rect x="440" y="214" width="288" height="162" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/>')
-    parts.append('<rect x="462" y="250" width="26" height="104" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>')
-    parts.append('<rect x="488" y="250" width="40" height="104" fill="#ffffff" stroke="#15803d" stroke-width="2"/>')
-    parts.append('<rect x="528" y="250" width="26" height="104" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>')
-    parts.append('<circle cx="496" cy="336" r="5" fill="#15803d"/>')
-    parts.append('<circle cx="520" cy="336" r="5" fill="#15803d"/>')
-    parts.append('<text x="584" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#065f46">STOP SCREWS (8× #8)</text>')
-    parts.append('<text x="640" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#0f172a">3-5/8&quot; DOWN</text>')
-    parts.append('<text x="640" y="304" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">on 3-1/2&quot; inner</text>')
-    parts.append('<text x="640" y="320" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">slot walls</text>')
-    parts.append('<text x="640" y="344" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#15803d">1/4&quot; head sticks out</text>')
-    return _svg("s16", "Spacer layout, side cross-section showing F and B3 raised 3/4 inch on scrap ply against B2, and slot stop screws", "".join(parts))
+    parts.append('<text x="380" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#15803d">Drop scrap 2×4 (1-1/2&quot;) + 1/8&quot; cardboard shim (= 1-5/8&quot;) inside each gap as a gauge block!</text>')
+    # BOTTOM: LARGE SIDE (Y-Z) SECTION — OVERHANG STOP + 2-BOARD SCREW ONLY
+    parts.append('<rect x="26" y="150" width="708" height="232" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>')
+    parts.append(_tag(226, 172, "SIDE (Y–Z) SECTION — STAGE 1", "#fef08a"))
+    # Deck [G] already on top of [B2]
+    parts.append('<rect x="52" y="218" width="188" height="24" fill="#fde68a" stroke="#0f172a" stroke-width="2.4"/>')
+    parts.append('<text x="118" y="234" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#92400e">DECK [G] (3/4&quot;)</text>')
+    # Overhanging flat board clamped on top of [G]
+    parts.append('<rect x="74" y="196" width="276" height="22" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4"/>')
+    parts.append('<text x="212" y="211" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#0f172a">CLAMPED TOP STOP (OVERHANGS 3&quot;)</text>')
+    # Simple clamp icon holding stop board to Deck G
+    parts.append('<path d="M 66 188 L 66 250 L 92 250" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    parts.append('<path d="M 66 188 L 92 188" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>')
+    # [B2] mounted 13" off floor
+    parts.append('<rect x="184" y="242" width="56" height="106" fill="#fef08a" stroke="#0f172a" stroke-width="2.6"/>')
+    parts.append('<text x="212" y="317" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="900" fill="#0f172a">B2</text>')
+    parts.append('<text x="212" y="335" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#475569">1-1/2&quot;</text>')
+    # [F] pushed UP tightly against underside of overhang!
+    parts.append('<rect x="240" y="218" width="56" height="106" fill="#fecaca" stroke="#0f172a" stroke-width="2.6"/>')
+    parts.append('<text x="268" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#7f1d1d">F</text>')
+    # Green PUSH UP arrow under [F]
+    parts.append('<line x1="268" y1="354" x2="268" y2="330" stroke="#15803d" stroke-width="3.6" marker-end="url(#s16agarr)"/>')
+    parts.append('<text x="268" y="369" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#15803d">PUSH UP</text>')
+    # Empty air callout below B2
+    parts.append('<text x="116" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#64748b">13&quot; EMPTY AIR</text>')
+    parts.append('<text x="116" y="328" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#64748b">(do not prop from floor)</text>')
+    # Two red #10 x 2-1/2" arrows entering [F] back face, stopping 1" deep inside [B2]!
+    parts.append('<line x1="342" y1="260" x2="206" y2="260" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s16ararr)"/>')
+    parts.append('<line x1="342" y1="294" x2="206" y2="294" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s16ararr)"/>')
+    parts.append('<text x="348" y="264" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#b91c1c">1-1/2&quot; ↓</text>')
+    parts.append('<text x="348" y="298" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900" fill="#b91c1c">2-1/2&quot; ↓</text>')
+    parts.append('<line x1="296" y1="218" x2="320" y2="218" stroke="#0f172a" stroke-width="1.6"/>')
+    parts.append('<line x1="296" y1="242" x2="320" y2="242" stroke="#0f172a" stroke-width="1.6"/>')
+    parts.append('<text x="324" y="234" font-family="JetBrains Mono, monospace" font-size="9" font-weight="900" fill="#15803d">3/4&quot; NO SCREW</text>')
+    # Right-side rule card inside bottom container
+    parts.append('<rect x="424" y="168" width="292" height="196" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2.2"/>')
+    parts.append('<text x="570" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="900" fill="#b91c1c">2-BOARD SCREW RULE</text>')
+    parts.append('<text x="442" y="222" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">1. Clamp stop flat on Deck [G]</text>')
+    parts.append('<text x="442" y="248" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">2. Glue &amp; push [F] UP flush</text>')
+    parts.append('<text x="442" y="274" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#b91c1c">3. Drive 12× #10 × 2-1/2&quot;:</text>')
+    parts.append('<text x="454" y="294" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#334155">F → B2 ONLY (stops 1&quot; deep)</text>')
+    parts.append('<text x="442" y="320" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#15803d">4. Keep top 3/4&quot; screw-free!</text>')
+    parts.append('<text x="442" y="346" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Heads hide under [B3] on next page.</text>')
+    return _svg("s16a", "Stage 1: Clamp overhanging top stop on deck G, push 5 spacers F up against it, and screw F to B2 only with 12 #10 screws", "".join(parts))
+
+
+def _svg_16b_b3_stage2_and_stops() -> str:
+    body = (
+        '<text x="380" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="900" fill="#0f172a">STAGE 2 OF 2: SCREW [B3] → [F] (12× #10)  +  8× SLOT STOP SCREWS</text>'
+        # LEFT PANEL: SIDE (Y-Z) SECTION — STAGE 2 ([B3] -> [F] ONLY, NOT REACHING [B2]!)
+        '<rect x="24" y="48" width="438" height="330" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>'
+        + _tag(243, 74, "STAGE 2: [B3] → [F] ONLY", "#fed7aa")
+        # Deck [G]
+        + '<rect x="44" y="138" width="144" height="22" fill="#fde68a" stroke="#0f172a" stroke-width="2.2"/>'
+        + '<text x="100" y="153" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#92400e">DECK [G]</text>'
+        # Overhanging top stop board
+        + '<rect x="56" y="116" width="276" height="22" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<text x="194" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#0f172a">SAME 3&quot; TOP STOP OVERHANG</text>'
+        # Clamp icon
+        + '<path d="M 48 108 L 48 168 L 72 168" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<path d="M 48 108 L 72 108" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>'
+        # [B2], [F], [B3]
+        + '<rect x="140" y="160" width="48" height="106" fill="#fef08a" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="188" y="138" width="48" height="106" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="236" y="138" width="48" height="106" fill="#fef08a" stroke="#15803d" stroke-width="2.8"/>'
+        + '<text x="164" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#0f172a">B2</text>'
+        + '<text x="212" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#7f1d1d">F</text>'
+        + '<text x="260" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#14532d">B3</text>'
+        # Faded gray Stage 1 screws already buried!
+        + '<line x1="234" y1="184" x2="156" y2="184" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="4,3"/>'
+        + '<line x1="234" y1="216" x2="156" y2="216" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="4,3"/>'
+        + '<circle cx="234" cy="184" r="3.5" fill="#64748b"/>'
+        + '<circle cx="234" cy="216" r="3.5" fill="#64748b"/>'
+        # Push up arrow under B3
+        + '<line x1="260" y1="274" x2="260" y2="250" stroke="#15803d" stroke-width="3.2" marker-end="url(#s16bgarr)"/>'
+        + '<text x="260" y="287" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="900" fill="#15803d">PUSH UP</text>'
+        # Active RED Stage 2 arrows entering [B3] back 3-1/2" face -> stopping 1" inside [F]!
+        + '<line x1="336" y1="168" x2="206" y2="168" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s16brarr)"/>'
+        + '<line x1="336" y1="214" x2="206" y2="214" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#s16brarr)"/>'
+        + '<text x="342" y="172" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#b91c1c">1&quot; ↓</text>'
+        + '<text x="342" y="218" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="900" fill="#b91c1c">2-1/2&quot; ↓</text>'
+        + '<text x="394" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#b91c1c">STOPS</text>'
+        + '<text x="394" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#b91c1c">IN [F]!</text>'
+        # Bottom bullets
+        + '<rect x="44" y="298" width="398" height="66" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>'
+        + '<text x="243" y="319" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="900" fill="#b91c1c">12× #10 × 2-1/2&quot; + GLUE  (2 + 3 + 2 + 3 + 2)</text>'
+        + '<text x="243" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">Offset 1&quot; sideways so you miss Stage 1 screw heads!</text>'
+        + '<text x="243" y="355" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#475569">All [B3] heads hide behind 1×6 [H2] in Section 05.</text>'
+        # RIGHT PANEL: 4 SLOTS STOP SCREWS (8x #8)
+        + '<rect x="480" y="48" width="256" height="330" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/>'
+        + _tag(608, 74, "8× #8 SLOT STOPS", "#bbf7d0")
+        + '<rect x="504" y="108" width="40" height="148" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="544" y="108" width="84" height="148" fill="#ffffff" stroke="#15803d" stroke-width="2.4"/>'
+        + '<rect x="628" y="108" width="40" height="148" fill="#fecaca" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<text x="524" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#7f1d1d">F</text>'
+        + '<text x="648" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="900" fill="#7f1d1d">F</text>'
+        + _dim("s16b", 544, 126, 628, 126, "1-5/8&quot;", 586, 120, "#15803d", 10.5)
+        # Green stop screws sticking out 1/4" inside slot walls
+        + '<line x1="530" y1="234" x2="558" y2="234" stroke="#15803d" stroke-width="4.5"/>'
+        + '<circle cx="558" cy="234" r="6" fill="#15803d"/>'
+        + '<line x1="642" y1="234" x2="614" y2="234" stroke="#15803d" stroke-width="4.5"/>'
+        + '<circle cx="614" cy="234" r="6" fill="#15803d"/>'
+        + _dim("s16b", 684, 108, 684, 234, "3-5/8&quot;", 689, 174, "#15803d", 9, "start")
+        + '<text x="608" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#065f46">2 / SLOT × 4 SLOTS = 8</text>'
+        + '<text x="608" y="314" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">3-5/8&quot; down on 3-1/2&quot; walls</text>'
+        + '<text x="608" y="336" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#15803d">Leave 1/4&quot; head sticking out!</text>'
+        + '<text x="608" y="358" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">Catches [N] plugs flush w/ deck</text>'
+    )
+    return _svg("s16b", "Stage 2: Screw B3 into spacers F offset 1 inch from Stage 1 screws using top stop overhang, then add 8 slot stop screws", body)
 
 
 def _svg_17_deck_cover() -> str:
@@ -852,9 +923,10 @@ def _svg_17_deck_cover() -> str:
         '<rect x="572" y="206" width="38" height="104" fill="#e9d5ff"/>'
         '</g>'
         + _tag(378, 158, "[G]  78-1/2&quot; × 24-1/2&quot;", "#fef08a")
-        + '<text x="380" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Goal: Deck flush with front, sides &amp; raised back slots</text>'
+        + _tag(212, 248, "2× [D] UNDER", "#bbf7d0")
+        + '<text x="380" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Goal: Side rails [D] + Deck [G] flush with front, sides &amp; back of [B2]</text>'
     )
-    return _svg("s17", "Finished bench with 3/4 inch seat deck installed", body)
+    return _svg("s17", "Finished bench with side rails D and 3/4 inch seat deck G installed flush with back rail B2", body)
 
 
 def _svg_18_deck_screws() -> str:
@@ -1300,53 +1372,69 @@ def _svg_cut_p2_frame() -> str:
     return _svg("cp2f", "Cut frame rails B1 B2 C and 4 joists E and save offcuts D E F", "".join(parts))
 
 
-def _svg_cut_p3_slots() -> str:
+def _svg_cut_p3_deck_and_d() -> str:
+    body = (
+        '<text x="380" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#92400e">CUT 2× [D] FROM OFFCUTS  +  CROSSCUT [G] FROM 24-1/2&quot; PLY</text>'
+        # SAVE-A -> D (18-1/2") + remaining SAVE-A (48")
+        + '<text x="22" y="88" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#15803d">SAVE-A</text>'
+        + '<rect x="104" y="60" width="460" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4" rx="3"/>'
+        + '<rect x="104" y="60" width="130" height="44" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<rect x="234" y="60" width="330" height="44" fill="#dcfce7" stroke="#15803d" stroke-width="2.4"/>'
+        + '<line x1="234" y1="52" x2="234" y2="112" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        + '<text x="169" y="87" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">D · 18-1/2&quot;</text>'
+        + '<text x="399" y="87" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#14532d">KEEP SAVE-A (48&quot; → Sec 04)</text>'
+        # SAVE-E -> D (18-1/2")
+        + '<text x="22" y="146" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#15803d">SAVE-E</text>'
+        + '<rect x="104" y="118" width="180" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.4" rx="3"/>'
+        + '<rect x="104" y="118" width="130" height="44" fill="#bbf7d0" stroke="#0f172a" stroke-width="2.4"/>'
+        + '<line x1="234" y1="110" x2="234" y2="170" stroke="#b91c1c" stroke-width="2.8" stroke-dasharray="5,3"/>'
+        + '<text x="169" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="900" fill="#0f172a">D · 18-1/2&quot;</text>'
+        + '<text x="306" y="145" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#475569">← Both side rails [D] done!</text>'
+        # Plywood strip -> [G] 78-1/2" x 24-1/2"
+        + '<text x="22" y="254" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="#92400e">24-1/2&quot;</text>'
+        + '<text x="22" y="272" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" fill="#92400e">PLY STRIP</text>'
+        + '<rect x="104" y="200" width="494" height="114" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
+        + '<rect x="104" y="200" width="402" height="114" fill="#fde68a" stroke="#0f172a" stroke-width="2.8"/>'
+        + '<line x1="506" y1="186" x2="506" y2="328" stroke="#b91c1c" stroke-width="3.2" stroke-dasharray="6,4"/>'
+        + '<text x="305" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="900" fill="#0f172a">[G] SEAT DECK</text>'
+        + '<text x="305" y="278" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#92400e">78-1/2&quot; × 24-1/2&quot;</text>'
+        + '<text x="552" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#64748b">SCRAP</text>'
+        + _dim("cp3d", 104, 186, 506, 186, "78-1/2&quot;", 305, 179, "#0f172a", 13.5)
+        + '<rect x="616" y="198" width="112" height="114" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.4"/>'
+        + _check_badge(672, 232, True, "")
+        + '<text x="672" y="274" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="900" fill="#15803d">BLADE ON</text>'
+        + '<text x="672" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="900" fill="#15803d">WASTE SIDE</text>'
+        + '<text x="290" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Deck [G] goes on BEFORE rear slots so you can clamp a top stop!</text>'
+        + _xsec_badge(696, 358, 16, 26, "2×4 / PLY", "1-1/2×3-1/2 | 3/4&quot;", "#fde68a", "#92400e")
+    )
+    return _svg("cp3d", "Cut two side rails D from SAVE-A and SAVE-E leaving 48 inches of SAVE-A, and crosscut seat deck G to 78-1/2 by 24-1/2 inches", body)
+
+
+def _svg_cut_p4_slots() -> str:
     rows = [
         ("SAVE-C", 566, [("B3 · 78-1/2&quot;", 520, "#fef08a")]),
-        ("SAVE-A", 458, [("D · 18-1/2&quot;", 128, "#bbf7d0"), ("F · 22-3/4&quot;", 156, "#fecaca"), ("F · 22-3/4&quot;", 156, "#fecaca")]),
-        ("SAVE-E", 174, [("D · 18-1/2&quot;", 130, "#bbf7d0")]),
+        ("SAVE-A", 342, [("F · 22-3/4&quot;", 158, "#fecaca"), ("F · 22-3/4&quot;", 158, "#fecaca")]),
         ("SAVE-F", 128, [("F · 12-1/2&quot;", 94, "#fecaca")]),
         ("SAVE-D", 142, [("F · 7&quot;", 56, "#fecaca"), ("F · 7&quot;", 56, "#fecaca")]),
     ]
     parts = [
-        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#15803d">ZERO NEW BOARDS!  USE SAVED OFFCUTS: A, C, D, E, F</text>'
+        '<text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="900" fill="#15803d">ZERO NEW BOARDS!  USE REMAINING OFFCUTS: C, A (48&quot;), F, D</text>'
     ]
     for i, (num, bw, segs) in enumerate(rows):
-        y = 60 + i * 64
+        y = 66 + i * 68
         parts.append(f'<text x="18" y="{y + 30}" font-family="JetBrains Mono, monospace" font-size="15" font-weight="900" fill="#15803d">{num}</text>')
-        parts.append(f'<rect x="102" y="{y}" width="{bw}" height="46" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
+        parts.append(f'<rect x="102" y="{y}" width="{bw}" height="48" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6" rx="3"/>')
         cx = 102
         for idx, (lbl, w, fill) in enumerate(segs):
-            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="46" fill="{fill}" stroke="#0f172a" stroke-width="2.4"/>')
+            parts.append(f'<rect x="{cx}" y="{y}" width="{w}" height="48" fill="{fill}" stroke="#0f172a" stroke-width="2.4"/>')
             if idx > 0:
-                parts.append(f'<line x1="{cx}" y1="{y - 7}" x2="{cx}" y2="{y + 53}" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/>')
-            fs = 14 if w >= 160 else (11.5 if w >= 85 else 10.5)
-            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="#0f172a">{lbl}</text>')
+                parts.append(f'<line x1="{cx}" y1="{y - 7}" x2="{cx}" y2="{y + 55}" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="5,3"/>')
+            fs = 14 if w >= 150 else (11.5 if w >= 85 else 10.5)
+            parts.append(f'<text x="{cx + w/2:.1f}" y="{y + 29}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="{fs}" font-weight="900" fill="#0f172a">{lbl}</text>')
             cx += w
-    parts.append('<text x="380" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Uses up 100% of your 7 framing 2×4s — only #8 remains for the backrest!</text>')
-    parts.append(_xsec_badge(696, 340, 16, 28, "2×4 SECTION", "1-1/2&quot; × 3-1/2&quot;", "#bbf7d0"))
-    return _svg("cp3s", "Cut backer rail B3, side rails D, and 5 spacers F from saved offcuts", "".join(parts))
-
-
-def _svg_cut_p4_deck() -> str:
-    body = (
-        '<text x="380" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="900" fill="#92400e">GRAB 24-1/2&quot; × 96&quot; STORE-RIPPED PLYWOOD STRIP</text>'
-        '<rect x="96" y="106" width="524" height="162" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.6"/>'
-        '<rect x="96" y="106" width="424" height="162" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>'
-        '<line x1="520" y1="88" x2="520" y2="286" stroke="#b91c1c" stroke-width="3.6" stroke-dasharray="7,4"/>'
-        '<text x="308" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900" fill="#0f172a">[G] SEAT DECK</text>'
-        '<text x="308" y="212" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" fill="#92400e">78-1/2&quot; × 24-1/2&quot;</text>'
-        '<text x="570" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#64748b">SCRAP</text>'
-        + _dim("cp4d", 96, 86, 520, 86, "78-1/2&quot;", 308, 76, "#0f172a", 16)
-        + _dim("cp4d", 78, 106, 78, 268, "24-1/2&quot;", 70, 192, "#0f172a", 13, "end")
-        + '<rect x="636" y="128" width="106" height="118" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.6"/>'
-        + _check_badge(689, 162, True, "")
-        + '<text x="689" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="900" fill="#15803d">BLADE ON</text>'
-        + '<text x="689" y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="900" fill="#15803d">WASTE SIDE</text>'
-        + '<text x="380" y="336" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">Just ONE straight 90° crosscut!</text>'
-        + _xsec_badge(696, 348, 28, 10, "PLYWOOD [G]", "3/4&quot; THICK", "#fde68a", "#92400e")
-    )
-    return _svg("cp4d", "Crosscut 24-1/2 inch plywood strip to 78-1/2 inches for seat deck G", body)
+    parts.append('<text x="292" y="366" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Uses 100% of framing 2×4s — only #8 left for backrests!</text>')
+    parts.append(_xsec_badge(696, 360, 16, 28, "2×4 SECTION", "1-1/2&quot; × 3-1/2&quot;", "#fecaca"))
+    return _svg("cp4s", "Cut backer rail B3 and five spacers F from remaining saved offcuts C, A, F, and D", "".join(parts))
 
 
 def _svg_cut_p5_aprons() -> str:
@@ -1416,17 +1504,17 @@ def _svg_cut_p6_back() -> str:
 
 
 # ==============================================================================
-# SLIDE DEFINITIONS (30 TOTAL: CUT-AS-YOU-BUILD INSIDE EACH SECTION 01–07)
+# SLIDE DEFINITIONS (31 TOTAL: CUT-AS-YOU-BUILD INSIDE EACH SECTION 01–07)
 # ==============================================================================
 
 _IKEA_CHAPTERS = [
     ("01 Legs", 0),
     ("02 Frame", 7),
-    ("03 Slots", 12),
-    ("04 Deck", 16),
-    ("05 Aprons", 19),
-    ("06 Back", 23),
-    ("07 Finish", 27),
+    ("03 Deck", 12),
+    ("04 Slots", 16),
+    ("05 Aprons", 20),
+    ("06 Back", 24),
+    ("07 Finish", 28),
 ]
 
 _IKEA_SLIDES = [
@@ -1474,34 +1562,37 @@ _IKEA_SLIDES = [
          svg=_svg_13_lock_legs,
          line="3× #10 × 2-1/2\" through each upper A1 tongue (triangle: 1\" & 2-1/2\" down)."),
 
-    # 03 SIDE RAILS & BACKREST SLOTS (Pages 13–16)
-    dict(kind="cover", code="03", sec="Slots", title="Side Rails & Backrest Slots",
-         svg=_svg_14_slots_cover,
-         parts=["SAVE-A, C, D, E, F (0 new boards!)"],
-         hw=["#10×2-1/2\" ×32", "#8×1-3/4\" ×8", "Wood Glue"],
-         tools=["Circular Saw", "Drill (#2 Red + 1/8\")", "4 Clamps", "Scrap 3/4\" Ply"]),
-    dict(kind="cut", code="3.1", sec="Slots", title="CUT: [B3], 2× [D] & 5× [F] From Offcuts",
-         svg=_svg_cut_p3_slots,
-         line="Uses all 5 saved leftovers (A, C, D, E, F). Only 2×4 #8 remains!"),
-    dict(kind="step", code="3.2", sec="Slots", title="Toe-Screw Side Rails [D]",
+    # 03 SIDE RAILS & 3/4" SEAT DECK (Pages 13–16)
+    dict(kind="cover", code="03", sec="Deck", title="Side Rails [D] & 3/4\" Seat Deck",
+         svg=_svg_17_deck_cover,
+         parts=["SAVE-A (67\")", "SAVE-E (24\")", "24-1/2\"×96\" Ply Strip"],
+         hw=["#10×2-1/2\" ×8", "#8×1-3/4\" ×36", "Wood Glue"],
+         tools=["Circular Saw", "Drill (#2 Red + 1/8\")", "Tape Measure", "Pencil"]),
+    dict(kind="cut", code="3.1", sec="Deck", title="CUT: 2× [D] Rails & Seat Deck [G]",
+         svg=_svg_cut_p3_deck_and_d,
+         line="Cut [D] from SAVE-A & SAVE-E (keep 48\" SAVE-A!). Crosscut [G] to 78-1/2\"."),
+    dict(kind="step", code="3.2", sec="Deck", title="Toe-Screw Side Rails [D]",
          svg=_svg_15_side_rails,
          line="Top flush @ 16-1/2\". Pre-drill 1/8\" @ 45°, drive 2× #10 per end + glue."),
-    dict(kind="step", code="3.3", sec="Slots", title="Raised [F] + [B3] & Slot Stops",
-         svg=_svg_16_spacers_slots,
-         line="Prop +3/4\" on scrap ply. Stop-screws 3-5/8\" down, 1/4\" protruding!"),
-
-    # 04 SEAT DECK (Pages 17–19)
-    dict(kind="cover", code="04", sec="Deck", title="3/4\" Birch / Spruce Seat Deck",
-         svg=_svg_17_deck_cover,
-         parts=["24-1/2\"×96\" Ply Strip"],
-         hw=["#8×1-3/4\" ×36", "Wood Glue"],
-         tools=["Circular Saw", "Drill (#2 Red)", "Tape Measure", "Pencil"]),
-    dict(kind="cut", code="4.1", sec="Deck", title="CUT: Crosscut Deck [G] to 78-1/2\"",
-         svg=_svg_cut_p4_deck,
-         line="One straight 90° cut — keep saw blade on the waste side (1/8\" kerf)."),
-    dict(kind="step", code="4.2", sec="Deck", title="Glue & Screw Seat Deck [G]",
+    dict(kind="step", code="3.3", sec="Deck", title="Glue & Screw Seat Deck [G]",
          svg=_svg_18_deck_screws,
-         line="Flush front, sides & back slots. 9 front · 9 back · 6 sides · 12 joists."),
+         line="Flush front, sides & back face of [B2]. 9 front · 9 back · 6 sides · 12 joists."),
+
+    # 04 RAISED REAR BACKREST SLOTS (Pages 17–20)
+    dict(kind="cover", code="04", sec="Slots", title="Raised Rear Backrest Slots",
+         svg=_svg_14_slots_cover,
+         parts=["SAVE-A (48\"), C, D, F (0 new boards!)"],
+         hw=["#10×2-1/2\" ×24", "#8×1-3/4\" ×8", "Wood Glue"],
+         tools=["Circular Saw", "Drill (#2 Red)", "4 Clamps", "Flat Overhang Board", "Scrap 2×4 + 1/8\" Shim"]),
+    dict(kind="cut", code="4.1", sec="Slots", title="CUT: [B3] & 5× [F] From Offcuts",
+         svg=_svg_cut_p4_slots,
+         line="Uses remaining leftovers (C, 48\" A, F, D). Only 2×4 #8 remains!"),
+    dict(kind="step", code="4.2", sec="Slots", title="Stage 1: Clamp Top Stop & Screw 5× [F] → [B2]",
+         svg=_svg_16a_spacers_stage1,
+         line="Push [F] UP to overhanging stop. Drive 12× #10 at 1-1/2\" & 2-1/2\" down ONLY!"),
+    dict(kind="step", code="4.3", sec="Slots", title="Stage 2: Screw [B3] → [F] & Add 8× Slot Stops",
+         svg=_svg_16b_b3_stage2_and_stops,
+         line="Offset 12× #10 by 1\" sideways from Stage 1. Stops 3-5/8\" down, 1/4\" out!"),
 
     # 05 1x6 OUTER APRONS (Pages 20–23)
     dict(kind="cover", code="05", sec="Aprons", title="1×6 Outer Tray Aprons",

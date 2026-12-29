@@ -1365,7 +1365,7 @@ def get_v2_roadmap_html() -> str:
         <span class="section-num">Module 04 // V2 Roadmap</span>
       </div>
       <p>7 straightforward phases with <strong>zero chiseling, zero end-grain mortising, zero pocket holes, zero long taper rips, and zero 45° miters</strong>.</p>
-      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.75rem 0 1rem;"><button type="button" class="gs-cta-btn" onclick="switchSitePage('ikea')">📘 Open Swipeable IKEA Tablet Guide (30 Pages) →</button><button type="button" class="gs-cta-btn outline" onclick="document.getElementById('sec-fastening-v2').scrollIntoView({{behavior:'smooth'}})">🔩 Jump to Screw-Placement Map &amp; Leg-Sleeve Glue-Up Guide ↓</button></div>
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.75rem 0 1rem;"><button type="button" class="gs-cta-btn" onclick="switchSitePage('ikea')">📘 Open Swipeable IKEA Tablet Guide (31 Pages) →</button><button type="button" class="gs-cta-btn outline" onclick="document.getElementById('sec-fastening-v2').scrollIntoView({{behavior:'smooth'}})">🔩 Jump to Screw-Placement Map &amp; Leg-Sleeve Glue-Up Guide ↓</button></div>
       <div class="shop-phase-bar no-print">
         <div class="shop-phase-pills" role="group" aria-label="Jump to build phase">
           <button type="button" class="shop-pill active" data-jp="1" onclick="selectShopPhase(1)">P1</button>
@@ -1438,7 +1438,7 @@ def get_v2_roadmap_html() -> str:
           <div class="shop-steps-list">
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s1"> <span>Install <strong>2× Side Rails [D] at 18-1/2&quot; [18.500&quot;]</strong> between front &amp; rear legs, top flush at Z=16.50&quot;.</span></label>
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s2"> <span>Cut <strong>5× Spacers [F]</strong>: 2× <strong>7.00&quot;</strong>, 2× <strong>22-3/4&quot; [22.75&quot;]</strong>, 1× <strong>12-1/2&quot; [12.50&quot;]</strong>.</span></label>
-            <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s3"> <span>Clamp [F] &amp; Backer Rail [B3] <strong>+3/4&quot; higher</strong> (Z=13.75..17.25&quot;) using a scrap 2×4 + 1/8&quot; shim in all 4 slots, then screw with <strong>#10 × 2-1/2&quot;</strong>.</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s3"> <span>Clamp an overhanging flat board on top of Deck [G] (or scrap 3/4&quot; ply), push [F] <strong>UP</strong> against it and screw <strong>F → B2</strong> (12× #10 at 1-1/2&quot; &amp; 2-1/2&quot; down, gauge block 2×4 + 1/8&quot; shim), then push [B3] UP and screw <strong>B3 → F</strong> (12× #10, offset 1&quot; sideways).</span></label>
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s4"> <span>Drive 2 short stop screws at the bottom lip (Z=13.75&quot;) inside each slot to catch Table Plugs [N].</span></label>
           </div>
           {ps[3]}
@@ -1888,14 +1888,14 @@ def get_v2_fastening_guide_html() -> str:
             <td>5× Raised Spacers (<code>F → B2</code>)</td>
             <td class="mono">#10 × 2-1/2&quot;</td>
             <td class="mono"><strong>12</strong></td>
-            <td>From back of <code>F</code> into <code>B2</code> + glue: <code>2</code> (7&quot;) + <code>3</code> (22.75&quot;) + <code>2</code> (12.5&quot;) + <code>3</code> (22.75&quot;) + <code>2</code> (7&quot;).</td>
+            <td>Push UP to overhanging top stop on 3/4&quot; ply / Deck [G], drive 2 boards only (<code>1-1/2&quot;</code> &amp; <code>2-1/2&quot;</code> down): <code>2+3+2+3+2</code>.</td>
           </tr>
           <tr>
             <td><strong>P3</strong></td>
             <td>Rear Backer Rail (<code>B3 → F</code>)</td>
             <td class="mono">#10 × 2-1/2&quot;</td>
             <td class="mono"><strong>12</strong></td>
-            <td>From back of <code>B3</code> into spacers <code>F</code> + glue (<code>2+3+2+3+2</code>). Hidden later by Apron <code>H2</code>!</td>
+            <td>Stage 2: push UP to same top stop, offset <code>1&quot;</code> sideways from Stage 1 heads (<code>2+3+2+3+2</code>, stops inside <code>F</code>). Hidden by [H2]!</td>
           </tr>
           <tr>
             <td><strong>P3</strong></td>
