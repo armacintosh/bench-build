@@ -1439,7 +1439,7 @@ def get_v2_roadmap_html() -> str:
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s1"> <span>Install <strong>2× Side Rails [D] at 18-1/2&quot; [18.500&quot;]</strong> between front &amp; rear legs, top flush at Z=16.50&quot;.</span></label>
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s2"> <span>Cut <strong>5× Spacers [F]</strong>: 2× <strong>7.00&quot;</strong>, 2× <strong>22-3/4&quot; [22.75&quot;]</strong>, 1× <strong>12-1/2&quot; [12.50&quot;]</strong>.</span></label>
             <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s3"> <span>Clamp an overhanging flat board on top of Deck [G] (or scrap 3/4&quot; ply), push [F] <strong>UP</strong> against it and screw <strong>F → B2</strong> (12× #10 at 1-1/2&quot; &amp; 2-1/2&quot; down, gauge block 2×4 + 1/8&quot; shim), then push [B3] UP and screw <strong>B3 → F</strong> (12× #10, offset 1&quot; sideways).</span></label>
-            <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s4"> <span>Drive 2 short stop screws at the bottom lip (Z=13.75&quot;) inside each slot to catch Table Plugs [N].</span></label>
+            <label class="shop-step-item"><input type="checkbox" data-store="v2-p3-s4"> <span>Before attaching [H2], drive 2× <code>#8 × 1-3/4&quot;</code> stop screws horizontally into <strong>[B2]&apos;s exposed bottom 3/4&quot; strip</strong> beneath each slot (<code>1&quot;</code> in, <strong><code>3/4&quot;</code> sticking out</strong> as a shelf to catch Table Plugs [N]).</span></label>
           </div>
           {ps[3]}
           <div class="phase-footer-bar no-print">
@@ -1769,8 +1769,8 @@ def generate_svg_v2_master_screw_map() -> str:
   <rect x="706" y="316" width="218" height="106" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" rx="5"/>
   <text x="720" y="338" font-family="Inter, sans-serif" font-size="10.2" font-weight="800" fill="#065f46">TABLE-PLUG STOP SCREWS (8× #8)</text>
   <text x="720" y="357" font-family="JetBrains Mono, monospace" font-size="9" fill="#047857">• 2 per slot × 4 slots = 8</text>
-  <text x="720" y="373" font-family="JetBrains Mono, monospace" font-size="9" fill="#047857">• Measure 3-5/8&quot; down from top</text>
-  <text x="720" y="389" font-family="JetBrains Mono, monospace" font-size="9" fill="#047857">• Leave 1/4&quot; protruding inside slot!</text>
+  <text x="720" y="373" font-family="JetBrains Mono, monospace" font-size="9" fill="#047857">• Into B2 exposed bottom 3/4&quot;</text>
+  <text x="720" y="389" font-family="JetBrains Mono, monospace" font-size="9" fill="#047857">• Leave 3/4&quot; protruding under slot!</text>
   <text x="720" y="408" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#0f172a">Catches 3.50&quot; [N] plugs flush @ 17.25&quot;</text>
 </svg>'''
 
@@ -1902,7 +1902,7 @@ def get_v2_fastening_guide_html() -> str:
             <td>Table-Plug Slot Stops (4 Slots)</td>
             <td class="mono">#8 × 1-3/4&quot;</td>
             <td class="mono"><strong>8</strong></td>
-            <td>2 per slot on inner walls, <code>3-5/8&quot;</code> down from top (<code>Z=13.65&quot;</code>), leave <strong><code>1/4&quot;</code> protruding</strong> to catch plugs <code>N</code>.</td>
+            <td>2 per slot driven horizontally into <code>B2</code>&apos;s exposed bottom <code>3/4&quot;</code> strip before <code>[H2]</code> goes on — leave <strong><code>3/4&quot;</code> sticking out</strong> as a shelf under each slot!</td>
           </tr>
           <tr>
             <td><strong>P4</strong></td>

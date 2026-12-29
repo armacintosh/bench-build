@@ -77,7 +77,7 @@
   - P3 Raised Spacers (`F → B2`): `12` (`2+3+2+3+2`).
   - P3 Backer Rail (`B3 → F`): `12` (`2+3+2+3+2`).
 - **Box 2 — `#8 × 1-3/4"` Black Flat-Head Wood Screws (`92 / 100` used, `8` spare):**
-  - P3 Table-Plug Slot Stops (4 slots, `3-5/8"` down, `1/4"` protruding): `8`.
+  - P3 Table-Plug Slot Stops (4 slots, driven into `B2` exposed bottom `3/4"` strip before `H2`, `3/4"` protruding under slot): `8`.
   - P4 Seat Deck (`G → Frame`): `36` (`9` front, `9` rear, `6` sides, `12` joists).
   - P5 `1×6` Outer Aprons (pre-drill & countersink `1/8"`, fill heads): `36` (`H2=10, I=14, H1=12`).
   - P6 Backrest Panels (`L → K`, pre-drill centered on `1.50"` edge, countersink & fill): `12` (`3`/upright × `4`).
